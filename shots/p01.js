@@ -49,7 +49,7 @@ shot({id:'1a',from:['p01s01'],to:['p01s01',1],draw(g,s){
  const S=scene(cam);
  people.forEach((p,i)=>S.person({...p,dir:p.dir+sway(s.t,i,.22)}));
  // white figures laid over the shadows so the strokes stay solid
- const white=ease(s.since('p01s01',.24)/.5);
+ const white=1;                                        // the number is readable from the first frame
  const glyphs=s.once('white',()=>{const c=mk(W,H);births_digits(c.getContext('2d'),'#ffffff',9);return c});
  S.render(g,{shadow:.17,under:g=>{if(white>0){g.globalAlpha=white;g.drawImage(glyphs,0,0,W,H);g.globalAlpha=1}}});
  text(g,L.lead,L.LX,L.LY,{in:s.since('p01s01')+.3});
