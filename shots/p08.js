@@ -43,21 +43,12 @@ function paddy(g,cam,q,tone,seed,dense=true){
   g.moveTo(px,py);g.lineTo(px-h*.55,py-h*k*.8);g.moveTo(px,py);g.lineTo(px,py-h*k*1.15);g.moveTo(px,py);g.lineTo(px+h*.55,py-h*k*.8)}
  g.stroke();g.restore();
 }
-/* country boat: pointed hull, plank deck, bamboo hood (chhoi) */
-function boat(S,{x,y,a=0,len=4.4,hood=true,t=0}){
- const c=Math.cos(a),s=Math.sin(a),P=(u,v)=>[x+u*c-v*s,y+u*s+v*c];
- const hull=(k,w)=>{const o=[],n=12;for(let i=0;i<=n;i++){const u=-1+2*i/n;o.push(P(u*len/2*k,(1-u*u)*w))}for(let i=n-1;i>0;i--){const u=-1+2*i/n;o.push(P(u*len/2*k,-(1-u*u)*w))}return o};
- S.item({x,y,draw:(g,cam)=>{
-   // wake
-   for(const d of[1,2,3])groundPoly(g,cam,[P(-len/2-d*.55,-.18*d),P(-len/2-d*.35,0),P(-len/2-d*.55,.18*d)],{stroke:FOAM,width:2.5,close:false,alpha:.9-d*.22});
-   drawPrism(g,cam,hull(1,.62),0,.34,'ink',{edge:'#8a9da5'});
-   groundPoly(g,cam,hull(.74,.36),{fill:'#637983',z:.35});
-   for(let u=-.6;u<=.6;u+=.24)groundPoly(g,cam,[P(u*len/2,-.3),P(u*len/2,.3)],{stroke:'#3f5864',width:2,z:.36,close:false});
-   if(hood){const arc=u=>[...Array(11)].map((_,i)=>{const b=i/10*PI,q=P(u,Math.cos(b)*.46);return cam.p(q[0],q[1],.34+Math.sin(b)*.62)});
-    const u0=-.75,u1=.35;let prev=arc(u0);const next=arc(u1);
-    for(let i=0;i<10;i++){polyPath(g,[prev[i],prev[i+1],next[i+1],next[i]]);g.fillStyle=mix('#eef3f4','#7d939c',i/10);g.fill();g.strokeStyle=g.fillStyle;g.lineWidth=1;g.stroke()}
-    for(const u of[u0,-.2,u1]){polyPath(g,arc(u),false);g.strokeStyle=INK;g.lineWidth=2;g.stroke()}}
-  },shadow:(g,cam)=>shadowPrism(g,cam,hull(1,.62),0,hood?.7:.34)});
+/* the film's country boat, pointed along world angle a, with its wake */
+function nouka(S,{x,y,a=0,scale=1.3,shelter=true}){
+ const c=Math.cos(a),n=Math.sin(a),P=(u,v)=>[x+u*c-v*n,y+u*n+v*c];
+ S.decal((g,cam)=>{for(const d of[1,2,3]){const b=-1.7*scale-d*.5;
+   groundPoly(g,cam,[P(b,-.2*d),P(b+.22,0),P(b,.2*d)],{stroke:FOAM,width:2.6,close:false,alpha:.95-d*.22})}});
+ boat(S,{x,y,turn:a-PI/2,scale,shelter});
 }
 /* a date palm or a coconut palm, seen from above */
 function palm(S,x,y,h=3.2,seed=1){
@@ -94,13 +85,13 @@ shot({id:'8a',from:['p08s01'],to:['p08s02',1],draw(g,s){
  const L=s.once('layout',delta_layout);
  const cam=L.base.zoom(1.09-.09*inout(s.u),760,300);
  assertCount(L.people.length,140,'8a youth, one = one lakh');
- const S=scene(cam);
+ const S=scene(cam).clearText({strict:true,source:'বিশ্বব্যাংক, মার্চ ২০২৬',legend:'১ জন = ১ লাখ'});
  S.decal((g,c)=>{for(const p of L.plots)paddy(g,c,p.q,p.tone,p.seed);water(g,c,L.base,L.arm,s.t);water(g,c,L.base,L.main,s.t)});
  // boats ride the current
- [[.30,4.6,true],[.55,3.8,false],[.74,4.4,true]].forEach(([u0,len,hood],i)=>{
+ [[.30,1.4,true],[.55,1.15,false],[.74,1.3,true]].forEach(([u0,scale,shelter],i)=>{
   const m=L.main.mid,u=clamp(u0+(i%2?-1:1)*s.t*.006,0,.999),f=u*(m.length-1),j=f|0,q=m[j],n=m[j+1];
   const p=[lerp(q[0],n[0],f-j),lerp(q[1],n[1],f-j)],[x,y]=L.base.toWorld(...p),[x2,y2]=L.base.toWorld(p[0]+q[3]*(i%2?-10:10),p[1]+q[4]*(i%2?-10:10));
-  boat(S,{x,y,a:Math.atan2(y2-y,x2-x),len,hood});
+  nouka(S,{x,y,a:Math.atan2(y2-y,x2-x),scale,shelter});
  });
  L.palms.forEach((p,i)=>palm(S,p[0],p[1],2.6+hash(i)*.8,i+2));
  L.people.forEach((p,i)=>S.person({...p,dir:p.dir+sway(s.t,i,.12),pose:i%9==4?'phone':i%7==3?'wait':'stand'}));
@@ -113,10 +104,10 @@ shot({id:'8a',from:['p08s01'],to:['p08s02',1],draw(g,s){
   text(g,[['১০ বছরে',104,200]],106,192,{in:b+.05});
   text(g,[['১ কোটি ৪০ লাখ',152,600]],98,360,{in:s.since('p08s02',.45)});
   text(g,[['তরুণ কাজের বাজারে',80,200]],104,462,{in:s.since('p08s02',.8)});
-  legend(g,'১ জন = ১ লাখ',{pill:true,in:s.since('p08s02',.5)});
-  source(g,'বিশ্বব্যাংক, মার্চ ২০২৬',{pill:true});
+  legend(g,'১ জন = ১ লাখ',{in:s.since('p08s02',.5)});
+  source(g,'বিশ্বব্যাংক, মার্চ ২০২৬');
  }
- credit(g,{pill:true});
+ credit(g);
 }});
 
 /* ---------- 8b: 87 on the deck of the ghat, 53 left on the other bank ---------- */
@@ -133,7 +124,7 @@ shot({id:'8b',from:['p08s03'],to:['p08s04',1],draw(g,s){
   return{on,out,ch};
  });
  assertCount(data.on.length,87,'8b on the deck');assertCount(data.on.length+data.out.length,140,'8b total');
- const S=scene(cam);
+ const S=scene(cam).clearText({strict:true,source:'বিশ্বব্যাংক, মার্চ ২০২৬',legend:'১ জন = ১ লাখ'});
  S.decal((g,c)=>{
   for(let r=-6;r<7;r++)for(let k=-9;k<0;k++){const P=(i,j)=>base.toWorld(i*260+j*40+200,j*190-i*20+330);paddy(g,c,[P(k+2,r),P(k+3,r),P(k+3,r+1),P(k+2,r+1)],(r*5+k*3)&3,r*7+k)}
   water(g,c,base,data.ch,s.t);
@@ -145,7 +136,7 @@ shot({id:'8b',from:['p08s03'],to:['p08s04',1],draw(g,s){
  data.on.forEach((p,i)=>S.person({...p,on:deck,dir:p.dir+sway(s.t,i)}));
  data.out.forEach((p,i)=>S.person({...p,red:s.since('p08s04',0,-.1+hash(i)*.45)>0,dir:p.dir+sway(s.t,i+9),pose:i%6==2?'wait':'stand'}));
  const m=data.ch.mid,j=Math.floor(m.length*.36)+0,q=m[j],[bx,by]=base.toWorld(q[0],q[1]+s.t*4),[bx2,by2]=base.toWorld(q[0]+q[3]*9,q[1]+q[4]*9+s.t*4);
- boat(S,{x:bx,y:by,a:Math.atan2(by2-by,bx2-bx),len:3.8});
+ nouka(S,{x:bx,y:by,a:Math.atan2(by2-by,bx2-bx),scale:1.15});
  S.render(g);S.checkHeights();
  flat(g,cam,-DECK.w/2,DECK.d/2,0,g=>{
   text(g,[['৮৭ লাখ',150,600],[' নতুন কাজ',96,200]],8,DECK.h*cam.CE*cam.k/cam.SE+150,{in:s.since('p08s03',.45)});
@@ -154,8 +145,8 @@ shot({id:'8b',from:['p08s03'],to:['p08s04',1],draw(g,s){
   text(g,[['ফারাক',90,200]],100,142,{in:s.since('p08s04')});
   text(g,[['৫৩ লাখ',164,600,CORAL]],94,304,{in:s.since('p08s04',.35)});
  }
- legend(g,'১ জন = ১ লাখ',{pill:true});
- source(g,'বিশ্বব্যাংক, মার্চ ২০২৬',{pill:true});credit(g,{pill:true});
+ legend(g,'১ জন = ১ লাখ');
+ source(g,'বিশ্বব্যাংক, মার্চ ২০২৬');credit(g);
 }});
 
 /* ---------- 8c: two fields of two hundred ---------- */
@@ -170,7 +161,7 @@ shot({id:'8c',from:['p08s05'],to:['p08s07',1],draw(g,s){
    while(set.size<n){const i=R.int(200);if(![i-1,i+1,i-20,i+20].some(j=>set.has(j)))set.add(i)}return[...set]}));
  assertCount(red[0].length,7,'8c below four percent');assertCount(red[1].length,27,'8c graduates 13.5%');
  assert(red[0].length/200<.04&&Math.abs(red[1].length/200-.135)<1e-9,'8c percentages');
- const S=scene(cam);
+ const S=scene(cam).clearText({strict:true,source:'বাংলাদেশ পরিসংখ্যান ব্যুরো, ২০২৪'});
  S.decal((g,c)=>{
   for(let r=-3;r<4;r++)for(let k=-5;k<5;k++)paddy(g,c,rect(k*6.4+1.4,r*5.2+.8,6.4,5.2),(r*3+k)&3,r*11+k,Math.abs(k*6.4+1.4)>15.5||Math.abs(r*5.2+.8)>6.5);
   for(const x of FX){drawPrism(g,c,rect(x,0,FIELD.w+.5,FIELD.d+.5),0,.16,'white');groundPoly(g,c,rect(x,0,FIELD.w,FIELD.d),{fill:'#e9eef0',z:.16})}
@@ -181,18 +172,18 @@ shot({id:'8c',from:['p08s05'],to:['p08s07',1],draw(g,s){
    S.person({x:ox+(c-9.5)*FIELD.dx+(hash(i+f*7)-.5)*.14,y:(r-4.5)*FIELD.dy+(hash(i*3+f)-.5)*.12,z:.16,...youth(i+f*200,13),bag:'none',red:isRed,dir:sway(s.t,i+f*31,.14)+(hash(i*2+f)-.5)*.7});n++}});
  assertCount(n,400,'8c two fields of 200');
  S.render(g,{shadow:.16});S.checkHeights();
- const head=s.since('p08s06')<0;
+ const head=s.since('p08s06',.5)<0;
  const sx=i=>cam.p(FX[i],0)[0];
  if(head){
   text(g,[['আরও কষ্টের',86,200]],960,142,{align:'center',in:s.since('p08s05')+.25});
-  text(g,[['একটা সংখ্যা আছে',124,600]],960,284,{align:'center',in:s.since('p08s05',.45)});
+  text(g,[['একটা সংখ্যা আছে',124,600]],960,284,{align:'center',in:s.since('p08s05',.3)});
  }else{
   text(g,[['সবার মধ্যে বেকার',66,200]],sx(0),148,{align:'center',in:s.since('p08s06',.55)});
   text(g,[['৪%-এর নিচে',128,600]],sx(0),290,{align:'center',in:s.since('p08s06',.72)});
   text(g,[['স্নাতকদের মধ্যে',66,200]],sx(1),148,{align:'center',in:s.since('p08s07')});
   text(g,[['১৩.৫%',152,600,CORAL]],sx(1),296,{align:'center',in:s.since('p08s07',.35)});
  }
- source(g,'বাংলাদেশ পরিসংখ্যান ব্যুরো, ২০২৪',{pill:true});credit(g,{pill:true});
+ source(g,'বাংলাদেশ পরিসংখ্যান ব্যুরো, ২০২৪');credit(g);
 }});
 
 /* ---------- 8d: standing on the certificate; the road starts past its edge ---------- */
@@ -224,7 +215,7 @@ shot({id:'8d',from:['p08s08'],to:['p08s09',1],draw(g,s){
  const base=camera({k:66,yaw:-19*DEG,el:46*DEG,sx:720,sy:640});
  const push=inout(prog(s.t,s.cue('p08s09'),s.dur));
  const cam=base.zoom(1+.035*push,900,640);
- const S=scene(cam);
+ const S=scene(cam).clearText({strict:true});
  const road=[[CERT.w/2,.6],[10.6,.4],[13.0,-1.4],[14.6,-4.6],[17.5,-7.5],[22,-9]];
  S.decal((g,c)=>{
   const sm=smooth(road,16);
@@ -249,12 +240,12 @@ shot({id:'8d',from:['p08s08'],to:['p08s09',1],draw(g,s){
  const b=s.since('p08s09');
  if(b<0){
   text(g,[['পড়াশোনা',96,200]],1824,802,{align:'right',in:s.since('p08s08')+.25});
-  text(g,[['বৃথা না',156,600]],1826,962,{align:'right',in:s.since('p08s08',.55)});
+  text(g,[['বৃথা না',156,600]],1826,962,{align:'right',in:s.since('p08s08',.22)});
  }else{
   text(g,[['শুধু সার্টিফিকেট',88,200]],1824,802,{align:'right',in:b+.05});
   text(g,[['যথেষ্ট না',168,600,CORAL]],1826,968,{align:'right',in:s.since('p08s09',.45)});
  }
- credit(g,{alpha:1,pill:true});
+ credit(g);
 }});
 function mortarPerson(S,p,s){S.person(p);mortar(S,p)}
 })();

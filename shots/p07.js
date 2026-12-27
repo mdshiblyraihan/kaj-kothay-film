@@ -18,16 +18,9 @@ function faBench(S,x,y){
   shadow:(g,c)=>shadowPrism(g,c,top,0,.76)});
 }
 function limb(g,pts,w,col){g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';polyPath(g,pts,false);g.stroke()}
-function robotArm(S,x,y,t,ph,scale=1,z=0){
- const pose=()=>{const a=.9+Math.sin(t*1.3+ph)*.55,c=Math.cos(a),s=Math.sin(a),r=(.52+.12*Math.sin(t*2.1+ph*2))*scale;
-  return[[x,y,z+.42*scale],[x-c*.18*scale,y-s*.18*scale,z+1.32*scale],[x+c*r,y+s*r,z+1.22*scale],[x+c*(r+.06),y+s*(r+.06),z+(.80+.14*Math.sin(t*2.1+ph))*scale]]};
- S.item({x,y,draw:(g,c)=>{
-   drawPrism(g,c,circlePts(x,y,.34*scale,14),z,z+.42*scale,'mid',{edge:false});
-   const q=pose().map(p=>c.p(...p)),k=c.k*scale;
-   limb(g,[q[0],q[1]],k*.25,'#1c333e');limb(g,[q[1],q[2]],k*.19,'#2c4956');limb(g,[q[2],q[3]],k*.10,'#1c333e');
-   g.fillStyle='#8a9da5';for(const i of[0,1,2]){g.beginPath();g.arc(q[i][0],q[i][1],k*.085,0,TAU);g.fill()}
-   const[a,b]=q[3];limb(g,[[a-k*.13,b+k*.12],[a-k*.11,b],[a+k*.11,b],[a+k*.13,b+k*.12]],k*.055,INK)},
-  shadow:(g,c)=>{shadowPrism(g,c,circlePts(x,y,.34*scale,10),z,z+.42*scale,z);limb(g,pose().map(p=>c.sh(p[0],p[1],p[2],z)),c.k*scale*.16,'#000')}});
+/* the kit arm, working over the belt in front of it */
+function arm(S,x,y,t,ph,scale=1,o={}){
+ robotArm(S,{x,y,turn:o.turn??0,scale,a1:.35+Math.sin(t*1.3+ph)*.3,a2:1.95+Math.sin(t*2.1+ph*2)*.3,grip:.5+.4*Math.sin(t*2.6+ph),...o});
 }
 function faFloor(g,c,robots){
  const hw=FA.w/2+.9,hd=FA.d/2+.9;
@@ -57,13 +50,13 @@ shot({id:'7a',from:['p07s01'],to:['p07s05',1],draw(g,s){
   const u=inout(prog(s.t,0,s.cue('p07s02')+.01)),w=faCam(),q=w.p(faX(0)-1,faY(14),0);
   cam=w.zoom(3.3+.25*u,q[0],q[1]).pan(930-q[0],640-q[1]);
  }
- const S=scene(cam);
+ const S=scene(cam).clearText({strict:true});
  S.decal((g,c)=>faFloor(g,c,robots));
  const on=(x,y)=>{const[a,b]=cam.p(x,y);return a>-80&&a<W+80&&b>-60&&b<H+140};
  shown.forEach((p,i)=>{if(!on(p.x,p.y))return;
   S.person({...p,dir:(hash(i+2)-.5)*.5,pose:'bench',ph:(s.t*.75+hash(i))%1,hair:p.hair});
   faBench(S,p.x,p.y)});
- if(robots){let n=0;for(let r=0;r<FA.rows;r+=2)for(let c=FA_KEEP+1;c<FA.cols;c+=2){const x=faX(c),y=faY(r)+.25;if(on(x,y))robotArm(S,x,y,s.t,hash(n++*3.1)*TAU,1.05)}}
+ if(robots){let n=0;for(let r=0;r<FA.rows;r+=2)for(let c=FA_KEEP+1;c<FA.cols;c+=2){const x=faX(c),y=faY(r)+.25;if(on(x,y))arm(S,x,y,s.t,hash(n++*3.1)*TAU,1.05,{turn:(hash(n)-.5)*.5})}}
  S.render(g,{shadow:.17});S.checkHeights();
  if(close){
   lead(g,'এখানেই সবচেয়ে',96,478,92,s.since('p07s01')+.3);
@@ -77,7 +70,7 @@ shot({id:'7a',from:['p07s01'],to:['p07s05',1],draw(g,s){
   key(g,(robots?'৩০,০০০':'২০,০০০')+' টাকা',x,618,86,robots?s.since('p07s05',.62):s.since('p07s03',.35));
   if(!robots){lead(g,'মাসে মোট বেতন',x+4,776,54,s.since('p07s04'));key(g,'২ কোটি টাকা',x,884,98,s.since('p07s04',.4))}
  }
- credit(g,{pill:true});
+ credit(g);
 }});
 
 /* ---------- 7b: the money on the floor shrinks, the boxes triple (same tile, same carton: true to scale) ---------- */
@@ -98,7 +91,7 @@ function moneyTile(g,c,x,y){
 shot({id:'7b',from:['p07s06'],to:['p07s08',1],draw(g,s){
  const base=camera({k:54,yaw:-9*DEG,el:50*DEG,sx:960,sy:668});
  const cam=base.zoom(.985+.028*inout(s.u),960,640);
- const S=scene(cam);
+ const S=scene(cam).clearText({strict:true,legend:'১ টুকরো = ১ লাখ টাকা   ১ জন = ১০০ কর্মী'});
  const gone=s.since('p07s07',.35);                        // wages fall on the word
  let left=0,right=0,stacks=[0,0];
  SIDE.forEach((ox,side)=>{
@@ -171,7 +164,7 @@ shot({id:'7c',from:['p07s09'],to:['p07s09',1],draw(g,s){
   // boxes that slid off and lie about
   for(const[x,y]of[[-5.3,1.6],[-4.9,3.4],[-2.6,5.3],[1.4,5.6],[5.4,2.4],[-5.6,-1.2]])o.push({x,y,l:0,z:0});
   return o});
- const S=scene(cam);
+ const S=scene(cam).clearText({strict:true});
  S.item({x:0,y:0,key:cam.depth(0,0),draw:(g,c)=>{
    pile.slice().sort((a,b)=>a.l-b.l||c.depth(a.x,a.y)-c.depth(b.x,b.y)).forEach(b=>carton(g,c,b.x,b.y,b.z,.9,.66))},
   shadow:(g,c)=>pile.forEach(b=>shadowPrism(g,c,rect(b.x,b.y,.9,.9),b.z,b.z+.66))});
@@ -181,9 +174,9 @@ shot({id:'7c',from:['p07s09'],to:['p07s09',1],draw(g,s){
  assertCount(six.length,6,'7c people');
  six.forEach((p,i)=>S.person({...p,dir:p.dir+sway(s.t,i,.05)}));
  S.render(g,{shadow:.18});S.checkHeights();
- lead(g,'কিনবে',112,330,200,s.since('p07s09')+.25);
- key(g,'কে?',96,660,330,s.since('p07s09',.6),{},CORAL);
- credit(g,{pill:true});
+ lead(g,'কিনবে',112,330,200,s.since('p07s09')+.3);
+ key(g,'কে?',96,660,330,s.since('p07s09',.3),{},CORAL);
+ credit(g);
 }});
 
 /* ---------- the wheel (7d, 7e, 7f): one object, three states ---------- */
@@ -232,7 +225,7 @@ shot({id:'7d',from:['p07s10'],to:['p07s11',1],draw(g,s){
  const t1=s.cue('p07s11'),t2=s.cue('p07s11',.7),slow=s.cue('p07s11',.26);
  const keys=[[0,1.35],[t1,1.3],[slow+.6,.85],[t2,.75],[t2+1.6,.34]];
  const d=distance(keys,s.t),turn=d/WH.walk;
- const S=scene(cam);
+ const S=scene(cam).clearText({strict:true});
  S.decal((g,c)=>wheel(g,c,{dir:1,turn,coral:[ease(s.since('p07s11')/.4),0,0,0]}));
  let onRim=0;
  for(let i=0;i<WH.n;i++){
@@ -258,7 +251,7 @@ shot({id:'7d',from:['p07s10'],to:['p07s11',1],draw(g,s){
  quarter(g,cam,3,'বিক্রি','কমে',s.since('p07s10')+.6,s.since('p07s11',.52));
  lead(g,'চাকা',104,500,150,s.since('p07s10',.45));
  key(g,'ধীর হয়',96,706,176,s.since('p07s11',.75));
- credit(g,{pill:true});
+ credit(g);
 }});
 
 shot({id:'7e',from:['p07s12'],to:['p07s14',1],draw(g,s){
@@ -267,7 +260,7 @@ shot({id:'7e',from:['p07s12'],to:['p07s14',1],draw(g,s){
  const inA=s.cue('p07s14',.02),inB=s.cue('p07s14',.72);
  const keys=[[0,.35],[s.cue('p07s12',.45),.45],[s.cue('p07s13'),.8],[inA,1.05],[inB+1,1.4]];
  const d=distance(keys,s.t),turn=-d/WH.walk;              // the other way
- const S=scene(cam);
+ const S=scene(cam).clearText({strict:true});
  S.decal((g,c)=>wheel(g,c,{dir:-1,turn,coral:[1-ease(s.since('p07s14',.3)/.8),0,0,0]}));
  let onRim=0;
  for(let i=0;i<WH.n;i++){
@@ -288,7 +281,7 @@ shot({id:'7e',from:['p07s12'],to:['p07s14',1],draw(g,s){
  quarter(g,cam,1,'লোক লাগে',null,s.since('p07s14',.75));
  lead(g,'উল্টো দিকেও',1826,420,104,s.since('p07s12',.3),{align:'right'});
  key(g,'ঘোরে',1830,666,236,s.since('p07s12',.6),{align:'right'});
- credit(g,{pill:true});
+ credit(g);
 }});
 
 /* 7f: nobody on the rim; four groups hold it by ropes */
@@ -299,9 +292,9 @@ shot({id:'7f',from:['p07s15'],to:['p07s17',1],draw(g,s){
  const cam=base.zoom(.98+.035*inout(s.u),960,668);
  const taut=ease(s.since('p07s16',.05)/.5);
  const turn=inout(s.since('p07s17')/(s.cue('p07s17',1)-s.cue('p07s17')+.4))*11*DEG;
- const S=scene(cam);
+ const S=scene(cam).clearText({strict:true});
  S.decal((g,c)=>wheel(g,c,{dir:1,turn,coral:[0,0,0,0]}));
- robotArm(S,0,0,s.since('p07s16')<0?s.t:s.cue('p07s16'),1.2,1.55,.5);    // the machine stops; it does not decide
+ arm(S,0,0,s.since('p07s16')<0?s.t:s.cue('p07s16'),1.2,1.55,{z:.5,turn:-.5});  // the machine stops; it does not decide
  let held=0;
  const ropes=ROPES.map((o,i)=>{
   const[gx,gy]=o.G,D=Math.hypot(gx,gy),ga=Math.atan2(gy,gx),a0=ga-Math.acos(WH.R/D);
@@ -338,6 +331,6 @@ shot({id:'7f',from:['p07s15'],to:['p07s17',1],draw(g,s){
   lead(g,'ঠিক করে',960,128,86,b+.05,{align:'center'});
   key(g,'মানুষ',960,296,180,s.since('p07s16',.45),{align:'center'});
  }
- credit(g,{pill:true});
+ credit(g);
 }});
 })();

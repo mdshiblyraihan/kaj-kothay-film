@@ -64,7 +64,7 @@ const P3_WAYS=[   // direction of the road, how many take it, the words, when
 const P3_ROAD=3.3;
 function p3_cross(){
  return P3_WAYS.map((w,a)=>{const[dx,dy]=w.d,R=rng(331+a);
-  return loose(w.n,[1.75,-1.3,8.3,1.3],.9,{seed:341+a}).map(([u,v],i)=>({x:dx*u-dy*v,y:dy*u+dx*v,u,...look(i+a*40,61),
+  return loose(w.n,[1.75,-1.3,8.3,1.3],.76,{seed:341+a}).map(([u,v],i)=>({x:dx*u-dy*v,y:dy*u+dx*v,u,...look(i+a*40,61),
     dir:face(-dx,-dy)+R.range(-.9,.9),late:(8.3-u)/6.5}))});
 }
 shot({id:'3c',from:['p03s05'],to:['p03s06',1],draw(g,s){
