@@ -29,7 +29,7 @@ function water(g,cam,base,r,t){
   groundPoly(g,cam,[W2([x-q[3]*len/2,y-q[4]*len/2]),W2([x+q[3]*len/2,y+q[4]*len/2])],{stroke:'#e9f2f4',width:2.4,close:false,alpha:Math.sin(u*PI)*.9})}
 }
 /* a paddy plot: four world corners, rows of rice tufts */
-function paddy(g,cam,q,tone,seed,dense=true){
+function paddy(g,cam,q,tone,seed,dense=true,skip=null){
  groundPoly(g,cam,q,{fill:PLOT[tone%4]});
  groundPoly(g,cam,q,{stroke:'#f7fafa',width:7});
  if(!dense)return;
@@ -38,7 +38,7 @@ function paddy(g,cam,q,tone,seed,dense=true){
  g.save();g.strokeStyle='#8ba3ad';g.lineWidth=Math.max(1,cam.k*.028);g.lineCap='round';g.beginPath();
  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const u=(i+.5)/nx,v=(j+.5)/ny;
   const x=lerp(lerp(q[0][0],q[1][0],u),lerp(q[3][0],q[2][0],u),v),y=lerp(lerp(q[0][1],q[1][1],u),lerp(q[3][1],q[2][1],u),v);
-  const[px,py]=cam.p(x,y);if(px<-20||px>W+20||py<-20||py>H+20)continue;
+  const[px,py]=cam.p(x,y);if(px<-20||px>W+20||py<-20||py>H+20||skip&&skip(px,py))continue;
   const k=.7+hash(i*13+j*7+seed)*.6;
   g.moveTo(px,py);g.lineTo(px-h*.55,py-h*k*.8);g.moveTo(px,py);g.lineTo(px,py-h*k*1.15);g.moveTo(px,py);g.lineTo(px+h*.55,py-h*k*.8)}
  g.stroke();g.restore();
@@ -86,9 +86,9 @@ shot({id:'8a',from:['p08s01'],to:['p08s02',1],draw(g,s){
  const cam=L.base.zoom(1.05-.05*inout(s.u),960,420);
  assertCount(L.people.length,140,'8a youth, one = one lakh');
  const S=scene(cam).clearText({strict:true,source:'বিশ্বব্যাংক, মার্চ ২০২৬',legend:'১ জন = ১ লাখ'});
- S.decal((g,c)=>{for(const p of L.plots)paddy(g,c,p.q,p.tone,p.seed);water(g,c,L.base,L.arm,s.t);water(g,c,L.base,L.main,s.t)});
+ S.decal((g,c)=>{for(const p of L.plots)paddy(g,c,p.q,p.tone,p.seed,true,(x,y)=>x<1130&&y<490||x<600&&y>985||x>1560&&y<130);water(g,c,L.base,L.arm,s.t);water(g,c,L.base,L.main,s.t)});
  // boats ride the current
- [[.30,1.4,true],[.55,1.15,false],[.74,1.3,true]].forEach(([u0,scale,shelter],i)=>{
+ [[.30,1.4,true],[.55,1.2,true],[.74,1.3,true]].forEach(([u0,scale,shelter],i)=>{
   const m=L.main.mid,u=clamp(u0+(i%2?-1:1)*s.t*.006,0,.999),f=u*(m.length-1),j=f|0,q=m[j],n=m[j+1];
   const p=[lerp(q[0],n[0],f-j),lerp(q[1],n[1],f-j)],[x,y]=L.base.toWorld(...p),[x2,y2]=L.base.toWorld(p[0]+q[3]*(i%2?-10:10),p[1]+q[4]*(i%2?-10:10));
   nouka(S,{x,y,a:Math.atan2(y2-y,x2-x),scale,shelter});
@@ -113,14 +113,14 @@ shot({id:'8a',from:['p08s01'],to:['p08s02',1],draw(g,s){
 /* ---------- 8b: 87 on the deck of the ghat, 53 left on the other bank ---------- */
 const DECK={w:12.4,d:11.0,h:.9,cols:10,rows:9};
 shot({id:'8b',from:['p08s03'],to:['p08s04',1],draw(g,s){
- const base=camera({k:56,yaw:21*DEG,sx:1350,sy:555});
- const cam=base.zoom(.985+.035*inout(s.u),1000,560);
+ const base=camera({k:52,yaw:21*DEG,sx:1350,sy:468});
+ const cam=base.zoom(.985+.028*inout(s.u),1100,500);
  const data=s.once('people',()=>{
   const R=rng(41),holes=new Set([0,9,85]);
   const on=[];for(let i=0;i<DECK.cols*DECK.rows;i++){if(holes.has(i))continue;const c=i%DECK.cols,r=i/DECK.cols|0;
    on.push({x:(c-(DECK.cols-1)/2)*1.16+R.range(-.14,.14),y:(r-(DECK.rows-1)/2)*1.14+R.range(-.12,.12),...youth(i,21),dir:face(-1,.5)+R.range(-.6,.6)})}
   const ch=river([[690,-120,92],[760,230,104],[600,520,112],[700,800,120],[560,1200,130]]);
-  const out=loose(53,[50,360,620,1010],66,{seed:9,squash:1.15,keep:(x,y)=>!ch.hit(x,y,36)&&!(x<470&&y>950)}).map((q,i)=>{const[x,y]=base.toWorld(...q);return{x,y,sx:q[0],...youth(i,37),dir:face(1,-.2)+R.range(-.6,.6)}});
+  const out=loose(53,[50,425,625,980],62,{seed:9,squash:1.15,keep:(x,y)=>!ch.hit(x,y,36)&&!(x<470&&y>950)}).map((q,i)=>{const[x,y]=base.toWorld(...q);return{x,y,sx:q[0],...youth(i,37),dir:face(1,-.2)+R.range(-.6,.6)}});
   return{on,out,ch};
  });
  assertCount(data.on.length,87,'8b on the deck');assertCount(data.on.length+data.out.length,140,'8b total');
@@ -139,7 +139,7 @@ shot({id:'8b',from:['p08s03'],to:['p08s04',1],draw(g,s){
  nouka(S,{x:bx,y:by,a:Math.atan2(by2-by,bx2-bx),scale:1.15});
  S.render(g);S.checkHeights();
  flat(g,cam,-DECK.w/2,DECK.d/2,0,g=>{
-  text(g,[['৮৭ লাখ',150,600],[' নতুন কাজ',96,200]],8,DECK.h*cam.CE*cam.k/cam.SE+150,{in:s.since('p08s03',.45)});
+  text(g,[['৮৭ লাখ',136,600],[' নতুন কাজ',86,200]],8,DECK.h*cam.CE*cam.k/cam.SE+140,{in:s.since('p08s03',.45)});
  });
  if(s.since('p08s04')>=0){
   text(g,[['ফারাক',90,200]],100,142,{in:s.since('p08s04')});
@@ -150,7 +150,7 @@ shot({id:'8b',from:['p08s03'],to:['p08s04',1],draw(g,s){
 }});
 
 /* ---------- 8c: two fields of two hundred ---------- */
-const FIELD={cols:20,rows:10,dx:.66,dy:.98};
+const FIELD={cols:20,rows:10,dx:.66,dy:1.06};
 FIELD.w=FIELD.cols*FIELD.dx+.7;FIELD.d=FIELD.rows*FIELD.dy+.5;
 const FX=[-7.55,7.55];
 shot({id:'8c',from:['p08s05'],to:['p08s07',1],draw(g,s){
@@ -163,7 +163,7 @@ shot({id:'8c',from:['p08s05'],to:['p08s07',1],draw(g,s){
  assert(red[0].length/200<.04&&Math.abs(red[1].length/200-.135)<1e-9,'8c percentages');
  const S=scene(cam).clearText({strict:true,source:'বাংলাদেশ পরিসংখ্যান ব্যুরো, ২০২৪'});
  S.decal((g,c)=>{
-  for(let r=-3;r<4;r++)for(let k=-5;k<5;k++)paddy(g,c,rect(k*6.4+1.4,r*5.2+.8,6.4,5.2),(r*3+k)&3,r*11+k,Math.abs(k*6.4+1.4)>15.5||Math.abs(r*5.2+.8)>6.5);
+  for(let r=-3;r<4;r++)for(let k=-5;k<5;k++)paddy(g,c,rect(k*6.4+1.4,r*5.2+.8,6.4,5.2),(r*3+k)&3,r*11+k,Math.abs(k*6.4+1.4)>15.5||r*5.2+.8>6.5);
   for(const x of FX){drawPrism(g,c,rect(x,0,FIELD.w+.5,FIELD.d+.5),0,.16,'white');groundPoly(g,c,rect(x,0,FIELD.w,FIELD.d),{fill:'#e9eef0',z:.16})}
  });
  let n=0;
@@ -203,10 +203,10 @@ function certificate(g,c){
  groundPoly(g,c,star,{fill:'#2a4651',z});groundPoly(g,c,circlePts(sx,sy,.66),{stroke:'#c3d1d6',width:3,z});
 }
 function mortar(S,p,t){ // the board on a graduate's head
- const look_=VARIANTS[p.v%16][0],h=1.79*look_+.02,z=(p.z||0)+h;
+ const look_=VARIANTS[p.v%16][0],h=1.79*look_+.05,z=(p.z||0)+h;
  S.item({x:p.x,y:p.y,key:S.cam.depth(p.x,p.y)+.002,draw:(g,c)=>{
-  drawPrism(g,c,circlePts(p.x,p.y,.115,12),z-.1,z,'ink',{edge:false});
-  const q=rect(p.x,p.y,.44,.44,p.dir+PI/4*0);
+  drawPrism(g,c,circlePts(p.x,p.y,.10,12),z-.1,z,'ink',{edge:false});
+  const q=rect(p.x,p.y,.30,.30,p.dir);
   drawPrism(g,c,q,z,z+.035,'ink',{edge:'#8a9da5'});
   const a=c.p(p.x,p.y,z+.04),b=c.p(q[2][0],q[2][1],z+.04),e=c.p(q[2][0],q[2][1],z-.16);
   g.strokeStyle='#8a9da5';g.lineWidth=Math.max(1,c.k*.022);polyPath(g,[a,b,e],false);g.stroke()}});
@@ -236,7 +236,7 @@ shot({id:'8d',from:['p08s08'],to:['p08s09',1],draw(g,s){
  mortarPerson(S,{...youth(99,29),hair:'short',bag:'pack',...w,z:w.x<CERT.w/2?.18:0},s);
  S.render(g);S.checkHeights();
  // the word printed on the certificate
- flat(g,cam,0,-2.55,-0,g=>text(g,[['সার্টিফিকেট',132,600]],0,0,{align:'center'}),.18);
+ flat(g,cam,-1.1,-2.55,0,g=>text(g,[['সার্টিফিকেট',122,600]],0,0,{align:'center'}),.18);
  const b=s.since('p08s09');
  if(b<0){
   text(g,[['পড়াশোনা',96,200]],1824,802,{align:'right',in:s.since('p08s08')+.25});
