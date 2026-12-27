@@ -211,14 +211,14 @@ const RING=[[962,268],[1446,394],[1684,668],[1500,980],[420,980],[232,668]];
 shot({id:'11e',from:['p11s11'],to:['p11s13',1,5],tail:true,draw(g,s){
  const sun=[lerp(.72,.6,inout(prog(s.t,0,s.dur))),lerp(.36,.3,inout(prog(s.t,0,s.dur)))];
  const cam=camera({k:54,sun});
- const S=scene(cam),SC=1.6,SIZE=2.42,C=cam.toWorld(960,630);
+ const S=scene(cam),SC=1.85,SIZE=2.36,C=cam.toWorld(960,630);
  // the chair of 1g, still empty: yours. The view draws back and it settles among the others
  const back=inout(prog(s.t,0,.9)),main=cam.toWorld(lerp(CHAIR_AT[0],440,back),lerp(CHAIR_AT[1],356,back));
  chair(S,{x:main[0],y:main[1],scale:lerp(166/54,SC,back)});
  RING.forEach(([sx,sy],i)=>{
   const t0=s.cue('p11s11',.1)+[0,1,2,3,5,4][i]*.22,u=out((s.t-t0)/1.5);
   if(s.t<t0)return;
-  const far=1-u,px=sx+(sx-960)*far*1.1,py=sy+(sy-600)*far*1.35+(i==0?-far*260:0);
+  const far=1-u,low=i==3||i==4,px=sx+(low?0:(sx-960)*far*1.1),py=sy+(low?far*460:(sy-600)*far*1.35)+(i==0?-far*260:0);   // the two near ones rise straight up, clear of the credit
   const[x,y]=cam.toWorld(px,py),turn=face(C[0]-x,C[1]-y);
   const taken=[0,1,2,5].includes(i);
   chair(S,{x,y,scale:SC,turn,sitter:taken,mat:taken?'mid':'ink'});

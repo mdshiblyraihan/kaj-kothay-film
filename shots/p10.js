@@ -46,20 +46,19 @@ const ICONS=[
  ['খাবার',0,[262,455],g=>{g.fillRect(-11,-80,22,270);const grain=(x,y,a,rx,ry)=>{g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(0,-ry-22);g.bezierCurveTo(rx*1.3,-ry*.45,rx*1.3,ry*.6,0,ry);g.bezierCurveTo(-rx*1.3,ry*.6,-rx*1.3,-ry*.45,0,-ry-22);g.fill();g.restore()};
    grain(0,-130,0,34,60);for(const y of[-25,108]){grain(-76,y,-.72,30,66);grain(76,y,.72,30,66)}}],
  ['পানি',.22,[614,715],g=>{g.beginPath();g.moveTo(0,-175);g.bezierCurveTo(55,-80,128,-5,128,55);g.arc(0,55,128,0,Math.PI);g.bezierCurveTo(-128,-5,-55,-80,0,-175);g.fill()}],
- ['বিদ্যুৎ',.44,[966,455],g=>{g.lineWidth=30;g.lineCap='round';g.lineJoin='round';const L=(a,b,c,d)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()};
-   L(-112,185,-20,-190);L(112,185,20,-190);L(-20,-190,20,-190);            // the tapering legs
-   L(-165,-108,165,-108);L(-140,-10,140,-10);                              // two crossarms
-   L(-165,-108,-165,-70);L(165,-108,165,-70);L(-140,-10,-140,28);L(140,-10,140,28);
-   L(-66,0,88,88);L(66,0,-88,88);L(-90,92,90,92)}],
+ ['বিদ্যুৎ',.44,[966,455],g=>{g.lineWidth=25;g.lineCap='round';g.lineJoin='round';const L=(a,b,c,d)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()};
+   L(-112,192,-22,-196);L(112,192,22,-196);L(-22,-196,22,-196);            // the tapering legs
+   L(-170,-112,170,-112);L(-145,-22,145,-22);                              // two crossarms
+   L(-76,44,102,150);L(76,44,-102,150);L(-76,44,76,44)},19],
  ['চিকিৎসা',.62,[1318,715],g=>{g.beginPath();g.roundRect(-52,-158,104,316,16);g.roundRect(-158,-52,316,104,16);g.fill()}],
- ['যন্ত্র',.82,[1668,455],g=>{const N=8,R=182,r=128,hw=29;g.beginPath();
+ ['যন্ত্র',.82,[1668,455],g=>{const N=8,R=184,r=118,hw=27;g.beginPath();
    for(let i=0;i<N;i++){const a=i/N*TAU,c=Math.cos(a),s=Math.sin(a),P=(d,w)=>[c*d-s*w,s*d+c*w],b=Math.asin(hw/r);
     g.arc(0,0,r,a-TAU/N+b,a-b);for(const q of[P(R,-hw),P(R,hw),P(r*Math.cos(b),hw)])g.lineTo(...q)}
-   g.closePath();g.moveTo(62,0);g.arc(0,0,62,0,TAU,true);g.fill('evenodd')}],
+   g.closePath();g.moveTo(58,0);g.arc(0,0,58,0,TAU,true);g.fill('evenodd')},20],
 ];
 shot({id:'10b',from:['p10s04'],to:['p10s05',1],draw(g,s){
  const cam=camera({k:33,sun:[1.1,.55]});
- const groups=s.once('g',()=>ICONS.map(([word,f,c,draw],j)=>{const pts=shapePts(draw,360,420,25);
+ const groups=s.once('g',()=>ICONS.map(([word,f,c,draw,gap=25],j)=>{const pts=shapePts(draw,390,420,gap);
    return{word,f,c,p:pts.map((q,i)=>({q,...look(i+j*97,23),col:[0,0,0,1,1,2][i%6]}))}}));
  const z=1+.035*inout(s.u);
  g.save();g.translate(960,560);g.scale(z,z);g.translate(-960,-560);
@@ -239,7 +238,7 @@ shot({id:'10e',from:['p10s11'],to:['p10s16',1],draw(g,s){
  const tm=Math.max(0,s.since('p10s14')),run=tm<.8?tm*tm/1.6:tm-.4;      // the motor eases up to speed
  machine(S,0,0,run,ease(s.since('p10s14',.9)/.15));
  // the one who built it, by the panel
- S.person({x:.55,y:1.6,v:6,col:0,dir:s.since('p10s14')>0?face(1,-.6):Math.PI,pose:s.since('p10s16')>0?'point':'stand'});
+ S.person({x:.15,y:1.45,v:6,col:0,dir:s.since('p10s14')>0?face(1,-.6):Math.PI,pose:s.since('p10s16')>0?'point':'stand'});
  // a few come to see it run, from below the frame and clear of the project sheet
  const go=s.cue('p10s16',.05);
  [[800,915],[1420,985],[1545,945]].forEach(([sx,sy],i)=>{

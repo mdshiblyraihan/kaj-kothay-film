@@ -271,7 +271,7 @@
       {"s":"p11s02","at":0.85,"snd":"stone","db":-9,"pan":0.3}
     ] },
     { "shot": "11b", "cues": [
-      {"s":"p11s04","at":0,"snd":"water","db":-4,"pan":-0.3},
+      {"s":"p11s04","at":0,"snd":"drop","db":-6,"pan":-0.3},
       {"s":"p11s05","at":0,"snd":"chair","db":-7,"pan":0},
       {"s":"p11s06","at":0,"snd":"creak","db":-6,"pan":0.3}
     ] },
