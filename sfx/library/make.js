@@ -1,7 +1,9 @@
-// The effect family. Everything is synthesised (no samples), seeded, so a build is repeatable.
+// The effect family. Physical knocks and clicks are CC0 recordings (../samples, see CREDITS.md),
+// softened, pitched down and layered with synthesis; the rest is synthesised. Seeded, repeatable.
 // Family rules: rounded attack (3 ms or more), low-passed at 4.2 kHz (24 dB/oct), high-passed
 // at 70 Hz, one shared small room, peak -6 dBFS, onset at sample 0.
-const { RATE, db2a, biquad, writeWav } = require('../lib');
+const path = require('path');
+const { RATE, db2a, biquad, writeWav, decode } = require('../lib');
 const VARIANTS = 4, TOP = 4200;
 
 function rng(seed) { let s = seed % 2147483647 || 1; return () => (s = (s * 48271) % 2147483647) / 2147483647; }
@@ -152,10 +154,70 @@ const SOUNDS = {
   }],
 };
 
+// a recording, mono, from just before its attack, at peak 1
+const cache = {};
+function load(file) {
+  if (!cache[file]) {
+    const [L, R] = decode(path.join(__dirname, '../samples', file));
+    const m = L.map((v, i) => (v + R[i]) / 2);
+    let peak = 0;
+    for (const v of m) peak = Math.max(peak, Math.abs(v));
+    let first = 0;
+    while (Math.abs(m[first]) < peak * 0.12) first++;
+    cache[file] = m.subarray(Math.max(0, first - 96)).map(v => v / peak);
+  }
+  return cache[file];
+}
+// rate < 1 lowers the pitch; cut is a gentle low-pass that takes the edge off
+function sample(x, at, file, amp, rate = 1, cut = 4000, length = 0.6) {
+  const src = load(file), k = 1 - Math.exp(-2 * Math.PI * cut / RATE), s = Math.round(at * RATE);
+  const n = Math.min(Math.round(length * RATE), Math.floor((src.length - 1) / rate));
+  let low = 0;
+  for (let i = 0; i < n && s + i < x.length; i++) {
+    const p = i * rate, j = Math.floor(p), v = src[j] + (src[j + 1] - src[j]) * (p - j);
+    low += k * (v - low);
+    x[s + i] += amp * low * rise(i / RATE, 0.003) * Math.min(1, (n - i) / (0.04 * RATE));
+  }
+}
+
+// recorded versions; same [length, room, painter] shape as SOUNDS, which they replace
+const RECORDED = {
+  tap: [0.35, 0.2, (x, r, p) => {
+    sample(x, 0, 'wood_hit_07.ogg', 0.8, 0.8 * p, 3000); sample(x, 0, 'wood_hit_08.ogg', 0.25, 0.65 * p, 1500);
+    mode(x, 0, 185 * p, 0.035, 0.15);
+  }],
+  tile: [0.4, 0.25, (x, r, p) => {
+    sample(x, 0, 'wood_hit_08.ogg', 0.7, 1.15 * p, 3800, 0.2); sample(x, 0, 'click3.wav', 0.2, 0.7 * p, 3000, 0.08);
+    mode(x, 0, 760 * p, 0.02, 0.15); mode(x, 0, 150, 0.04, 0.12);
+  }],
+  stone: [1.0, 0.45, (x, r, p) => {
+    sample(x, 0, 'wood_hit_07.ogg', 0.9, 0.55 * p, 1800); sample(x, 0, 'wood_hit_08.ogg', 0.35, 0.45 * p, 900);
+    mode(x, 0, 88 * p, 0.1, 0.45, 0.006);
+    for (let i = 0; i < 4; i++) sample(x, 0.13 + i * 0.08 + r() * 0.04, 'wood_hit_08.ogg', 0.14 * (1 - i / 5), 0.9 + r() * 0.4, 1800, 0.07);
+  }],
+  relay: [0.3, 0.2, (x, r, p) => {
+    sample(x, 0, 'switch_01.ogg', 0.8, 0.85 * p, 4000); sample(x, 0, 'metal_hit_03.ogg', 0.18, 0.7 * p, 3000, 0.2);
+  }],
+  pen: [0.18, 0.12, (x, r, p) => sample(x, 0, 'click3.wav', 0.8, 0.85 * p, 3500, 0.08)],
+  chair: [0.8, 0.3, (x, r, p) => {
+    sample(x, 0, 'wood_hit_07.ogg', 0.8, 0.5 * p, 2200); sample(x, 0.09, 'wood_hit_08.ogg', 0.45, 0.6 * p, 2000);
+    sample(x, 0.18, 'metal_06.ogg', 0.1, 0.45 * p, 1200, 0.35);
+  }],
+  coin: [0.7, 0.2, (x, r, p) => {
+    for (const [at, a] of [[0, 1], [0.075, 0.45]]) {
+      sample(x, at, 'metal_hit_03.ogg', 0.4 * a, 1.7 * p, 4000, 0.3);
+      mode(x, at, 2140 * p, 0.1, 0.12 * a); mode(x, at, 3170 * p, 0.06, 0.06 * a); // the coin's own ring
+    }
+  }],
+};
+
 // returns { name: [ [L, R], ... variants ] }
-function make() {
+// recordings kept after comparing spectrum and decay with the synthesised version
+const USE_RECORDING = Object.keys(RECORDED);
+function make(recorded = USE_RECORDING) {
   const lib = {};
-  Object.entries(SOUNDS).forEach(([name, [len, wet, paint]], si) => {
+  Object.keys(SOUNDS).forEach((name, si) => {
+    const [len, wet, paint] = recorded.includes(name) ? RECORDED[name] : SOUNDS[name];
     lib[name] = [];
     for (let v = 0; v < VARIANTS; v++) {
       const r = rng(1000 * (si + 1) + 77 * v + 5), pitch = 1 + (v ? (r() - 0.5) * 0.08 : 0);
@@ -176,7 +238,7 @@ function make() {
   return lib;
 }
 
-module.exports = { make };
+module.exports = { make, RECORDED };
 if (require.main === module) {
   for (const [name, vs] of Object.entries(make())) vs.forEach(([L, R], v) => writeWav(`${__dirname}/${name}_${v + 1}.wav`, L, R));
 }

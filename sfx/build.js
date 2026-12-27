@@ -1,4 +1,4 @@
-// Builds effects.wav, music.wav and mix.wav from timing.json, cues.json and music-plan.json.
+// Builds effects.wav, music.wav, mix.wav (level-test.wav with --standin) and two 60 s files for ears from timing.json, cues.json and music-plan.json.
 //   node sfx/build.js [--voice voice.wav] [--standin] [--out dir]
 // --voice    the real narration, starting at 0 s of the film (never commit it)
 // --standin  no voice yet: mix a speech-shaped noise in its place, only to measure levels
@@ -129,7 +129,7 @@ plan.sections.forEach((sec, i) => {
   }
 });
 // ducking, dips and the two long fades, as one smooth gain curve (1 ms steps)
-const M = Math.ceil(LENGTH * 1000), gain = new Float32Array(M);
+const M = Math.ceil(LENGTH * 1000), gain = new Float32Array(M), open = new Float32Array(M); // open = no ducking
 const duckDb = plan.level.underSpeech - plan.level.open;
 const smooth = u => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, u)));
 let si = 0;
@@ -141,13 +141,19 @@ for (let k = 0; k < M; k++) {
   for (const [a, b] of [merged[si - 1], merged[si], merged[si + 1]].filter(Boolean)) {
     duck = Math.max(duck, t < a ? smooth((t - (a - 0.35)) / 0.35) : t <= b ? 1 : 1 - smooth((t - b) / 1.2));
   }
-  let db = duckDb * duck;
+  let db = 0;
   for (const d of dips) db += d.depth * (t < d.t ? smooth((t - (d.t - 0.7)) / 0.55) : 1 - smooth((t - d.t - 0.25) / 1.1));
-  gain[k] = db2a(Math.max(-60, db)) * smooth(t / plan.fadeIn) * smooth((LENGTH - t) / plan.fadeOut);
+  const fade = smooth(t / plan.fadeIn) * smooth((LENGTH - t) / plan.fadeOut);
+  open[k] = db2a(Math.max(-60, db)) * fade;
+  gain[k] = db2a(Math.max(-60, db + duckDb * duck)) * fade;
 }
+const unducked = stereo();
 for (let n = 0; n < N; n++) {
-  const x = n / 48, k = Math.min(M - 2, x | 0), g = gain[k] + (gain[k + 1] - gain[k]) * (x - k);
-  music[0][n] *= g; music[1][n] *= g;
+  const x = n / 48, k = Math.min(M - 2, x | 0), f = x - k;
+  for (let c = 0; c < 2; c++) {
+    unducked[c][n] = music[c][n] * (open[k] + (open[k + 1] - open[k]) * f);
+    music[c][n] *= gain[k] + (gain[k + 1] - gain[k]) * f;
+  }
 }
 
 // ---------- mix, look-ahead limiter at -2 dBFS ----------
@@ -174,7 +180,8 @@ for (let n = 0; n < N; n++) {
   mix[0][n] *= g; mix[1][n] *= g;
 }
 
-const files = { effects: fx, music, mix };
+const MIX = standin ? 'level-test' : 'mix'; // a file holding the stand-in noise is never something to listen to
+const files = { effects: fx, music, [MIX]: mix };
 for (const [name, x] of Object.entries(files)) A.writeWav(path.join(OUT, name + '.wav'), x[0], x[1]);
 function measure(file) {
   const e = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-af', 'ebur128=peak=true', '-f', 'null', '-'], { encoding: 'utf8', maxBuffer: 1 << 28 }).stderr;
@@ -182,12 +189,39 @@ function measure(file) {
   return { I: +/I:\s+(-?[\d.]+)/.exec(sumry)[1], TP: +/Peak:\s+(-?[\d.]+)/.exec(sumry)[1] };
 }
 // true peak must be at most -1.5 dB: trim if inter-sample peaks overshoot
-let m = measure(path.join(OUT, 'mix.wav'));
+let m = measure(path.join(OUT, MIX + '.wav'));
 if (m.TP > -1.5) {
   const g = db2a(-1.6 - m.TP);
   for (const c of mix) for (let n = 0; n < N; n++) c[n] *= g;
-  A.writeWav(path.join(OUT, 'mix.wav'), mix[0], mix[1]);
-  m = measure(path.join(OUT, 'mix.wav'));
+  A.writeWav(path.join(OUT, MIX + '.wav'), mix[0], mix[1]);
+  m = measure(path.join(OUT, MIX + '.wav'));
+}
+
+// ---------- 60 s for ears: no voice, no stand-in, music and effects as between sentences ----------
+const p04 = timing.sentences.filter(s => s.part === 4).pop().end;
+const spans = [[0, 31], [p04 - 20, p04], [LENGTH - 10, LENGTH]];
+function excerpt(x) {
+  const parts = spans.map(([a, b]) => [Math.round(a * RATE), Math.round(b * RATE)]);
+  return x.map(ch => {
+    const out = new Float32Array(parts.reduce((s, [a, b]) => s + b - a, 0));
+    let at = 0;
+    for (const [a, b] of parts) {
+      for (let i = a; i < b; i++) out[at + i - a] = ch[i] * Math.min(1, (i - a) / 1440, (b - 1 - i) / 1440);
+      at += b - a;
+    }
+    return out;
+  });
+}
+const onlyFx = excerpt(fx), ears = excerpt(unducked).map((ch, c) => ch.map((v, i) => v + onlyFx[c][i]));
+const lift = db2a(-18 - A.gated(A.kBlocks(...ears))); // the same lift for both files
+for (const [name, x] of [['preview-60s', ears], ['effects-only-60s', onlyFx]]) {
+  for (const ch of x) for (let i = 0; i < ch.length; i++) ch[i] *= lift;
+  const wav = path.join(OUT, name + '.wav');
+  A.writeWav(wav, x[0], x[1]);
+  const r = measure(wav);
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', wav, '-c:a', 'aac', '-b:a', '192k', path.join(OUT, name + '.m4a')]);
+  say(`${name}: ${r.I} LUFS, true peak ${r.TP} dBTP`);
+  if (r.TP > -1.5) fail(name + ': true peak above -1.5 dB');
 }
 
 require('./check')({ say, fail, measure, mixLevel: m, limited: limited / N, OUT, lib, placed, fx, music, voice, voiceKind: voiceFile ? 'real voice' : standin ? 'stand-in noise' : 'no voice', starts, edits, dips, cueFile, plan, timing, when, merged, N, LENGTH });

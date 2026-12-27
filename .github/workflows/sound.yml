@@ -17,13 +17,15 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       # the stand-in noise takes the voice's place so levels can be measured; effects and music are unaffected apart from ducking
       - run: node sfx/build.js --standin
-      - run: ffmpeg -v error -i sfx/out/mix.wav -c:a aac -b:a 192k sfx/out/preview.m4a && cp sfx/out/report.txt sfx/out/preview-report.txt
+      - run: ffmpeg -v error -i sfx/out/level-test.wav -c:a aac -b:a 192k sfx/out/level-test.m4a
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: sound-preview
+          name: sound-listen
           path: |
-            sfx/out/preview.m4a
-            sfx/out/preview-report.txt
+            sfx/out/preview-60s.m4a
+            sfx/out/effects-only-60s.m4a
+            sfx/out/report.txt
             sfx/library/*.wav
       - uses: actions/upload-artifact@v4
         if: always()
