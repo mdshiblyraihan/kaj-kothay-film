@@ -86,13 +86,13 @@ shot({id:'3c',from:['p03s05'],to:['p03s06',1],draw(g,s){
    S.person({...p,...m,red,dir:m.s!=null?m.dir:m.dir+sway(s.t,i+a*30)});
   })});
  S.render(g);S.checkHeights();
- text(g,[['না।',210,600]],960,250,{align:'center',in:s.since('p03s05')+.25});
+ flat(g,cam,0,0,0,g=>text(g,[['না।',150,600,CORAL]],0,48,{align:'center',in:s.since('p03s05')+.25}),0);
  // every word lies beside its own road
  const lay=(w,X,Y,angle,align)=>flat(g,cam,X,Y,angle,g=>text(g,[[w.word,82,600]],0,0,{align,in:s.since('p03s06',w.at)}));
- lay(P3_WAYS[0],4.2,-2.3,0,'left');
- lay(P3_WAYS[1],-4.2,3.9,0,'right');
- lay(P3_WAYS[2],4.0,-3.6,-90*DEG,'left');
- lay(P3_WAYS[3],-2.4,4.0,-90*DEG,'right');
+ lay(P3_WAYS[0],3.0,3.7,0,'left');
+ lay(P3_WAYS[1],-3.6,3.9,0,'right');
+ lay(P3_WAYS[2],-3.0,-3.0,-90*DEG,'left');
+ lay(P3_WAYS[3],-3.0,3.6,-90*DEG,'right');
  legend(g,'১ জন = ১ কোটি');credit(g);
 }});
 

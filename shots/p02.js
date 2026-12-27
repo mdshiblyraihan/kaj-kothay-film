@@ -7,27 +7,27 @@ function p2a_field(){
  // shuffle places so that the coral ones are truly scattered
  const R=rng(211),order=[...Array(1000).keys()];for(let i=999;i>0;i--){const j=R.int(i+1);[order[i],order[j]]=[order[j],order[i]]}
  const bad=new Set([...red].map(i=>order[i]));
- return grid(1000,40,-19.5*.95,-12*1.13,.95,1.13,{jitter:.09,seed:5}).map((q,i)=>({x:q[0],y:q[1],...look(i,41),dir:R.range(-.35,.35),out:bad.has(i),late:R()}));
+ return grid(1000,50,-24.5*.93,-9.5*1.1,.93,1.1,{jitter:.09,seed:5}).map((q,i)=>({x:q[0],y:q[1],...look(i,41),dir:R.range(-.35,.35),out:bad.has(i),late:R()}));
 }
 shot({id:'2a',from:['p02s01'],to:['p02s03',1],draw(g,s){
  const field=s.once('field',p2a_field);
  assertCount(field.length,1000,'2a');assertCount(field.filter(p=>p.out).length,49,'2a jobless');
  const second=s.since('p02s03',0)>=0;
- const wide=camera({k:31,yaw:-18*DEG,sx:1225,sy:556});
+ const wide=camera({k:34,yaw:-8*DEG,sx:970,sy:668});
  const cam=second?camera({k:82,yaw:14*DEG,sx:960,sy:1345}).zoom(1+.05*inout(prog(s.t,s.cue('p02s03'),s.dur)),960,620)
-                 :wide.zoom(.97+.04*inout(prog(s.t,0,s.cue('p02s03'))),1225,556);
+                 :wide.zoom(.975+.025*inout(prog(s.t,0,s.cue('p02s03'))),970,668);
  const S=second?scene(cam).clearText({source:'আন্তর্জাতিক শ্রম সংস্থা (ILO), জানুয়ারি ২০২৬'}):scene(cam),turn=s.since('p02s02',.7);
  field.forEach((p,i)=>{const red=p.out&&turn>p.late*.8;S.person({...p,red,dir:p.dir+sway(s.t,i,.13)})});
  S.render(g,{shadow:.17});
  if(!second){
+  const along=draw=>flat(g,cam,-23,-12.2,0,draw);
   if(turn<-3.2){
-   text(g,[['প্রথমে একটা',76,200]],96,452,{in:s.since('p02s01',0)+.3});
-   text(g,[['ভালো খবর',112,600]],94,590,{in:s.since('p02s01',.5)});
+   along(g=>{text(g,[['প্রথমে একটা ',96,200],['ভালো খবর',150,600]],0,0,{in:s.since('p02s01',0)+.3})});
   }else{
-   text(g,[['বিশ্বে বেকারত্ব',66,200]],96,330,{in:turn+3.2});
-   text(g,[['২০২৬ সালে',54,500]],98,224,{in:s.since('p02s02',.34)});
-   text(g,[['৪.৯%',210,600,CORAL]],88,560,{in:turn});
-   text(g,[['১০০০ জনে ৪৯',56,500]],98,668,{in:s.since('p02s02',.82)});
+   along(g=>{text(g,[['বিশ্বে বেকারত্ব ',96,200]],0,0,{in:turn+3.2});
+    text(g,[['৪.৯%',210,600,CORAL]],textWidth([['বিশ্বে বেকারত্ব ',96,200]]),0,{in:turn});
+    text(g,[['২০২৬ সালে',52,500]],4,-132,{in:s.since('p02s02',.34)});
+    text(g,[['১০০০ জনে ৪৯',56,500]],1500,0,{align:'right',in:s.since('p02s02',.82)})});
   }
  }else{
   text(g,[['শুনতে খুব ',112,200],['খারাপ লাগে না',112,600]],960,206,{align:'center',in:s.since('p02s03')+.15});
@@ -95,10 +95,10 @@ shot({id:'2b',from:['p02s04'],to:['p02s05',1],draw(g,s){
 }});
 
 shot({id:'2c',from:['p02s06'],to:['p02s06',1],draw(g,s){
- const end=camera({k:37,el:58*DEG,sx:400,sy:742});
+ const end=camera({k:37,el:58*DEG,yaw:-8*DEG,sx:400,sy:742});
  const data=s.once('p',()=>{
   const R=rng(231),inside=loose(P2_IN,[-P2_R,-P2_R,P2_R,P2_R],.64,{seed:233,keep:(x,y)=>Math.hypot(x,y)<P2_R-.35}).map((q,i)=>({x:q[0],y:q[1],...look(i,51),dir:R.range(-.7,.7)}));
-  const out=loose(P2_ALL-P2_IN,[[1085,135],[1870,150],[1880,975],[1500,985],[700,990],[720,900],[770,640],[660,440],[1085,430]],49,
+  const out=loose(P2_ALL-P2_IN,[[1085,135],[1870,150],[1880,975],[1500,985],[700,990],[720,900],[770,640],[700,490],[1085,420]],48,
     {seed:232,squash:1.15,keep:(px,py)=>{const[x,y]=end.toWorld(px,py);return Math.hypot(x,y)>P2_R+1&&!(px>1500&&py>970)}})
    .map((q,i)=>{const[x,y]=end.toWorld(...q);return{x,y,...look(i,59),red:true,dir:R.range(-.8,.8),wait:i%4==0}});
   return{inside,out};
@@ -111,8 +111,9 @@ shot({id:'2c',from:['p02s06'],to:['p02s06',1],draw(g,s){
  data.inside.forEach((p,i)=>S.person({...p,dir:p.dir+sway(s.t,i)}));
  data.out.forEach((p,i)=>S.person({...p,pose:p.wait?'wait':'stand',dir:p.dir+sway(s.t,i+300)}));
  S.render(g,{shadow:.18});
- text(g,[['কাজ চান, কাজ নেই',80,200]],98,148,{in:s.since('p02s06',.42)});
- text(g,[['৪০.৮ কোটি',196,600,CORAL]],92,350,{in:s.since('p02s06',.74)});
+ flat(g,end,...end.toWorld(100,232),0,g=>{
+  text(g,[['কাজ চান, কাজ নেই',84,200]],0,-20,{in:s.since('p02s06',.42)});
+  text(g,[['৪০.৮ কোটি',188,600,CORAL]],-4,180,{in:s.since('p02s06',.74)})});
  legend(g,'১ জন = ১০ লাখ',{in:s.since('p02s06',.42)});
  source(g,'আন্তর্জাতিক শ্রম সংস্থা (ILO), জানুয়ারি ২০২৬');credit(g);
 }});
@@ -171,7 +172,7 @@ shot({id:'2d',from:['p02s07'],to:['p02s08',1],draw(g,s){
  S.render(g);S.checkHeights();
  for(const w of P2_WORK)if(w.word)flat(g,cam,w.x,1.08,0,g=>text(g,[[w.word,60,500]],0,0,{align:'center',in:s.since('p02s08',w.at)}));
  flat(g,cam,-9.6,6.05,0,g=>{
-  text(g,[['২০০ কোটির বেশি',136,600]],0,0,{in:s.since('p02s07',.62)});
+  text(g,[['২০০ কোটির বেশি',136,600,CORAL]],0,0,{in:s.since('p02s07',.62)});
   text(g,[['অনানুষ্ঠানিক কাজ',104,200]],4,140,{in:s.since('p02s07',.8)});
  });
  source(g,'আন্তর্জাতিক শ্রম সংস্থা (ILO), জানুয়ারি ২০২৬');credit(g);
@@ -180,7 +181,7 @@ shot({id:'2d',from:['p02s07'],to:['p02s08',1],draw(g,s){
 /* ---------- 2e: not just work, good work ---------- */
 shot({id:'2e',from:['p02s09'],to:['p02s10',1],draw(g,s){
  const z=1+.04*inout(s.u),cam=camera({k:104,sun:[1.25,.62]});
- const lead=[['শুধু কাজ না,',210,200]],a=[['ভালো ',350,600]],b=[['কাজ',350,600]];
+ const lead=[['শুধু কাজ না,',210,200]],a=[['ভালো ',350,600,CORAL]],b=[['কাজ',350,600]];
  const x=Math.round(960-(textWidth(a)+textWidth(b))/2),base=900;
  const top=s.once('top',()=>{setFont(MEASURE,350,600);return base-MEASURE.measureText('কজ').actualBoundingBoxAscent});
  const stop=x+textWidth(a)+textWidth(b)*.55;

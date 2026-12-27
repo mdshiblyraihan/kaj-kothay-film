@@ -58,32 +58,33 @@ shot({id:'1a',from:['p01s01'],to:['p01s01',1],draw(g,s){
  source(g,'জাতিসংঘ, World Population Prospects 2024');credit(g);
 }});
 
-/* ---------- 1e: the question inside a ring of people ---------- */
+/* ---------- 1e: the question inside a gathering of people ---------- */
 function ring_layout(){
- const R=rng(5),rings=[];
- // superellipse bands around the clearing, outer ones walk
- for(let j=0;j<16;j++){
-  const a=790+j*44,b=322+j*37,pow=2.6,path=[];
-  for(let i=0;i<=240;i++){const t=i/240*TAU,c=Math.cos(t),s=Math.sin(t);path.push([960+a*Math.sign(c)*Math.pow(Math.abs(c),2/pow),545+b*Math.sign(s)*Math.pow(Math.abs(s),2/pow)])}
-  if(b<330||a<0)continue;
-  const n=Math.floor(pathLength(path)/(j<3?35:40));
-  rings.push({j,path,n,walk:j>=3&&j%3!=2,sense:j%2?1:-1,people:[...Array(n)].map((_,i)=>({d:(i+R.range(.3,.7))/n,v:R.int(16),col:[0,0,1,1,2,3,4][R.int(7)],var:R.int(12),size:R()<.06?.7:1,off:R.range(-4,4),turn:R.range(-.25,.25)}))});
+ const R=rng(5),people=[],q=(x,y)=>Math.pow(Math.abs(x-960)/760,2.6)+Math.pow(Math.abs(y-545)/320,2.6);
+ // the edge of the clearing wanders: people never stand on a drawn line
+ const wob=(x,y)=>{const a=Math.atan2((y-545)*2,x-960);return 1+.17*Math.sin(a*3+1.3)+.12*Math.sin(a*7+.4)+.08*Math.sin(a*13)};
+ let row=0;
+ for(let sy=-10;sy<H+80;sy+=33,row++)for(let sx=-40+(row%2)*20;sx<W+60;sx+=40){
+  const x=sx+R.range(-12,12),y=sy+R.range(-9,9),d=q(x,y)/wob(x,y);
+  if(d<1+R.range(-.04,.22))continue;if(d>1.3&&R()<.1)continue;if(y>990&&x>1500)continue;
+  people.push({sx:x,sy:y,d,turn:R.range(-.45,.45),v:R.int(16),col:[0,0,1,1,2,3,4][R.int(7)],var:R.int(12),size:R()<.07?.7:1,late:R(),pose:R()<.16?'wait':R()<.08?'phone':'stand'});
  }
- return rings;
+ // a few have stepped forward on their own
+ for(const[x,y]of[[215,455],[1715,700],[560,838],[1310,250],[1668,318]])people.push({sx:x,sy:y,d:.9,turn:R.range(-.2,.2),v:R.int(16),col:R.int(3),var:R.int(12),size:1,late:R(),pose:'stand'});
+ return people;
 }
 shot({id:'1e',from:['p01s06'],to:['p01s06',1],draw(g,s){
- const cam=camera({k:34,sun:[1.25,.62]}),rings=s.once('rings',ring_layout);
- const z=1+.07*inout(s.u);
+ const cam=camera({k:44,sun:[1.25,.62]});
+ const people=s.once('people',()=>ring_layout().map(p=>{const[x,y]=cam.toWorld(p.sx,p.sy);return{...p,x,y}}));
+ const z=1+.07*inout(s.u),[cx,cy]=cam.toWorld(960,545);
  g.save();g.translate(960,545);g.scale(z,z);g.translate(-960,-545);
  const S=scene(cam);
- S.clearText();
- const paths=s.once('paths',()=>rings.map(r=>r.path.map(p=>cam.toWorld(p[0],p[1]))));
- rings.forEach((r,j)=>{const path=paths[j],len=pathLength(path);
-  r.people.forEach((p,i)=>{
-   if(r.walk){const q=stroll(r.sense>0?path:path.slice().reverse(),s.t,.75,p.d*len,p.size);S.person({...p,x:q.x,y:q.y,dir:q.dir,s:q.s})}
-   else{const q=pathAt(path,p.d*len),[sx,sy]=cam.p(q[0],q[1]),[x,y]=cam.toWorld(sx,sy+p.off);
-    const[cx,cy]=cam.toWorld(960,545);S.person({...p,x,y,dir:face(cx-x,cy-y)+p.turn+sway(s.t,i,.12)})}
-  })});
+ people.forEach((p,i)=>{
+  const dir=face(cx-p.x,cy-p.y)+p.turn+sway(s.t,i,.12);
+  if(p.d<1.35&&p.late<.2){const h=Math.hypot(cx-p.x,cy-p.y),to=[p.x+(cx-p.x)/h*.7,p.y+(cy-p.y)/h*.7];
+   S.person({...p,pose:'stand',...walk([[p.x,p.y],to],s.t,p.late*5,p.late*5+1.3,{startFace:dir,face:dir,size:p.size})})}
+  else S.person({...p,dir});
+ });
  S.render(g);g.restore();
  const lead=[['এত মানুষ',128,200]],a=[['কাজ করবে ',184,600]],b=[['কোথায়?',184,600,CORAL]];
  const wa=textWidth(a),x=960-(wa+textWidth(b))/2;
@@ -159,12 +160,13 @@ shot({id:'1b',from:['p01s02'],to:['p01s03',1],draw(g,s){
 const P1C={xs:[...Array(9)].map((_,i)=>(i-4)*2.5),people:[1,4,7]};
 shot({id:'1c',from:['p01s04'],to:['p01s04',1],draw(g,s){
  const robots=s.since('p01s04',.36)>=0;
- const cam=robots?camera({k:80,yaw:-23*DEG,sx:1010,sy:690}).zoom(1+.04*prog(s.t,s.cue('p01s04',.36),s.dur),1000,700)
-                 :camera({k:74,yaw:25*DEG,sx:1010,sy:500}).zoom(1+.035*s.u,960,540);
+ const cam=robots?camera({k:96,yaw:-15*DEG,sx:965,sy:545}).zoom(1+.04*prog(s.t,s.cue('p01s04',.36),s.dur),1000,700)
+                 :camera({k:94,yaw:14*DEG,sx:960,sy:520}).zoom(1+.03*s.u,960,540);
  const S=scene(cam);
  const belt=S.box({x:0,y:0,w:25,d:.95,h:.8,mat:'pale',top:(g,c,z)=>{groundPoly(g,c,rect(0,0,25,.6),{fill:'#3f5864',z});
    for(let i=0;i<34;i++){const x=-12.5+((i*.75+s.t*.7)%25.5);groundPoly(g,c,[[x,-.29],[x,.29]],{stroke:'#637983',width:2,z,close:false})}}});
  for(let i=0;i<11;i++){const x=-12.5+((i*2.5+1.25+s.t*.7)%27.5);if(x<12.2)S.box({x,y:0,w:.55,d:.42,z0:.8,h:.34,mat:'white',on:belt,edge:INK})}
+ for(const[x,y,i]of(robots?[[-7.6,-6.4,0],[1.2,-7.4,1],[9.4,-6.6,2]]:[[-6.4,-6.4,0],[2.6,-6.8,1],[10.6,-6.2,2]]))factory(S,{x,y,w:5.4,d:2.4,h:1.1,teeth:4,rise:.6,chimneys:1+i%2});
  let people=0,arms=0;
  P1C.xs.forEach((x,i)=>{
   if(!robots||P1C.people.includes(i)){people++;S.person({x,y:-.82,...look(i,21),dir:(hash(i)-.5)*.35,pose:'bench',ph:(s.t*.9+hash(i+3))%1,size:1})}
@@ -172,8 +174,8 @@ shot({id:'1c',from:['p01s04'],to:['p01s04',1],draw(g,s){
    const arm=robotArm(S,{x,y:-1.32,turn:.12*a,a1:.3+.09*a,a2:2.2+.13*Math.cos(s.t*3.1+i*1.7),grip:.5+.4*a,scale:1.08});arm.d=cam.depth(x,.1)}});
  assertCount(people,robots?3:9,'1c people');assertCount(arms,robots?6:0,'1c arms');
  S.render(g);S.checkHeights();
- if(!robots)flat(g,cam,-9.6,4.1,0,g=>text(g,[['কারখানায়',190,200]],0,0,{in:s.since('p01s04',0)+.15}));
- else flat(g,cam,-7.4,3.3,0,g=>{text(g,[['কারখানায় ',116,200],['রোবট',196,600]],0,0,{in:s.since('p01s04',.36)+.1})});
+ if(!robots)flat(g,cam,-8.6,3.1,0,g=>text(g,[['কারখানায়',250,200]],0,0,{in:s.since('p01s04',0)+.15}));
+ else flat(g,cam,-8.2,3.15,0,g=>{text(g,[['কারখানায় ',168,200],['রোবট',276,600,CORAL]],0,0,{in:s.since('p01s04',.36)+.1})});
  credit(g);
 }});
 
