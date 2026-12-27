@@ -114,8 +114,8 @@ shot({id:'6b',from:['p06s03'],to:['p06s05',1],draw(g,s){
   apartment(S,{x:b.x,y:b.y,w:b.w,d:b.d,floors:Math.max(.15,fl),floorH:.62,bays:3,mat:b.mat});
  }
  S.render(g);
- const col=(i,year,num,at,color=INK,yearAt=at)=>flat(g,cam,EDGE[i]+(i==2?-4:.6),front,0,g=>{
-  text(g,[[year,58,200]],4,84,{in:yearAt});text(g,[[num,106,600,color]],0,214,{in:at-.08})});
+ const col=(i,year,num,at,color=INK,yearAt=at)=>flat(g,cam,EDGE[i]+(i==2?-5.5:.6),front,0,g=>{
+  text(g,[[year,58,200]],4,84,{in:yearAt});text(g,i==2?[['৫ কোটির ',100,600,color],['বেশি',64,200,color]]:[[num,100,600,color]],0,212,{in:at-.08})});
  col(0,'বৃহত্তর ঢাকার মানুষ, ২০০০','১.৭৪ কোটি',s.since('p06s03',.55),INK,s.since('p06s03',.12));
  col(1,'এখন','৩.৬৬ কোটি',s.since('p06s04',.1));
  col(2,'২০৫০ সালে','৫ কোটির বেশি',s.since('p06s05',.25),CORAL);
@@ -362,7 +362,7 @@ shot({id:'6e',from:['p06s12'],to:['p06s13',1],draw(g,s){
  yard(S,-6.5,8);
  for(let i=0;i<7;i++)barrier(S,{x:-9.6+i*3.2,y:12.6,len:3});
  const crowd=s.once('crowd',()=>{const R=rng(91),pts=loose(44,[-12,14.1,8.2,19.2],.92,{seed:14});return pts.map(([x,y],i)=>({x,y,...look(i,91),size:i%7==3?.68:1,dir:Math.PI+R.range(-.45,.45),pose:i%5==1?'wait':'stand'}))});
- crowd.forEach((p,i)=>S.person({...p,dir:p.dir+sway(s.t,i)}));
+ crowd.forEach((p,i)=>{const[px,py]=base.p(p.x,p.y);if(px>1540&&py>990)return;S.person({...p,dir:p.dir+sway(s.t,i)})});   // none behind the credit
  S.render(g);S.checkHeights();
  wall(g,cam,base,84,715,g=>{
   text(g,[['তবে সাবধান',62,500,SUB]],10,-505,{in:s.since('p06s12',.05)});

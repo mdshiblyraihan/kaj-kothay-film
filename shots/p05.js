@@ -213,7 +213,7 @@ function phoneAt(S,ox,oy,s,{people=true}={}){
     fillR(g,w/2-.7,.33,1.4,.11,'#10222b',.05);
    })}});
  if(people){
-  const P=[[-3.7,1.9,'phone',face(1,-.4),1],[-2.7,3.0,'stand',face(.6,-1),2],[3.5,.7,'phone',face(-1,-.2),5],[1.4,3.2,'point',face(-.5,-1),3],[-4.8,3.4,'phone',0,12]];
+  const P=[[-3.7,1.9,'phone',face(1,-.4),1],[-2.7,3.0,'stand',face(.6,-1),2],[3.5,.7,'phone',face(-1,-.2),5],[-4.8,3.4,'phone',0,12]];
   P.forEach(([x,y,pose,dir,i])=>S.person({x:ox+x,y:oy+y,pose,dir:dir+sway(s.t,i),...look(i,11)}));
   const w1=walk([[ox-9,oy+4.6],[ox-2.6,oy+4.6]],s.t,0,4,{face:Math.PI});S.person({...w1,pose:'stand',...look(21,11)});
  }
