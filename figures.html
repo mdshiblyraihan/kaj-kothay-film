@@ -1,0 +1,59 @@
+<!doctype html><meta charset="utf-8"><title>figure sheet</title>
+<link rel="stylesheet" href="fonts/anek.css">
+<style>html,body{margin:0;background:#000}canvas{display:block;max-width:100vw}</style>
+<!-- review sheet of every pose, variant and size. ?p=0..6 -->
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="lib/base.js"></script>
+<script src="lib/camera.js"></script>
+<script src="lib/figures.js"></script>
+<script src="lib/world.js"></script>
+<script src="lib/sets.js"></script>
+<script src="lib/type.js"></script>
+<script>
+const C=document.getElementById('c'),G=C.getContext('2d');
+const DIRS=[0,.785,1.571,2.356,3.14,-2.356,-1.571,-.785];
+function start(){G.setTransform(1,0,0,1,0,0);G.fillStyle=GROUND;G.fillRect(0,0,W,H)}
+const label=(t,x,y)=>text(G,[[t,30,500,SUB]],x,y);
+function place(S,cam,px,py,P){
+ const[x,y]=cam.toWorld(px,py);const p={x,y,...P};
+ if(P.pose=='sitchair')chair(S,{x,y,scale:.66,turn:P.dir,sitter:true});
+ if(P.pose=='bench')table(S,{x:x-Math.sin(P.dir)*.62,y:y+Math.cos(P.dir)*.62,rot:P.dir,h:.9,w:1,d:.5});
+ if(P.pose=='push')cart(S,{x:x-Math.sin(P.dir)*.98,y:y+Math.cos(P.dir)*.98,dir:P.dir,load:5});
+ if(P.pose=='climb'){ladder(S,{x:x-Math.sin(P.dir)*.45,y:y+Math.cos(P.dir)*.45,h:2.1,run:.05,turn:P.dir});p.z=.25}
+ S.person(p);
+}
+function posePage(rows){
+ start();const cam=camera({k:118,sun:[.7,.34]}),S=scene(cam);
+ rows.forEach((r,j)=>{DIRS.forEach((d,i)=>{
+  const P={dir:d,v:(j*5+i)%16,col:(i+j)%3,var:i,pose:r.pose};
+  if(r.walk){P.s=i/8*1.1;P.dir=r.dir}
+  if(r.pose=='push'){P.s=i*.14;P.hair=P.hair}
+  if(r.pose=='climb')P.ph=i/8;
+  if(r.pose=='bench')P.ph=i/8;
+  place(S,cam,150+i*232,210+j*265,P)})});
+ S.render(G);rows.forEach((r,j)=>label(r.name,24,60+j*265));
+ return C.toDataURL('image/png');
+}
+function variantPage(red){
+ start();const cam=camera({k:188,sun:[.6,.3]}),S=scene(cam);
+ for(let v=0;v<16;v++)place(S,cam,140+(v%8)*235,440+Math.floor(v/8)*440,{v,col:v%5,red:red&&v>=8,dir:[0,.5,-.5,1.1,-1.1,2.7,.2,-.2][v%8]});
+ S.render(G);label('variants 0-15 at 216 px',24,50);return C.toDataURL('image/png');
+}
+function sizePage(){
+ start();let y=90;
+ for(const h of [12,24,48,100,216]){
+  const cam=camera({k:h/(1.75*Math.cos(EL)),sun:[1.25,.62]}),S=scene(cam),n=Math.min(30,Math.floor(1700/(h*.75)));
+  for(let i=0;i<n;i++)place(S,cam,150+i*Math.max(16,h*.75)+(h>100?i*10:0),y+h,{v:i%16,col:i%5,red:i%9==7,dir:DIRS[i%8],s:i%3==1?i*.37:null});
+  S.render(G);label(h+' px',20,y+h);y+=h+Math.max(60,h*.55);
+ }
+ return C.toDataURL('image/png');
+}
+const PAGES_=[
+ ()=>posePage([{name:'stand',pose:'stand'},{name:'wait',pose:'wait'},{name:'sit on ground',pose:'sitground'},{name:'sit on chair',pose:'sitchair'}]),
+ ()=>posePage([{name:'walk cycle, to the right',walk:true,dir:-Math.PI/2},{name:'walk cycle, toward us',walk:true,dir:0},{name:'walk cycle, away 3/4',walk:true,dir:2.4},{name:'carry sheet',pose:'carry'}]),
+ ()=>posePage([{name:'push cart',pose:'push'},{name:'work at bench',pose:'bench'},{name:'climb ladder',pose:'climb'},{name:'point',pose:'point'}]),
+ ()=>posePage([{name:'raise',pose:'raise'},{name:'phone',pose:'phone'},{name:'hands on hips',pose:'hips'},{name:'carry, walking',pose:'carry',walk:true,dir:-1.2}]),
+ ()=>variantPage(false),()=>variantPage(true),sizePage];
+window.page=i=>PAGES_[i]();window.__pages=PAGES_.length;
+document.fonts.load("500 30px 'Anek Bangla'",'কা a').then(()=>{window.__done=true;window.page(+new URLSearchParams(location.search).get('p')||0)});
+</script>

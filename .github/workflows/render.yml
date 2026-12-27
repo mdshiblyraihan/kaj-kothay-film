@@ -1,0 +1,120 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: 'start second (empty = 0)'
+        default: ''
+      to:
+        description: 'end second (empty = end of film)'
+        default: ''
+      draft:
+        description: '960x540 draft'
+        type: boolean
+        default: false
+      parts:
+        description: 'parallel jobs'
+        default: '20'
+      audio:
+        description: 'optional sound effects file in the repo, e.g. sfx/mix.wav'
+        default: ''
+      music:
+        description: 'optional music file in the repo'
+        default: ''
+      allow_missing:
+        description: 'let times without a shot through'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+      from: ${{ steps.p.outputs.from }}
+      frames: ${{ steps.p.outputs.frames }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env:
+          FROM: ${{ inputs.from }}
+          TO: ${{ inputs.to }}
+          PARTS: ${{ inputs.parts }}
+        run: |
+          node -e '
+          const len=require("./timing.json").length,fs=require("fs");
+          const a=Math.round((+process.env.FROM||0)*30),b=Math.round((process.env.TO?+process.env.TO:len)*30);
+          if(!(b>a))throw new Error("empty range");
+          const n=Math.max(1,Math.min(+process.env.PARTS||20,Math.ceil((b-a)/30)));
+          const m=[...Array(n)].map((_,i)=>({id:String(i).padStart(2,"0"),a:a+Math.floor((b-a)*i/n),b:a+Math.floor((b-a)*(i+1)/n)}));
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,`matrix=${JSON.stringify({seg:m})}\nfrom=${a/30}\nframes=${b-a}\n`);'
+  segment:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: true
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: npm i --no-save --no-audit --no-fund puppeteer-core@23
+      - run: node tools/render.js film seg_${{ matrix.seg.id }}.mp4 ${{ matrix.seg.a }} ${{ matrix.seg.b }}
+        env:
+          SCALE: ${{ inputs.draft && '0.5' || '1' }}
+          ALLOW_MISSING: ${{ inputs.allow_missing && '1' || '' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seg_${{ matrix.seg.id }}
+          path: seg_${{ matrix.seg.id }}.mp4
+          retention-days: 2
+  join:
+    needs: [plan, segment]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: seg_*
+          path: segs
+          merge-multiple: true
+      - name: join, mux and verify
+        env:
+          FRAMES: ${{ needs.plan.outputs.frames }}
+          FROM: ${{ needs.plan.outputs.from }}
+          AUDIO: ${{ inputs.audio }}
+          MUSIC: ${{ inputs.music }}
+        run: |
+          set -euo pipefail
+          for f in $(ls segs/seg_*.mp4 | sort); do echo "file '$PWD/$f'"; done > list.txt
+          ffmpeg -v error -f concat -safe 0 -i list.txt -c copy video.mp4
+          DUR=$(python3 -c "print($FRAMES/30)")
+          in=(); n=0
+          for f in "$AUDIO" "$MUSIC"; do
+            if [ -n "$f" ]; then test -f "$f"; in+=(-ss "$FROM" -i "$f"); n=$((n+1)); fi
+          done
+          if [ $n = 0 ]; then mv video.mp4 film.mp4
+          else
+            if [ $n = 2 ]; then flt="[1:a][2:a]amix=inputs=2:normalize=0,apad[a]"; else flt="[1:a]apad[a]"; fi
+            ffmpeg -v error -i video.mp4 "${in[@]}" -filter_complex "$flt" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 256k -ar 48000 -t "$DUR" -movflags +faststart film.mp4
+          fi
+          got=$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 film.mp4)
+          echo "frames: $got expected: $FRAMES"
+          test "$got" = "$FRAMES"
+          ffmpeg -v error -i film.mp4 -an -vf "signalstats,metadata=print:file=stats.txt" -f null -
+          python3 - <<'PY'
+          import re
+          t=open('stats.txt').read()
+          lo=[float(x) for x in re.findall(r'YMIN=([\d.]+)',t)]; hi=[float(x) for x in re.findall(r'YMAX=([\d.]+)',t)]
+          bad=[i for i,(a,b) in enumerate(zip(lo,hi)) if b-a<30]
+          assert len(lo)>0 and not bad, f'blank frames: {bad[:20]}'
+          print('no blank frame in',len(lo))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film
+          path: film.mp4
+          retention-days: 14
+          compression-level: 0

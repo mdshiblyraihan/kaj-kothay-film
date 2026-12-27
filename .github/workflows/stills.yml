@@ -1,0 +1,28 @@
+name: stills
+run-name: stills ${{ inputs.at }}
+on:
+  workflow_dispatch:
+    inputs:
+      at:
+        description: 'comma list: seconds, p04s13@0.6, shot id 4d or 4d@0.6, figures'
+        required: true
+      draft:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save --no-audit --no-fund puppeteer-core@23
+      - run: node tools/render.js stills out "$AT"
+        env:
+          AT: ${{ inputs.at }}
+          SCALE: ${{ inputs.draft && '0.5' || '1' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stills
+          path: out
+          retention-days: 5
