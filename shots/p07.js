@@ -122,29 +122,32 @@ shot({id:'7c',from:['p07s09'],to:['p07s09',1],draw(g,s){
 }});
 
 /* ---------- the wheel (7d, 7e, 7f): one object, three states ---------- */
-const WH={R:10,r:5.4,walk:9.55,h:.28,gap:6*DEG,n:48,size:.85};
+const WH={R:9.5,r:5.0,walk:9.35,h:.28,gap:6*DEG,n:48,size:.72,kx:1.3};
 const ARC_MID=[-PI/2,0,PI/2,PI];                          // top, right, bottom, left (clockwise on screen)
-const polar=(r,a)=>[Math.cos(a)*r,Math.sin(a)*r];
-function arcShape(mid,dir,R=WH.R,r=WH.r){                               // dir +1 clockwise, -1 the other way
+const polar=(r,a,kx=1)=>[Math.cos(a)*r*kx,Math.sin(a)*r];            // kx widens the wheel of 7d, 7e
+/* metres really walked on the wide rim from angle 0, so that feet stay planted */
+const RIM=(()=>{const n=720,o=[0];for(let i=0;i<n;i++){const a=(i+.5)/n*TAU;o.push(o[i]+Math.hypot(Math.sin(a)*WH.kx,Math.cos(a))*TAU/n*WH.walk)}return o})();
+const rimLen=a=>{const u=a/TAU,w=Math.floor(u),f=(u-w)*720,i=Math.floor(f);return w*RIM[720]+lerp(RIM[i],RIM[i+1],f-i)};
+function arcShape(mid,dir,R=WH.R,r=WH.r,kx=1){                               // dir +1 clockwise, -1 the other way
  const span=PI/2-WH.gap,a0=mid-dir*span/2,a1=mid+dir*span/2,tip=dir*9*DEG,rm=(R+r)/2,pts=[],n=18;
- for(let i=0;i<=n;i++)pts.push(polar(R,lerp(a0,a1-tip*.5,i/n)));
- pts.push(polar(rm,a1+tip*.5));
- for(let i=n;i>=0;i--)pts.push(polar(r,lerp(a0,a1-tip*.5,i/n)));
- pts.push(polar(rm,a0+tip));
+ for(let i=0;i<=n;i++)pts.push(polar(R,lerp(a0,a1-tip*.5,i/n),kx));
+ pts.push(polar(rm,a1+tip*.5,kx));
+ for(let i=n;i>=0;i--)pts.push(polar(r,lerp(a0,a1-tip*.5,i/n),kx));
+ pts.push(polar(rm,a0+tip,kx));
  return pts;
 }
 /* tone per arc: 0 white, 1 coral */
-function wheel(g,c,{dir=1,turn=0,coral=[0,0,0,0],spokes=false,hub=false,lit=[1,1,1,1],R=WH.R,r=WH.r}={}){
+function wheel(g,c,{dir=1,turn=0,coral=[0,0,0,0],spokes=false,hub=false,lit=[1,1,1,1],R=WH.R,r=WH.r,kx=1}={}){
  g.save();g.globalAlpha=.14;g.fillStyle=SHADOW;
- for(const m of ARC_MID){polyPath(g,arcShape(m,dir,R,r).map(p=>c.sh(p[0],p[1],WH.h*2.2)));g.fill()}
+ for(const m of ARC_MID){polyPath(g,arcShape(m,dir,R,r,kx).map(p=>c.sh(p[0],p[1],WH.h*2.2)));g.fill()}
  g.restore();
  if(spokes){for(let i=0;i<4;i++){const a=turn+PI/4+i*PI/2,w=.16,o=polar(WH.r+.2,a),q=polar(WH.r-1.0,a),nx=-Math.sin(a)*w,ny=Math.cos(a)*w;
    drawPrism(g,c,[[q[0]+nx,q[1]+ny],[o[0]+nx,o[1]+ny],[o[0]-nx,o[1]-ny],[q[0]-nx,q[1]-ny]],0,.14,'pale',{edge:false})}}
  if(hub&&0){drawPrism(g,c,circlePts(0,0,1.25),0,.34,'pale');drawPrism(g,c,circlePts(0,0,.55),.34,.5,'mid',{edge:false})}
  ARC_MID.forEach((m,i)=>{const u=clamp(coral[i]),l=clamp(lit[i]),dim=c=>mix('#0f6a6a',c,l);
   const mat={top:dim(mix(PAPER,'#ffc647',u)),front:dim(mix('#47a8a3','#c58600',u)),side:dim(mix('#0e827f','#986400',u))};
-  drawPrism(g,c,arcShape(m,dir,R,r),0,WH.h,mat,{edge:u>.5?'#ffe4a5':dim('#f3f7f6')});
-  groundPoly(g,c,arcShape(m,dir,R,r),{stroke:u>.5?'#db9809':dim('#73b9b5'),width:1.6,z:WH.h});
+  drawPrism(g,c,arcShape(m,dir,R,r,kx),0,WH.h,mat,{edge:u>.5?'#ffe4a5':dim('#f3f7f6')});
+  groundPoly(g,c,arcShape(m,dir,R,r,kx),{stroke:u>.5?'#db9809':dim('#73b9b5'),width:1.6,z:WH.h});
  });
 }
 /* distance walked along the rim: speed keyframes [t,speed], integrated */
@@ -154,11 +157,12 @@ function distance(keys,t){
 }
 /* the words are written on the rim arcs: top and bottom in one line, the sides in two */
 function onArc(g,cam,i,a,b,atA,atB,z=84){
- const side=i==1||i==3,[px,y]=polar(i==2?6.4:side?7.0:6.9,ARC_MID[i]),q=z/66,x=i==2&&z>70?px-.65:px;
+ const side=i==1||i==3,[x,y]=polar(side?7.05:i==0?7.1:6.68,ARC_MID[i],WH.kx),q=z/66;
+ if(i==2)z*=.95;
  flat(g,cam,x,y,-cam.yaw,g=>{
   if(!b){text(g,[[a,z,600,DARK]],0,22*q,{align:'center',in:atA});return}
   if(side){text(g,[[a,z,600,DARK]],0,-6*q,{align:'center',in:atA});text(g,[[b,58*q,300,DARK]],0,60*q,{align:'center',in:atB})}
-  else{const w=textWidth([[a,z,600],[b,58*q,200]],14),wa=textWidth([[a,z,600]]);
+  else{const w=textWidth([[a,z,600],[b,58*q,300]],14),wa=textWidth([[a,z,600]]);
    text(g,[[a,z,600,DARK]],-w/2,22*q,{in:atA});text(g,[[b,58*q,300,DARK]],-w/2+wa+14,22*q,{in:atB})}
  },WH.h);
 }
@@ -170,26 +174,25 @@ function hubText(g,cam,a,as,b,bs,col,atA,atB){
 }
 const wave=i=>i%2==1?1:i%4==2?2:0;                        // 1 leaves first, 2 leaves next, 0 stays
 shot({id:'7d',from:['p07s10'],to:['p07s11',1],draw(g,s){
- const base=camera({k:55,el:46*DEG,sx:960,sy:560,sun:[.3,.16]});
- const cam=base.zoom(.985+.02*inout(s.u),960,556);
+ const cam=camera({k:55,el:50*DEG,sx:960,sy:540,sun:[.3,.16]});          // stands still: the words are fixed to their segments
  const t1=s.cue('p07s11'),t2=s.cue('p07s11',.7),slow=s.cue('p07s11',.26);
  const keys=[[0,1.35],[t1,1.3],[slow+.6,.85],[t2,.75],[t2+1.6,.34]];
  const d=distance(keys,s.t),turn=d/WH.walk;
  const S=scene(cam).clearText({strict:true});
- S.decal((g,c)=>wheel(g,c,{dir:1,turn,coral:[ease(s.since('p07s11')/.4),0,0,0]}));
+ S.decal((g,c)=>wheel(g,c,{dir:1,turn,coral:[ease(s.since('p07s11')/.4),0,0,0],kx:WH.kx}));
  let onRim=0;
  for(let i=0;i<WH.n;i++){
   const w=wave(i),leave=w==1?t1+.15+hash(i)*.25:w==2?t2+hash(i)*.2:1e9;
   const a0=i/WH.n*TAU;
   const P={...look(i,41),bag:hash(i*9)<.25?'pack':'none',size:WH.size};
   if(s.t<leave){
-   const a=a0+turn,[x,y]=polar(WH.walk,a);onRim++;
-   S.person({...P,x,y,z:WH.h,dir:face(-Math.sin(a),Math.cos(a)),s:(d+i*.37)/WH.size});
+   const a=a0+turn,[x,y]=polar(WH.walk,a,WH.kx);onRim++;
+   S.person({...P,x,y,z:WH.h,dir:face(-Math.sin(a)*WH.kx,Math.cos(a)),s:(rimLen(a)+i*.37)/WH.size});
   }else{                                                 // steps off the rim, straight out, and stays there
-   const a=a0+distance(keys,leave)/WH.walk,to=w==1?11.35:10.7;
-   const path=[polar(WH.walk,a),polar(to,a)],len=to-WH.walk;
-   const q=walk(path,s.t,leave,leave+len/1.15,{startFace:face(-Math.sin(a),Math.cos(a)),face:face(Math.cos(a),Math.sin(a)),size:WH.size});
-   const r=Math.hypot(q.x,q.y);
+   const a=a0+distance(keys,leave)/WH.walk,to=w==1?10.7:10.2;
+   const path=[polar(WH.walk,a,WH.kx),polar(to,a,WH.kx)],len=Math.hypot(path[1][0]-path[0][0],path[1][1]-path[0][1]);
+   const q=walk(path,s.t,leave,leave+len/1.15,{startFace:face(-Math.sin(a)*WH.kx,Math.cos(a)),face:face(Math.cos(a)*WH.kx,Math.sin(a)),size:WH.size});
+   const r=Math.hypot(q.x/WH.kx,q.y);
    S.person({...P,...q,z:r<WH.R?WH.h:0,red:s.t>leave+.25,pose:'stand'});
   }
  }
@@ -199,38 +202,36 @@ shot({id:'7d',from:['p07s10'],to:['p07s11',1],draw(g,s){
  onArc(g,cam,1,'আয়','কমে',s.since('p07s10')+.4,s.since('p07s11',.26));
  onArc(g,cam,2,'কেনাকাটা','কমে',s.since('p07s10')+.5,s.since('p07s11',.45));
  onArc(g,cam,3,'বিক্রি','কমে',s.since('p07s10')+.6,s.since('p07s11',.52));
- hubText(g,cam,'চাকা',112,'ধীর হয়',150,CORAL,s.since('p07s10',.45),s.since('p07s11',.75));
+ hubText(g,cam,'চাকা',96,'ধীর হয়',126,CORAL,s.since('p07s10',.45),s.since('p07s11',.75));
  credit(g);
 }});
 
 shot({id:'7e',from:['p07s12'],to:['p07s14',1],draw(g,s){
- const base=camera({k:51,yaw:14*DEG,el:55*DEG,sx:960,sy:556,sun:[.3,.16]});
- const u=inout(prog(s.t,0,s.cue('p07s13')));
- const cam=base.with({yaw:lerp(30,14,u)*DEG}).zoom(.94+.05*u,960,556);      // the view swings round with the turn
+ const cam=camera({k:55,el:50*DEG,sx:960,sy:540,sun:[.3,.16]});
  const inA=s.cue('p07s14',.02),inB=s.cue('p07s14',.72);
  const keys=[[0,.35],[s.cue('p07s12',.45),.45],[s.cue('p07s13'),.8],[inA,1.05],[inB+1,1.4]];
  const d=distance(keys,s.t),turn=-d/WH.walk;              // the other way
  const S=scene(cam).clearText({strict:true});
  const at=[s.since('p07s13',.35),s.since('p07s14',.72),s.since('p07s14',.4),s.since('p07s14',.08)];   // each segment lights with its word
- S.decal((g,c)=>wheel(g,c,{dir:-1,turn,lit:at.map(t=>ease(t/.3))}));
+ S.decal((g,c)=>wheel(g,c,{dir:-1,turn,lit:at.map(t=>ease(t/.3)),kx:WH.kx}));
  let onRim=0;
  for(let i=0;i<WH.n;i++){
   const w=wave(i),a0=i/WH.n*TAU,P={...look(i,41),bag:hash(i*9)<.25?'pack':'none',size:WH.size};
-  const onRimAt=a=>{const[x,y]=polar(WH.walk,a);onRim++;S.person({...P,x,y,z:WH.h,dir:face(Math.sin(a),-Math.cos(a)),s:(d+i*.37)/WH.size})};
+  const onRimAt=a=>{const[x,y]=polar(WH.walk,a,WH.kx);onRim++;S.person({...P,x,y,z:WH.h,dir:face(Math.sin(a)*WH.kx,-Math.cos(a)),s:(3*RIM[720]+i*.37-rimLen(a))/WH.size})};      // walked distance must stay positive
   if(w==0){onRimAt(a0+turn);continue}
-  const from=w==2?10.7:11.35,dur=(from-WH.walk)/1.15,t1=(w==2?inA:inB)+hash(i)*.3,t0=t1-dur;
+  const from=w==2?10.2:10.7,dur=(from-WH.walk)*1.2/1.15,t1=(w==2?inA:inB)+hash(i)*.3,t0=t1-dur;
   if(s.t>=t1){onRimAt(a0+turn);continue}
   const a=a0-distance(keys,t1)/WH.walk;                  // the free place will be here when they arrive
-  const q=walk([polar(from,a),polar(WH.walk,a)],s.t,t0,t1,{startFace:face(-Math.cos(a),-Math.sin(a)),size:WH.size});
-  const r=Math.hypot(q.x,q.y);
+  const q=walk([polar(from,a,WH.kx),polar(WH.walk,a,WH.kx)],s.t,t0,t1,{startFace:face(-Math.cos(a)*WH.kx,-Math.sin(a)),size:WH.size});
+  const r=Math.hypot(q.x/WH.kx,q.y);
   S.person({...P,...q,z:r<WH.R?WH.h:0,red:s.t<t0,pose:'stand'});
  }
  S.render(g);S.checkHeights();
  onArc(g,cam,0,'দাম কমে',null,at[0],null,64);
  onArc(g,cam,3,'বিক্রি','বাড়ে',at[3],at[3],64);
- onArc(g,cam,2,'ব্যবসা বড় হয়',null,at[2],null,62);
+ onArc(g,cam,2,'ব্যবসা বড় হয়',null,at[2],null,64);
  onArc(g,cam,1,'লোক','লাগে',at[1],at[1],64);
- hubText(g,cam,'উল্টো দিকেও',84,'ঘোরে',176,INK,s.since('p07s12',.06),s.since('p07s12',.4));
+ hubText(g,cam,'উল্টো দিকেও',76,'ঘোরে',136,INK,s.since('p07s12',.06),s.since('p07s12',.4));
  credit(g);
 }});
 

@@ -14,10 +14,10 @@ shot | sentence | fraction | what happens | soft sound you would expect
 7m | p07s08 | 0 | "পণ্য বাড়ল" | soft tick
 7m | p07s08 | 0.45 | "টাকা কমল" | low tick
 7c | p07s09 | 0.3 | "কে?" lands | single bell
-7d | p07s10 | 0.3 | wheel words appear, people walk | footsteps
+7d | p07s10 | 0.3 | words appear on the standing wheel, people walk round it | footsteps
 7d | p07s11 | 0 | top arc turns gold, then each "কমে" (0.26, 0.45, 0.52), people step off | four descending ticks
 7d | p07s11 | 0.75 | "ধীর হয়" | slowing ratchet
-7e | p07s12 | 0.06 | dim wheel turns back, headline (0.06, 0.4) | reverse ratchet
+7e | p07s12 | 0.06 | headline (0.06, 0.4) over the dim standing wheel, people walk the other way round it | reverse ratchet
 7e | p07s13 | 0.35 | top segment lights, "দাম কমে" | soft chime
 7e | p07s14 | 0.08 / 0.4 / 0.72 | next three segments light with their words, people step back on | rising chimes
 7f | p07s15 | 0.1 | question in the hub | soft tick
