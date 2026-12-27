@@ -22,7 +22,7 @@ shot({id:'3b',from:['p03s02'],to:['p03s04',1],draw(g,s){FA.ensure();
  const tb=s.cue('p03s02',.56),tg=s.cue('p03s03',.3),tm=s.cue('p03s04',.12);
  const H42=1080*P3_JOBS/P3_TOTAL,l=a2in(s.t-tb),r=a2in(s.since('p03s03',.3)),gone=FA.io(clamp((s.t-tm+.15)/.4));
  FA.fill(g,FA.TEAL);
- if(s.t<tb+.5){g.save();if(s.t>=tb){g.beginPath();g.rect(0,0,960,1080);g.clip()}
+ if(s.t<tb+.12){g.save();g.translate(-1700*inQ(clamp((s.t-tb+.24)/.34)),0);
  FA.line(g,s.t,-.2,'বিশ্বব্যাংক বলছে',110,290,150,200,FA.WHITE,87);
  FA.line(g,s.t,s.cue('p03s02',.12),'আগামী ১০-১৫ বছরে',110,530,168,600,FA.WHITE,87);
  FA.line(g,s.t,s.cue('p03s02',.4),'উন্নয়নশীল দেশে',110,750,150,200,FA.WHITE,87);g.restore()}
@@ -33,7 +33,7 @@ shot({id:'3b',from:['p03s02'],to:['p03s04',1],draw(g,s){FA.ensure();
   g.save();g.beginPath();g.rect(0,up,960,1080-up);g.clip();FA.fill(g,FA.WHITE,0,0,960,1080);
   const n=FA.wide(g,'১২০',770,600,75);FA.text(g,'১২০',96+n.off,700+up*.5,n.size,600,FA.TEAL,75);
   const k=FA.wide(g,'কোটি তরুণ',760,500,87);FA.text(g,'কোটি তরুণ',96+k.off,920+up*.5,k.size,500,FA.TEAL,87);
-  FA.text(g,A2_WB,96,1038,28,400,FA.TEAL);
+  if(l>.98)FA.text(g,A2_WB,96,1038,28,400,FA.TEAL);
   g.restore();
   // caption moves to the open side; it leaves when the space above gets its question
   g.save();g.translate(0,330*(1-FA.io(clamp((s.t-tg+.25)/.4)))-gone*420);
@@ -61,7 +61,7 @@ shot({id:'3b',from:['p03s02'],to:['p03s04',1],draw(g,s){FA.ensure();
   FA.line(g,s.t,tm+.1,'বাকি',1070,190,128,200,FA.WHITE);
   FA.line(g,s.t,s.cue('p03s04',.3),'৭৮ কোটি?',1070,400,196,600,FA.GOLD,87);
  }
- acredit(g,r>.2?FA.TEAL:l>.5?FA.DIM:FA.DIM);
+ if(r<=0||r>.98)acredit(g,r>0?FA.TEAL:FA.DIM);
 }});
 
 /* 3n: no */
@@ -120,7 +120,7 @@ shot({id:'4e',from:['p04s05'],to:['p04s08',0,-.3],draw(g,s){FA.ensure();
   if(s.t<tx){FA.line(g,s.t,tn+.05,'১৯%',1380,480,250,600,FA.GOLD,87);FA.line(g,s.t,tn+.18,'পিছিয়ে',1388,660,150,200,FA.WHITE,87)}
  }
  if(s.t>=tx){const t=s.cue('p04s07',.55);FA.line(g,s.t,t,'ফাঁক',1380,560,250,600,FA.GOLD,87);FA.line(g,s.t,t+.15,'নেই',1388,760,170,200,FA.WHITE,87)}
- acredit(g,b>.2&&bx>1050?FA.TEAL:FA.DIM);
+ if((b<=0||b>.98)&&(slide<=0||bx<900))acredit(g,b>0&&slide<=0?FA.TEAL:FA.DIM);
 }});
 
 /* 4w: why? */

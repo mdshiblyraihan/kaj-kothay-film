@@ -90,7 +90,7 @@ shot({id:'5c',from:['p05s09'],to:['p05s10',1],draw(g,s){FA.ensure();
   under(g,'হারাতে পারে',1056,top+272,420,300,FA.TEAL);
   g.restore();
  }
- if(H1*e1>70){FA.text(g,WEF,96,1040,28,500,FA.TEAL);acredit(g,FA.TEAL)}
+ if(e1>0&&e1<.98){}else if(e1>0){FA.text(g,WEF,96,1040,28,500,FA.TEAL);acredit(g,FA.TEAL)}
  else{FA.text(g,WEF,96,1040,28,400,FA.DIM);acredit(g,FA.DIM)}
 }});
 
