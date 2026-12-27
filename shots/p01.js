@@ -50,7 +50,7 @@ shot({id:'1a',from:['p01s01'],to:['p01s01',1],draw(g,s){
  people.forEach((p,i)=>S.person({...p,dir:p.dir+sway(s.t,i,.22)}));
  // white figures laid over the shadows so the strokes stay solid
  const white=1;                                        // the number is readable from the first frame
- const glyphs=s.once('white',()=>{const c=mk(W,H);births_digits(c.getContext('2d'),'#ffffff',9);return c});
+ const glyphs=s.once('white',()=>{const c=mk(W,H);births_digits(c.getContext('2d'),'#f3f7f6',9);return c});
  S.render(g,{shadow:.17,under:g=>{if(white>0){g.globalAlpha=white;g.drawImage(glyphs,0,0,W,H);g.globalAlpha=1}}});
  text(g,L.lead,L.LX,L.LY,{in:s.since('p01s01')+.3});
  text(g,L.kid,L.KX,L.KY,{align:'right',in:s.since('p01s01',.74)});
@@ -147,7 +147,7 @@ shot({id:'1b',from:['p01s02'],to:['p01s03',1],draw(g,s){
    .map((q,i)=>({x:q[0],y:q[1],...look(i+d*400,2),size:.68,dir:R.range(-.6,.6),fill:(q[0]-cx+P1B.side/2)/P1B.side*.75+R()*.25}))}));
  days.forEach((d,n)=>assertCount(d.length,360,'1b day '+n));
  const S=scene(cam).clearText({source:'জাতিসংঘ, World Population Prospects 2024',legend:'১ জন = ১,০০০ শিশু'}),at=[9,s.since('p01s02',0),s.since('p01s03',0)];
- S.decal((g,cam)=>{for(const cx of P1B.at)groundPoly(g,cam,rect(cx,0,P1B.side,P1B.side),{fill:PAPER,stroke:'#b3c2c9',width:3})});
+ S.decal((g,cam)=>{for(const cx of P1B.at)groundPoly(g,cam,rect(cx,0,P1B.side,P1B.side),{fill:PAPER,stroke:'#9cc9c6',width:3})});
  days.forEach((d,n)=>d.forEach((p,i)=>{if(at[n]>p.fill*.36)S.person({...p,dir:p.dir+sway(s.t,i,.2)})}));
  S.render(g,{shadow:.17});
  const words=['আজ','কাল','পরশু'];
@@ -163,8 +163,8 @@ shot({id:'1c',from:['p01s04'],to:['p01s04',1],draw(g,s){
  const cam=robots?camera({k:87,yaw:-15*DEG,sx:965,sy:460}).zoom(1+.04*prog(s.t,s.cue('p01s04',.36),s.dur),1000,700)
                  :camera({k:89,yaw:14*DEG,sx:960,sy:465}).zoom(1+.03*s.u,960,540);
  const S=scene(cam);
- const belt=S.box({x:0,y:0,w:25,d:.95,h:.8,mat:'pale',top:(g,c,z)=>{groundPoly(g,c,rect(0,0,25,.6),{fill:'#3f5864',z});
-   for(let i=0;i<34;i++){const x=-12.5+((i*.75+s.t*.7)%25.5);groundPoly(g,c,[[x,-.29],[x,.29]],{stroke:'#637983',width:2,z,close:false})}}});
+ const belt=S.box({x:0,y:0,w:25,d:.95,h:.8,mat:'pale',top:(g,c,z)=>{groundPoly(g,c,rect(0,0,25,.6),{fill:'#0c6a6a',z});
+   for(let i=0;i<34;i++){const x=-12.5+((i*.75+s.t*.7)%25.5);groundPoly(g,c,[[x,-.29],[x,.29]],{stroke:'#0e827f',width:2,z,close:false})}}});
  for(let i=0;i<11;i++){const x=-12.5+((i*2.5+1.25+s.t*.7)%27.5);if(x<12.2)S.box({x,y:0,w:.55,d:.42,z0:.8,h:.34,mat:'white',on:belt,edge:INK})}
  for(const[x,y,i]of(robots?[[-7.6,-6.4,0],[1.2,-7.4,1],[9.4,-6.6,2]]:[[-6.4,-6.4,0],[2.6,-6.8,1],[10.6,-6.2,2]]))factory(S,{x,y,w:5.4,d:2.4,h:1.1,teeth:4,rise:.6,chimneys:1+i%2});
  let people=0,arms=0;
@@ -198,7 +198,7 @@ shot({id:'1d',from:['p01s05'],to:['p01s05',1],draw(g,s){
  const S=scene(cam);
  S.decal((g,cam)=>desks.forEach((d,n)=>{
   const path=d.path,dot=(q,r,col)=>{const[px,py]=cam.p(...q);g.fillStyle=col;g.beginPath();g.arc(px,py,r,0,TAU);g.fill()};
-  groundPoly(g,cam,path,{stroke:'#b3c2c9',width:5,close:false});dot(path[path.length-1],8,'#b3c2c9');
+  groundPoly(g,cam,path,{stroke:'#9cc9c6',width:5,close:false});dot(path[path.length-1],8,'#9cc9c6');
   const u=prog(lit,hash(n)*.25,hash(n)*.25+.55);
   if(u>0){const L=pathLength(path),q=[path[0]];let left=L*u;for(let i=1;i<path.length;i++){const l=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);
      if(left>=l){q.push(path[i]);left-=l}else{q.push(pathAt([path[i-1],path[i]],left).slice(0,2));break}}
@@ -235,7 +235,7 @@ function p1f_trolley(S,x,y,dir){
    for(const a of[-.34,.34])for(const b of[-.45,.45]){L([P(a,b,.14),P(a*.8,b*.75,.5)],.04);const[px,py]=cam.p(...P(a,b,.1));g.fillStyle=INK;g.beginPath();g.arc(px,py,.09*cam.k,0,TAU);g.fill()}
    const top=[[-.4,-.55],[.4,-.55],[.4,.55],[-.4,.55]],bot=[[-.28,-.42],[.28,-.42],[.28,.42],[-.28,.42]];
    fill(bot.map(q=>P(...q,.52)),'rgba(61,86,99,.22)');
-   for(let i=0;i<4;i++){const j=(i+1)%4;for(let k=0;k<=5;k++){const u=k/5;L([P(lerp(bot[i][0],bot[j][0],u),lerp(bot[i][1],bot[j][1],u),.52),P(lerp(top[i][0],top[j][0],u),lerp(top[i][1],top[j][1],u),.98)],.018,'#3f5864')}}
+   for(let i=0;i<4;i++){const j=(i+1)%4;for(let k=0;k<=5;k++){const u=k/5;L([P(lerp(bot[i][0],bot[j][0],u),lerp(bot[i][1],bot[j][1],u),.52),P(lerp(top[i][0],top[j][0],u),lerp(top[i][1],top[j][1],u),.98)],.018,'#0c6a6a')}}
    L([...bot,bot[0]].map(q=>P(...q,.52)),.03);L([...top,top[0]].map(q=>P(...q,.98)),.055);
    L([P(-.36,-.55,.98),P(-.32,-.7,1.02),P(.32,-.7,1.02),P(.36,-.55,.98)],.06);
   },
@@ -245,7 +245,7 @@ shot({id:'1f',from:['p01s07'],to:['p01s07',1],draw(g,s){
  const cam=camera({k:92,yaw:-14*DEG,sx:960,sy:560}).zoom(1+.05*inout(s.u),760,620);
  const goods=s.once('goods',()=>[-6.3,-2.9,6.4].map((y,i)=>({y,list:p1f_goods(y,80+i)})));
  const S=scene(cam);
- S.decal((g,cam)=>{for(const y of[-4.6,-1.2])groundPoly(g,cam,[[-20,y],[22,y]],{stroke:'#c9d5da',width:3,close:false,dash:[30,22]})});
+ S.decal((g,cam)=>{for(const y of[-4.6,-1.2])groundPoly(g,cam,[[-20,y],[22,y]],{stroke:'#c2ddda',width:3,close:false,dash:[30,22]})});
  for(const sh of goods){
   const b=S.box({x:1,y:sh.y,w:37,d:1.35,h:.72,mat:'white'});
   for(const q of sh.list){const o={x:q.x,y:q.y,z0:.72,h:q.h,mat:q.m,on:b};

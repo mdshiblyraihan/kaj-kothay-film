@@ -46,14 +46,14 @@ function arm(S,x,y,t,ph,scale=1,o={}){
  robotArm(S,{x,y,turn:o.turn??0,scale,a1:.35+Math.sin(t*1.3+ph)*.3,a2:1.95+Math.sin(t*2.1+ph*2)*.3,grip:.5+.4*Math.sin(t*2.6+ph),...o});
 }
 function faFloor(g,c,L){
- groundPoly(g,c,rect(0,0,140,120),{fill:'#f2f5f6'});
- for(let i=-6;i<7;i++)groundPoly(g,c,[[i*9.9+.45,-40],[i*9.9+.45,40]],{stroke:'#d3dee2',width:3,close:false,alpha:.7});
+ groundPoly(g,c,rect(0,0,140,120),{fill:'#ebf3f1'});
+ for(let i=-6;i<7;i++)groundPoly(g,c,[[i*9.9+.45,-40],[i*9.9+.45,40]],{stroke:'#d3e6e4',width:3,close:false,alpha:.7});
  // the north-light wall across the far end of the hall
  const by=L.wall,bw=4.2;
  for(let i=-9;i<9;i++){const x=i*bw,P=(a,z)=>c.p(x+a,by-((x+a)*Math.tan(0)),z);
-  polyPath(g,[P(0,0),P(0,.8),P(bw*.92,2.1),P(bw*.92,0)]);g.fillStyle='#9fb1b9';g.fill();
-  polyPath(g,[P(bw*.92,0),P(bw*.92,2.1),P(bw,2.1),P(bw,0)]);g.fillStyle='#637983';g.fill();
-  polyPath(g,[P(.5,.25),P(.5,.65),P(bw*.55,.65),P(bw*.55,.25)]);g.fillStyle='#3f5864';g.fill();
+  polyPath(g,[P(0,0),P(0,.8),P(bw*.92,2.1),P(bw*.92,0)]);g.fillStyle='#6fb8b3';g.fill();
+  polyPath(g,[P(bw*.92,0),P(bw*.92,2.1),P(bw,2.1),P(bw,0)]);g.fillStyle='#0e827f';g.fill();
+  polyPath(g,[P(.5,.25),P(.5,.65),P(bw*.55,.65),P(bw*.55,.25)]);g.fillStyle='#0c6a6a';g.fill();
  }
 }
 shot({id:'7a',from:['p07s01'],to:['p07s05',1],draw(g,s){
@@ -66,7 +66,7 @@ shot({id:'7a',from:['p07s01'],to:['p07s05',1],draw(g,s){
  const S=scene(cam);
  S.decal((g,c)=>{faFloor(g,c,L);
   // the seven hundred places that are now empty
-  if(robots)for(const p of L.all)if(!L.stay.has(p))groundPoly(g,c,rect(p.x,p.y+.08,.66,.9),{fill:'#f8e9e8',stroke:'#f4bab4',width:1,dash:[5,5]});
+  if(robots)for(const p of L.all)if(!L.stay.has(p))groundPoly(g,c,rect(p.x,p.y+.08,.66,.9),{fill:'#e6f0ef',stroke:'#ffdb89',width:1,dash:[5,5]});
  });
  const on=(x,y)=>{const[a,b]=cam.p(x,y);return a>-80&&a<W+80&&b>-60&&b<H+140};
  shown.forEach((p,i)=>{if(!on(p.x,p.y))return;
@@ -94,20 +94,20 @@ shot({id:'7a',from:['p07s01'],to:['p07s05',1],draw(g,s){
 }});
 
 /* ---------- 7b: the money on the floor shrinks, the boxes triple (same tile, same carton: true to scale) ---------- */
-const CARTON={top:'#b4c6ce',front:'#748d99',side:'#4d6773'};
+const CARTON={top:'#a4cdca',front:'#1d918d',side:'#0d7574'};
 function carton(g,c,x,y,z,s=.9,h=.62){
  drawPrism(g,c,rect(x,y,s,s),z,z+h,CARTON,{edge:'rgba(255,255,255,.75)'});
- groundPoly(g,c,rect(x,y,s*.2,s),{fill:'#e4ecee',z:z+h});
- polyPath(g,[c.p(x-s*.1,y+s/2,z+h),c.p(x+s*.1,y+s/2,z+h),c.p(x+s*.1,y+s/2,z+h*.55),c.p(x-s*.1,y+s/2,z+h*.55)]);g.fillStyle='#c3d2d8';g.fill();
+ groundPoly(g,c,rect(x,y,s*.2,s),{fill:'#e3efed',z:z+h});
+ polyPath(g,[c.p(x-s*.1,y+s/2,z+h),c.p(x+s*.1,y+s/2,z+h),c.p(x+s*.1,y+s/2,z+h*.55),c.p(x-s*.1,y+s/2,z+h*.55)]);g.fillStyle='#bbd9d7';g.fill();
 }
 const MONEY={cols:20,rows:10,cell:.56,keep:9};
 MONEY.w=MONEY.cols*MONEY.cell;MONEY.d=MONEY.rows*MONEY.cell;
 const SIDE=[-7.0,7.0],LAYERS_B=3;
 function moneyCoin(g,c,x,y){                             // one coin = one lakh taka
  const r=MONEY.cell*.43;
- drawPrism(g,c,circlePts(x,y,r,18),0,.15,{top:'#3f5864',front:'#1c333e',side:'#10222b'},{edge:'rgba(255,255,255,.6)'});
- groundPoly(g,c,circlePts(x,y,r*.62,16),{stroke:'#c3d2d8',width:1.8,z:.15});
- groundPoly(g,c,circlePts(x,y,r*.2,10),{fill:'#c3d2d8',z:.15});
+ drawPrism(g,c,circlePts(x,y,r,18),0,.15,{top:'#0c6a6a',front:'#063b3f',side:'#022428'},{edge:'rgba(255,255,255,.6)'});
+ groundPoly(g,c,circlePts(x,y,r*.62,16),{stroke:'#bbd9d7',width:1.8,z:.15});
+ groundPoly(g,c,circlePts(x,y,r*.2,10),{fill:'#bbd9d7',z:.15});
 }
 shot({id:'7b',from:['p07s06'],to:['p07s08',1],draw(g,s){
  const base=camera({k:66,yaw:-3*DEG,el:50*DEG,sx:960,sy:680});
@@ -219,9 +219,9 @@ function wheel(g,c,{dir=1,turn=0,coral=[0,0,0,0],spokes=true,hub=true}={}){
    drawPrism(g,c,[[q[0]+nx,q[1]+ny],[o[0]+nx,o[1]+ny],[o[0]-nx,o[1]-ny],[q[0]-nx,q[1]-ny]],0,.14,'pale',{edge:false})}}
  if(hub&&0){drawPrism(g,c,circlePts(0,0,1.25),0,.34,'pale');drawPrism(g,c,circlePts(0,0,.55),.34,.5,'mid',{edge:false})}
  ARC_MID.forEach((m,i)=>{const u=clamp(coral[i]);
-  const mat={top:mix(PAPER,'#ff786b',u),front:mix('#8da2ac','#d93b2e',u),side:mix('#637983','#b02d23',u)};
-  drawPrism(g,c,arcShape(m,dir),0,WH.h,mat,{edge:u>.5?'#ffd0ca':'#ffffff'});
-  groundPoly(g,c,arcShape(m,dir),{stroke:u>.5?'#e0473a':'#9fb3bc',width:1.6,z:WH.h});
+  const mat={top:mix(PAPER,'#ffc647',u),front:mix('#47a8a3','#c58600',u),side:mix('#0e827f','#986400',u)};
+  drawPrism(g,c,arcShape(m,dir),0,WH.h,mat,{edge:u>.5?'#ffe4a5':'#f3f7f6'});
+  groundPoly(g,c,arcShape(m,dir),{stroke:u>.5?'#db9809':'#73b9b5',width:1.6,z:WH.h});
  });
 }
 /* distance walked along the rim: speed keyframes [t,speed], integrated */

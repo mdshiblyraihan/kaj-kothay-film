@@ -130,7 +130,7 @@ shot({id:'2d',from:['p02s07'],to:['p02s08',1],draw(g,s){
  const cam=base.zoom(1+.015*s.u+.025*push,1180,330);
  const S=scene(cam);
  S.decal((g,cam)=>{
-  groundPoly(g,cam,rect(0,3.25,60,2.3),{fill:'#d5dfe3'});
+  groundPoly(g,cam,rect(0,3.25,60,2.3),{fill:'#d5e7e5'});
   groundPoly(g,cam,[[-30,3.25],[30,3.25]],{stroke:PAPER,width:5,dash:[36,30],close:false});
   for(const w of P2_WORK){if(!w.word)continue;const q=rect(w.x,.55,3.3,1.7);groundPoly(g,cam,q,{fill:PAPER});groundPoly(g,cam,q,{stroke:CORAL,width:5,dash:[18,11]})}
  });
@@ -157,13 +157,13 @@ shot({id:'2d',from:['p02s07'],to:['p02s08',1],draw(g,s){
      for(const a of[-.75,.75]){const pts=[...Array(20)].map((_,i)=>[x+a,-.72+Math.cos(i/20*TAU)*.3,.3+Math.sin(i/20*TAU)*.3]);p2_line(g,cam,pts,.07,INK,true)}
      drawPrism(g,cam,rect(x,-1.05,1.7,.85),.55,.74,'mid',{edge:false});
      const R=rng(90);for(let i=0;i<46;i++){const u=x-.72+R()*1.44,v=-1.37+i/46*.62,h=.79+R()*.09,[px,py]=cam.p(u,v,h),r=(.07+R()*.05)*cam.k;
-      g.fillStyle=['#4c6772','#8a9da5','#d5dfe3','#1c333e','#b3c2c9'][i%5];g.beginPath();g.arc(px,py,r,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.25)';g.beginPath();g.arc(px-r*.25,py-r*.3,r*.45,0,TAU);g.fill()}
+      g.fillStyle=['#0d7574','#3fa39e','#d5e7e5','#063b3f','#9cc9c6'][i%5];g.beginPath();g.arc(px,py,r,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.25)';g.beginPath();g.arc(px-r*.25,py-r*.3,r*.45,0,TAU);g.fill()}
     },shadow:(g,cam)=>shadowPrism(g,cam,rect(x,-1.05,1.7,.85),.3,.8)});
   }else if(w.job=='brick'){
    for(let i=0;i<4;i++)for(let j=0;j<3-(i>1);j++)for(let k=0;k<3-((i+j)%2);k++)
     S.box({x:x-.85+i*.3,y:-1.85+j*.52,w:.26,d:.46,z0:k*.16,h:.15,mat:k==1?'ink':'mid',key:cam.depth(x-.85+i*.3,-1.85+j*.52)+k*.01});
    man({x:x+.85,y:-1.05,wear:'lungi',hair:'cap',pose:'bench',ph:0,dir:-.4},3);
-   S.item({x:x+.85,y:-.96,key:cam.depth(x+.85,-1.0)+.2,draw:(g,cam)=>{for(let i=0;i<2;i++)drawPrism(g,cam,rect(x+.77,-.72,.46,.26,.4),1.08+i*.14,1.2+i*.14,'ink',{edge:'#8a9da5'})}});
+   S.item({x:x+.85,y:-.96,key:cam.depth(x+.85,-1.0)+.2,draw:(g,cam)=>{for(let i=0;i<2;i++)drawPrism(g,cam,rect(x+.77,-.72,.46,.26,.4),1.08+i*.14,1.2+i*.14,'ink',{edge:'#3fa39e'})}});
   }else{
    rickshaw(S,{x,y:-1.6,turn:face(1,0),driver:null});
    man({x:x+1.3,y:-.75,wear:'lungi',pose:'wait',var:0,dir:-.25},4);

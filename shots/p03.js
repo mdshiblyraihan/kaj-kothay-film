@@ -41,7 +41,7 @@ shot({id:'3b',from:['p03s03'],to:['p03s04',1],draw(g,s){
  assertCount(data.on.length,P3_JOBS,'3b on platform');assertCount(data.on.length+data.out.length,P3_TOTAL,'3b total');
  const S=scene(cam).clearText({source:'বিশ্বব্যাংক',legend:'১ জন = ১ কোটি',strict:true});
  const plat=S.box({x:0,y:0,w:PLAT.w,d:PLAT.d,h,mat:'white',top:(g,c,z)=>{
-  for(let r=0;r<PLAT.rows;r++)for(let i=0;i<PLAT.cols;i++)groundPoly(g,c,rect((i-(PLAT.cols-1)/2)*PLAT.cell,(r-(PLAT.rows-1)/2)*PLAT.cell,PLAT.cell*.8,PLAT.cell*.8),{stroke:'#b3c2c9',width:2,z})}});
+  for(let r=0;r<PLAT.rows;r++)for(let i=0;i<PLAT.cols;i++)groundPoly(g,c,rect((i-(PLAT.cols-1)/2)*PLAT.cell,(r-(PLAT.rows-1)/2)*PLAT.cell,PLAT.cell*.8,PLAT.cell*.8),{stroke:'#9cc9c6',width:2,z})}});
  data.on.forEach((p,i)=>S.person({...p,on:plat,dir:p.dir+sway(s.t,i)}));
  data.out.forEach((p,i)=>{
   const red=s.since('p03s04',0,((p.sx-1000)/900)*1.3+hash(i)*.25)>0;
@@ -73,10 +73,10 @@ shot({id:'3c',from:['p03s05'],to:['p03s06',1],draw(g,s){
  assertCount(groups.reduce((a,q)=>a+q.length,0),P3_TOTAL-P3_JOBS,'3c the rest');
  const S=scene(cam).clearText({strict:true}),h=P3_ROAD/2;
  S.decal((g,cam)=>{
-  for(const r of[rect(0,0,60,P3_ROAD),rect(0,0,P3_ROAD,60)])groundPoly(g,cam,r,{fill:'#d5dfe3'});
+  for(const r of[rect(0,0,60,P3_ROAD),rect(0,0,P3_ROAD,60)])groundPoly(g,cam,r,{fill:'#d5e7e5'});
   for(const{d:[dx,dy]}of P3_WAYS){
    groundPoly(g,cam,[[dx*(h+.3),dy*(h+.3)],[dx*30,dy*30]],{stroke:PAPER,width:5,dash:[34,30],close:false});
-   for(const k of[-1,1])groundPoly(g,cam,[[dx*h-dy*h*k,dy*h+dx*h*k],[dx*30-dy*h*k,dy*30+dx*h*k]],{stroke:'#8da2ac',width:3,close:false});
+   for(const k of[-1,1])groundPoly(g,cam,[[dx*h-dy*h*k,dy*h+dx*h*k],[dx*30-dy*h*k,dy*30+dx*h*k]],{stroke:'#47a8a3',width:3,close:false});
   }
  });
  P3_WAYS.forEach((w,a)=>{const[dx,dy]=w.d,t0=s.cue('p03s06',w.at),red=s.t<t0;
@@ -118,12 +118,12 @@ shot({id:'3d',from:['p03s07'],to:['p03s08',1],draw(g,s){
  S.decal((g,cam)=>{
   const P=D.hole.map(q=>cam.p(q[0],q[1])),deep=560*cam.k/50;
   g.save();polyPath(g,P);g.clip();
-  g.fillStyle='#0c1b22';g.fillRect(0,0,W,H);
+  g.fillStyle='#022225';g.fillRect(0,0,W,H);
   // the walls we can see hang from the far edges
   P.forEach((a,i)=>{const b=P[(i+1)%P.length];
    const band=(u0,u1,col)=>{polyPath(g,[[a[0],a[1]+deep*u0],[b[0],b[1]+deep*u0],[b[0],b[1]+deep*u1],[a[0],a[1]+deep*u1]]);g.fillStyle=col;g.fill();g.strokeStyle=col;g.lineWidth=1;g.stroke()};
    if(i>=P3D_LEFT.length-1&&i<P.length-1){const t=i%2;
-    band(0,.07,t?'#aebfc6':'#b9c9cf');band(.07,.22,t?'#7d949e':'#89a0aa');band(.22,.46,t?'#4f6a76':'#587380');band(.46,.78,t?'#2b4450':'#314c59');band(.78,1,'#172d37')}});
+    band(0,.07,t?'#93c6c2':'#aad0cd');band(.07,.22,t?'#2b9994':'#42a5a0');band(.22,.46,t?'#0d7775':'#0e7d7b');band(.46,.78,t?'#0a575b':'#0b5f61');band(.78,1,'#032e32')}});
   g.restore();
   for(const edge of[P.slice(0,P3D_LEFT.length),P.slice(P3D_LEFT.length)]){polyPath(g,edge,false);g.strokeStyle=PAPER;g.lineWidth=5;g.lineJoin='round';g.stroke()}
  });

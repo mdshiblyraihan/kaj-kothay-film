@@ -2,7 +2,7 @@
 /* Part 8: our Bangladesh. 8a delta, 8b the ghat, 8c two paddy fields, 8d the certificate. One figure = 1 lakh in 8a, 8b. */
 (()=>{
 const PI=Math.PI;
-const WATER='#b4cad4',FOAM='#f4f8f9',PLOT=['#dfe8e8','#d3e0e2','#e5ecec','#cfdde1'];
+const WATER='#aad0cd',FOAM='#edf4f3',PLOT=['#e0edeb','#d5e7e5','#e3efed','#cfe4e2'];
 /* youth of Bangladesh: what they wear */
 const youth=(i,seed)=>{const h=hash(i*4.7+seed);
  return{...look(i,seed),wear:h<.22?'salwar':h<.36?'saree':h<.50?'lungi':h<.62?'panjabi':h<.82?'shirt':'tee',hair:h<.09?'hijab':h<.17?'orna':undefined}};
@@ -22,20 +22,20 @@ function water(g,cam,base,r,t){
  const W2=p=>{const[x,y]=base.toWorld(...p);return[x,y]};
  const L=r.left.map(W2),R=r.right.map(W2);
  groundPoly(g,cam,L.concat(R.slice().reverse()),{fill:WATER});
- for(const side of[L,R]){groundPoly(g,cam,side,{stroke:FOAM,width:9,close:false});groundPoly(g,cam,side,{stroke:'#8fa9b5',width:2,close:false})}
+ for(const side of[L,R]){groundPoly(g,cam,side,{stroke:FOAM,width:9,close:false});groundPoly(g,cam,side,{stroke:'#55ada9',width:2,close:false})}
  // ripples drift downstream
  for(let i=0;i<70;i++){const u=(hash(i*3.3)+t*.012)%1,q=r.mid[Math.floor(u*(r.mid.length-1))],off=(hash(i*7.7)-.5)*1.5*q[2],len=14+hash(i)*30;
   const x=q[0]-q[4]*off,y=q[1]+q[3]*off;
-  groundPoly(g,cam,[W2([x-q[3]*len/2,y-q[4]*len/2]),W2([x+q[3]*len/2,y+q[4]*len/2])],{stroke:'#e9f2f4',width:2.4,close:false,alpha:Math.sin(u*PI)*.9})}
+  groundPoly(g,cam,[W2([x-q[3]*len/2,y-q[4]*len/2]),W2([x+q[3]*len/2,y+q[4]*len/2])],{stroke:'#e7f1ef',width:2.4,close:false,alpha:Math.sin(u*PI)*.9})}
 }
 /* a paddy plot: four world corners, rows of rice tufts */
 function paddy(g,cam,q,tone,seed,dense=true,skip=null){
  groundPoly(g,cam,q,{fill:PLOT[tone%4]});
- groundPoly(g,cam,q,{stroke:'#f7fafa',width:7});
+ groundPoly(g,cam,q,{stroke:'#eff5f3',width:7});
  if(!dense)return;
  const len=Math.hypot(q[1][0]-q[0][0],q[1][1]-q[0][1]),dep=Math.hypot(q[3][0]-q[0][0],q[3][1]-q[0][1]);
  const nx=Math.max(2,Math.floor(len/.55)),ny=Math.max(2,Math.floor(dep/.62)),h=cam.k*.17;
- g.save();g.strokeStyle='#8ba3ad';g.lineWidth=Math.max(1,cam.k*.028);g.lineCap='round';g.beginPath();
+ g.save();g.strokeStyle='#48a8a3';g.lineWidth=Math.max(1,cam.k*.028);g.lineCap='round';g.beginPath();
  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const u=(i+.5)/nx,v=(j+.5)/ny;
   const x=lerp(lerp(q[0][0],q[1][0],u),lerp(q[3][0],q[2][0],u),v),y=lerp(lerp(q[0][1],q[1][1],u),lerp(q[3][1],q[2][1],u),v);
   const[px,py]=cam.p(x,y);if(px<-20||px>W+20||py<-20||py>H+20||skip&&skip(px,py))continue;
@@ -54,10 +54,10 @@ function nouka(S,{x,y,a=0,scale=1.3,shelter=true}){
 function palm(S,x,y,h=3.2,seed=1){
  S.item({x,y,draw:(g,cam)=>{
    const lean=(hash(seed)-.5)*.5,top=[x+lean,y,h],a=cam.p(x,y,0),m=cam.p(x+lean*.25,y,h*.55),b=cam.p(...top);
-   g.lineCap='round';g.strokeStyle='#3f5864';g.lineWidth=cam.k*.17;g.beginPath();g.moveTo(...a);g.quadraticCurveTo(m[0],m[1],b[0],b[1]);g.stroke();
+   g.lineCap='round';g.strokeStyle='#0c6a6a';g.lineWidth=cam.k*.17;g.beginPath();g.moveTo(...a);g.quadraticCurveTo(m[0],m[1],b[0],b[1]);g.stroke();
    for(let i=0;i<8;i++){const d=i/8*TAU+hash(seed+i),L=1.15+hash(seed*3+i)*.45,e=cam.p(top[0]+Math.cos(d)*L,y+Math.sin(d)*L,h-.45),c=cam.p(top[0]+Math.cos(d)*L*.5,y+Math.sin(d)*L*.5,h+.5);
     const nx=-(e[1]-b[1]),ny=e[0]-b[0],l=Math.hypot(nx,ny)||1,w=cam.k*.17;
-    g.fillStyle=i%2?'#2a4651':'#3f5864';g.beginPath();g.moveTo(...b);g.quadraticCurveTo(c[0]+nx/l*w,c[1]+ny/l*w,e[0],e[1]);g.quadraticCurveTo(c[0]-nx/l*w,c[1]-ny/l*w,b[0],b[1]);g.fill()}},
+    g.fillStyle=i%2?'#0a585c':'#0c6a6a';g.beginPath();g.moveTo(...b);g.quadraticCurveTo(c[0]+nx/l*w,c[1]+ny/l*w,e[0],e[1]);g.quadraticCurveTo(c[0]-nx/l*w,c[1]-ny/l*w,b[0],b[1]);g.fill()}},
   shadow:(g,cam)=>{g.strokeStyle='#000';g.lineWidth=cam.k*.14;polyPath(g,[cam.sh(x,y,0),cam.sh(x,y,h)],false);g.stroke();
    g.fillStyle='#000';for(let i=0;i<8;i++){const d=i/8*TAU+hash(seed+i);polyPath(g,[cam.sh(x,y,h),cam.sh(x+Math.cos(d-.2)*.8,y+Math.sin(d-.2)*.8,h),cam.sh(x+Math.cos(d)*1.5,y+Math.sin(d)*1.5,h-.4),cam.sh(x+Math.cos(d+.2)*.8,y+Math.sin(d+.2)*.8,h)]);g.fill()}}});
 }
@@ -164,7 +164,7 @@ shot({id:'8c',from:['p08s05'],to:['p08s07',1],draw(g,s){
  const S=scene(cam).clearText({strict:true,source:'বাংলাদেশ পরিসংখ্যান ব্যুরো, ২০২৪'});
  S.decal((g,c)=>{
   for(let r=-3;r<4;r++)for(let k=-5;k<5;k++)paddy(g,c,rect(k*6.4+1.4,r*5.2+.8,6.4,5.2),(r*3+k)&3,r*11+k,Math.abs(k*6.4+1.4)>15.5||r*5.2+.8>6.5);
-  for(const x of FX){drawPrism(g,c,rect(x,0,FIELD.w+.5,FIELD.d+.5),0,.16,'white');groundPoly(g,c,rect(x,0,FIELD.w,FIELD.d),{fill:'#e9eef0',z:.16})}
+  for(const x of FX){drawPrism(g,c,rect(x,0,FIELD.w+.5,FIELD.d+.5),0,.16,'white');groundPoly(g,c,rect(x,0,FIELD.w,FIELD.d),{fill:'#e5f0ee',z:.16})}
  });
  let n=0;
  FX.forEach((ox,f)=>{const at=f?s.since('p08s07',.15):s.since('p08s06',.65);
@@ -190,26 +190,26 @@ shot({id:'8c',from:['p08s05'],to:['p08s07',1],draw(g,s){
 const CERT={w:15,d:10};
 function certificate(g,c){
  const{w,d}=CERT;
- drawPrism(g,c,rect(0,0,w,d),0,.18,{top:PAPER,front:'#a9bbc2',side:'#8da2ac'});
+ drawPrism(g,c,rect(0,0,w,d),0,.18,{top:PAPER,front:'#88c1be',side:'#47a8a3'});
  const z=.18,line=(pts,col,wd,close=true)=>groundPoly(g,c,pts,{stroke:col,width:wd*c.k/60,z,close});
- line(rect(0,0,w-.7,d-.7),'#3f5864',9);line(rect(0,0,w-1.1,d-1.1),'#8a9da5',2.5);
- for(const a of[-1,1])for(const b of[-1,1])groundPoly(g,c,circlePts(a*(w/2-.75),b*(d/2-.75),.34,16),{fill:'#3f5864',z});
+ line(rect(0,0,w-.7,d-.7),'#0c6a6a',9);line(rect(0,0,w-1.1,d-1.1),'#3fa39e',2.5);
+ for(const a of[-1,1])for(const b of[-1,1])groundPoly(g,c,circlePts(a*(w/2-.75),b*(d/2-.75),.34,16),{fill:'#0c6a6a',z});
  // the printed lines a certificate has, clear of the people
- for(const[y,len]of[[-1.55,9],[-1.0,7.4]])groundPoly(g,c,rect(0,y,len,.13),{fill:'#c3d1d6',z});
+ for(const[y,len]of[[-1.55,9],[-1.0,7.4]])groundPoly(g,c,rect(0,y,len,.13),{fill:'#bad8d6',z});
  // seal and ribbon
  const sx=5.2,sy=-2.9;
- for(const t of[-.45,.45])groundPoly(g,c,[[sx+t-.3,sy+.4],[sx+t+.3,sy+.4],[sx+t*2+.3,sy+1.9],[sx+t*2,sy+1.55],[sx+t*2-.3,sy+1.9]],{fill:'#637983',z});
+ for(const t of[-.45,.45])groundPoly(g,c,[[sx+t-.3,sy+.4],[sx+t+.3,sy+.4],[sx+t*2+.3,sy+1.9],[sx+t*2,sy+1.55],[sx+t*2-.3,sy+1.9]],{fill:'#0e827f',z});
  const star=[...Array(32)].map((_,i)=>{const r=i%2?.92:1.05,a=i/32*TAU;return[sx+Math.cos(a)*r,sy+Math.sin(a)*r]});
- groundPoly(g,c,star,{fill:'#2a4651',z});groundPoly(g,c,circlePts(sx,sy,.66),{stroke:'#c3d1d6',width:3,z});
+ groundPoly(g,c,star,{fill:'#0a585c',z});groundPoly(g,c,circlePts(sx,sy,.66),{stroke:'#bad8d6',width:3,z});
 }
 function mortar(S,p,t){ // the board on a graduate's head
  const look_=VARIANTS[p.v%16][0],h=1.79*look_+.01,z=(p.z||0)+h;
  S.item({x:p.x,y:p.y,key:S.cam.depth(p.x,p.y)+.002,draw:(g,c)=>{
   drawPrism(g,c,circlePts(p.x,p.y,.10,12),z-.1,z,'ink',{edge:false});
   const q=rect(p.x,p.y,.34,.34,p.dir+PI/4);              // corner forward: reads as a mortarboard
-  drawPrism(g,c,q,z,z+.035,{top:'#10222b',front:'#1c333e',side:'#08131a'},{edge:false});
+  drawPrism(g,c,q,z,z+.035,{top:'#022428',front:'#063b3f',side:'#022023'},{edge:false});
   const a=c.p(p.x,p.y,z+.04),b=c.p(q[2][0],q[2][1],z+.04),e=c.p(q[2][0],q[2][1],z-.16);
-  g.strokeStyle='#8a9da5';g.lineWidth=Math.max(1,c.k*.022);polyPath(g,[a,b,e],false);g.stroke()}});
+  g.strokeStyle='#3fa39e';g.lineWidth=Math.max(1,c.k*.022);polyPath(g,[a,b,e],false);g.stroke()}});
 }
 shot({id:'8d',from:['p08s08'],to:['p08s09',1],draw(g,s){
  const base=camera({k:62,yaw:-17*DEG,el:46*DEG,sx:800,sy:420});
@@ -219,7 +219,7 @@ shot({id:'8d',from:['p08s08'],to:['p08s09',1],draw(g,s){
  const road=[[CERT.w/2,.6],[10.6,.4],[13.0,-1.4],[14.6,-4.6],[17.5,-7.5],[22,-9]];
  S.decal((g,c)=>{
   const sm=smooth(road,16);
-  groundPoly(g,c,sm,{stroke:'#8da2ac',width:2.3*c.k,close:false});groundPoly(g,c,sm,{stroke:'#c9d6da',width:2.0*c.k,close:false});
+  groundPoly(g,c,sm,{stroke:'#47a8a3',width:2.3*c.k,close:false});groundPoly(g,c,sm,{stroke:'#c3dddb',width:2.0*c.k,close:false});
   groundPoly(g,c,sm,{stroke:PAPER,width:.12*c.k,dash:[.55*c.k,.5*c.k],close:false});
   certificate(g,c);
  });

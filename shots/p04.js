@@ -37,7 +37,7 @@ shot({id:'4d',from:['p04s12'],to:['p04s13',1],draw(g,s){
  // chips of the breaking step
  const f=prog(s.t,drop,drop+.65);
  if(f>0&&f<1){const[,y1]=STAIR.strip(0);for(let i=0;i<34;i++){const x=-STAIR.W/2+STAIR.W*hash(i),y=y1-hash(i+50)*.5,up=Math.max(0,STAIR.STEP*(1-f*2.2)+Math.sin(f*Math.PI)*hash(i+9)*.5);
-   const[px,py]=cam.p(x,y+f*(hash(i+3)*1.6),up),r=(5+hash(i+7)*13)*(1-f);g.fillStyle=i%3?'#bccad0':PAPER;g.save();g.translate(px,py);g.rotate(f*6*(hash(i)-.5));g.fillRect(-r,-r*.6,r*2,r*1.2);g.restore()}}
+   const[px,py]=cam.p(x,y+f*(hash(i+3)*1.6),up),r=(5+hash(i+7)*13)*(1-f);g.fillStyle=i%3?'#add2cf':PAPER;g.save();g.translate(px,py);g.rotate(f*6*(hash(i)-.5));g.fillRect(-r,-r*.6,r*2,r*1.2);g.restore()}}
  // the words lie along the edge of the steps
  flat(g,cam,-STAIR.W/2,STAIR.D/2,0,g=>{
   text(g,[['হারিয়ে যাচ্ছে',112,200]],-52,-170,{align:'right'});     // there from the first frame
@@ -88,15 +88,15 @@ function p4_sheets(g,s){
  S.decal((g,cam)=>{
   [[-4.6,-.9,-.05],[4.2,.5,.04]].forEach(([sx,sy,a],n)=>{
    const c=Math.cos(a),sn=Math.sin(a),P=(u,v)=>[sx+u*c-v*sn,sy+u*sn+v*c],R=(u0,v0,u1,v1)=>[P(u0,v0),P(u1,v0),P(u1,v1),P(u0,v1)];
-   groundPoly(g,cam,R(-3.9,-7,4.1,7.2),{fill:'#c4d1d7'});groundPoly(g,cam,R(-4,-7.1,4,7.1),{fill:PAPER,stroke:'#8da2ac',width:2});
-   groundPoly(g,cam,R(-3.5,-6.6,.4,-6),{fill:'#3f5864'});
+   groundPoly(g,cam,R(-3.9,-7,4.1,7.2),{fill:'#bad9d6'});groundPoly(g,cam,R(-4,-7.1,4,7.1),{fill:PAPER,stroke:'#47a8a3',width:2});
+   groundPoly(g,cam,R(-3.5,-6.6,.4,-6),{fill:'#0c6a6a'});
    for(let i=0;i<15;i++){const v=-5.3+i*.8,red=n==1&&i==9&&hit>0;
     if(red)groundPoly(g,cam,R(-3.7,v-.25,-3.7+7.4*out(hit/.5),v+.43),{fill:CORAL});
-    const col=red?PAPER:'#a9bac1';
+    const col=red?PAPER:'#86c1bd';
     groundPoly(g,cam,R(-3.4,v,-3.4+1.5+hash(i+n*9)*1.1,v+.19),{fill:col});
-    groundPoly(g,cam,R(.5,v,1.1+hash(i*3+n)*.5,v+.19),{fill:red?PAPER:'#637983'});
+    groundPoly(g,cam,R(.5,v,1.1+hash(i*3+n)*.5,v+.19),{fill:red?PAPER:'#0e827f'});
     groundPoly(g,cam,R(2.3,v,2.9+hash(i*5+n)*.5,v+.19),{fill:col});
-    groundPoly(g,cam,[P(-3.5,v+.5),P(3.5,v+.5)],{stroke:'#dbe4e8',width:2,close:false})}
+    groundPoly(g,cam,[P(-3.5,v+.5),P(3.5,v+.5)],{stroke:'#ddecea',width:2,close:false})}
   });
  });
  const t=s.since('p04s03');
@@ -125,7 +125,7 @@ function p4_columns(g,s){
  const young=(i,seed,y0)=>{const[x,y]=p4_slot(i,y0,5,.86,.84);return{x,y,...look(i,seed),dir:(hash(i+seed)-.5)*.8+sway(s.t,i+seed)}};
  let a=0,b=0;const lost=s.since('p04s06',.62);
  for(let i=0;i<100;i++){S.person(young(i,91,-3));a++}
- for(let i=0;i<100;i++){if(i<81){S.person(young(i,97,3));b++}else{const[x,y]=p4_slot(i,3,5,.86,.84);if(lost>(i-81)*.02)S.decal((g,cam)=>groundPoly(g,cam,rect(x,y,.6,.6),{fill:'#ffd9d5',stroke:CORAL,width:4,dash:[9,6]}))}}
+ for(let i=0;i<100;i++){if(i<81){S.person(young(i,97,3));b++}else{const[x,y]=p4_slot(i,3,5,.86,.84);if(lost>(i-81)*.02)S.decal((g,cam)=>groundPoly(g,cam,rect(x,y,.6,.6),{fill:'#ffe7ae',stroke:CORAL,width:4,dash:[9,6]}))}}
  assertCount(a,100,'4b low exposure');assertCount(b,81,'4b high exposure');assertCount(100-b,19,'4b missing');
  S.render(g);S.checkHeights();
  text(g,[['২২-২৫ বছর',116,200]],96,180,{in:s.since('p04s05')+.25});
@@ -168,7 +168,7 @@ function p4_chipOnDesk(S,cam,x,y,z){
  S.item({x,y,z,key:cam.depth(x,y)+.6,draw:(g,cam)=>{
   for(let i=0;i<5;i++){const u=-.4+i*.2;for(const k of[-1,1]){drawPrism(g,cam,rect(x+u,y+k*.43,.08,.14),z,z+.05,'mid',{edge:false});drawPrism(g,cam,rect(x+k*.62,y+u*.7,.14,.07),z,z+.05,'mid',{edge:false})}}
   drawPrism(g,cam,rect(x,y,1.12,.76),z,z+.12,'ink');
-  groundPoly(g,cam,rect(x,y,.84,.54),{fill:'#4f6a76',z:z+.12});
+  groundPoly(g,cam,rect(x,y,.84,.54),{fill:'#0d7775',z:z+.12});
   flat(g,cam,x,y,0,g=>text(g,[['এআই',50,600,PAPER]],0,17,{align:'center'}),z+.12);
  },shadow:(g,cam)=>shadowPrism(g,cam,rect(x,y,1.12,.76),z,z+.12)});
 }

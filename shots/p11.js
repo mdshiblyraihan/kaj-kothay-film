@@ -9,7 +9,7 @@ shot({id:'11a',from:['p11s01'],to:['p11s02',1],draw(g,s){
  const cam=camera({k:73,yaw:-27*DEG,sx:850,sy:522}).zoom(1.04-.04*inout(s.u),850,522);
  const S=scene(cam);
  const seg=[...Array(ROAD.N)].map((_,i)=>S.box({x:segX(i),y:0,w:ROAD.L,d:ROAD.W,h:segH(i),mat:'white',
-  top:(g,cam,z)=>groundPoly(g,cam,[[segX(i)-ROAD.L/2+.25,0],[segX(i)+ROAD.L/2-.25,0]],{stroke:'#a9bac1',width:4,dash:[18,16],close:false,z})}));
+  top:(g,cam,z)=>groundPoly(g,cam,[[segX(i)-ROAD.L/2+.25,0],[segX(i)+ROAD.L/2-.25,0]],{stroke:'#86c1bd',width:4,dash:[18,16],close:false,z})}));
  const s2=f=>s.cue('p11s02',f);
  // [segment, from, to, across, start, seconds, look]
  [[0,-1.3,-.35,.15,0,2.2,3],[0,.15,1.25,-.3,.3,2.0,0],[1,-1.2,.0,.3,0,1.9,6],[1,.45,1.25,-.15,s2(.35),.9,1],
@@ -35,19 +35,19 @@ shot({id:'11a',from:['p11s01'],to:['p11s02',1],draw(g,s){
 function pot(S,x,y,{z=0,scale=1,on=null}={}){
  const M=model(S,{x,y,z,on,scale});
  M.custom([0,0,.2],(g,cam,w)=>{const k=cam.k*scale,[px,py]=cam.p(w[0],w[1],w[2]);
-  g.fillStyle='#3f5864';g.beginPath();g.ellipse(px,py,.23*k,.2*k,0,0,TAU);g.fill();
+  g.fillStyle='#0c6a6a';g.beginPath();g.ellipse(px,py,.23*k,.2*k,0,0,TAU);g.fill();
   g.fillStyle='rgba(255,255,255,.22)';g.beginPath();g.ellipse(px-.08*k,py-.06*k,.07*k,.05*k,-.5,0,TAU);g.fill();
-  g.fillStyle='#3f5864';g.fillRect(px-.085*k,py-.27*k,.17*k,.11*k);
-  g.fillStyle='#637983';g.beginPath();g.ellipse(px,py-.27*k,.14*k,.07*k,0,0,TAU);g.fill();
-  g.fillStyle='#10222b';g.beginPath();g.ellipse(px,py-.27*k,.085*k,.042*k,0,0,TAU);g.fill()},0,
+  g.fillStyle='#0c6a6a';g.fillRect(px-.085*k,py-.27*k,.17*k,.11*k);
+  g.fillStyle='#0e827f';g.beginPath();g.ellipse(px,py-.27*k,.14*k,.07*k,0,0,TAU);g.fill();
+  g.fillStyle='#022428';g.beginPath();g.ellipse(px,py-.27*k,.085*k,.042*k,0,0,TAU);g.fill()},0,
   (g,cam,w,floor)=>{const[px,py]=cam.sh(w[0],w[1],w[2],floor),k=cam.k*scale;g.beginPath();g.ellipse(px,py,.26*k,.18*k,.4,0,TAU);g.fill()});
  M.add();
 }
 function tubeWell(g,s){
  const cam=camera({k:134,yaw:14*DEG,sx:1130,sy:610}).zoom(1.06-.06*inout(s.u),1100,600);
  const S=scene(cam);
- S.decal((g,cam)=>{groundPoly(g,cam,[[1.5,.2],[2.6,.9],[4.4,2.2],[8,3.0],[8,3.7],[4,2.9],[2.2,1.5],[1.2,.9]],{fill:'#d5dfe3'})});
- const slab=S.box({x:0,y:0,w:3.4,d:2.7,h:.14,mat:'pale',top:(g,cam,z)=>{groundPoly(g,cam,rect(.3,.15,2.6,2.0),{stroke:'#8da2ac',width:4,z});groundPoly(g,cam,circlePts(.82,.25,.42),{fill:'#b3c2c9',z})}});
+ S.decal((g,cam)=>{groundPoly(g,cam,[[1.5,.2],[2.6,.9],[4.4,2.2],[8,3.0],[8,3.7],[4,2.9],[2.2,1.5],[1.2,.9]],{fill:'#d5e7e5'})});
+ const slab=S.box({x:0,y:0,w:3.4,d:2.7,h:.14,mat:'pale',top:(g,cam,z)=>{groundPoly(g,cam,rect(.3,.15,2.6,2.0),{stroke:'#47a8a3',width:4,z});groundPoly(g,cam,circlePts(.82,.25,.42),{fill:'#9cc9c6',z})}});
  const P=0;                                              // the handle rests while the pots wait
  const M=model(S,{x:0,y:0,on:slab});
  M.cyl(0,.05,.2,0,.12,'mid',0).cyl(0,.05,.085,.1,1.0,'ink',1).cyl(0,.05,.15,.92,1.24,'ink',2).cyl(0,.05,.18,1.24,1.3,'mid',3);
@@ -64,8 +64,8 @@ function tubeWell(g,s){
  tree(S,{x:-4.6,y:-1.4,scale:1.15,seed:4});tree(S,{x:5.6,y:-2.2,scale:.95,seed:9});
  const H=model(S,{x:2.3,y:-3.3,turn:.05});
  H.box(-1.5,1.5,-.9,.9,0,1.5,'white',0);H.extrude([[-1.7,1.5],[1.7,1.5],[1.2,2.35],[-1.2,2.35]],'y',-1.05,1.05,'mid',1);
- H.face([[-.35,.902,0],[.35,.902,0],[.35,.902,1.1],[-.35,.902,1.1]],'#3f5864',2,{normal:[0,1,0]});
- H.face([[.75,.902,.55],[1.2,.902,.55],[1.2,.902,1.05],[.75,.902,1.05]],'#637983',2,{normal:[0,1,0]});H.add();
+ H.face([[-.35,.902,0],[.35,.902,0],[.35,.902,1.1],[-.35,.902,1.1]],'#0c6a6a',2,{normal:[0,1,0]});
+ H.face([[.75,.902,.55],[1.2,.902,.55],[1.2,.902,1.05],[.75,.902,1.05]],'#0e827f',2,{normal:[0,1,0]});H.add();
  S.render(g);S.checkHeights();
  flat(g,cam,...cam.toWorld(104,815),0,g=>text(g,[['নিরাপদ ',172,600],['পানি',172,600,CORAL]],0,0,{in:s.since('p11s04',.05)}));
 }
@@ -74,8 +74,8 @@ function clinic(g,s){
  const S=scene(cam);
  const C=model(S,{x:-2.4,y:-1.3});
  C.box(-2.5,2.5,-1.3,1.3,0,2.3,'white',0);C.box(-2.65,2.65,-1.45,1.45,2.3,2.5,'mid',1);
- C.face([[.35,1.302,0],[1.35,1.302,0],[1.35,1.302,1.75],[.35,1.302,1.75]],'#3f5864',2,{normal:[0,1,0]});
- for(const u of[-1.95,-.95])C.face([[u,1.302,.85],[u+.62,1.302,.85],[u+.62,1.302,1.6],[u,1.302,1.6]],'#637983',2,{normal:[0,1,0],stroke:PAPER,width:5});
+ C.face([[.35,1.302,0],[1.35,1.302,0],[1.35,1.302,1.75],[.35,1.302,1.75]],'#0c6a6a',2,{normal:[0,1,0]});
+ for(const u of[-1.95,-.95])C.face([[u,1.302,.85],[u+.62,1.302,.85],[u+.62,1.302,1.6],[u,1.302,1.6]],'#0e827f',2,{normal:[0,1,0],stroke:PAPER,width:5});
  C.box(-.55,.55,-.1,.1,2.5,3.55,'white',5);
  C.face([[-.13,.102,2.65],[.13,.102,2.65],[.13,.102,2.9],[.38,.102,2.9],[.38,.102,3.16],[.13,.102,3.16],[.13,.102,3.41],[-.13,.102,3.41],[-.13,.102,3.16],[-.38,.102,3.16],[-.38,.102,2.9],[-.13,.102,2.9]],INK,6,{normal:[0,1,0]});
  C.add();
@@ -102,19 +102,19 @@ function lathe(S,x,y,t,i){
  for(let j=0;j<3;j++){const a=a0+j*TAU/3;M.bar([-1.61,-Math.cos(a)*.46,1.22-Math.sin(a)*.46],[-1.61,Math.cos(a)*.46,1.22+Math.sin(a)*.46],.07,INK,6,false)}
  M.disc('x',-1.62,0,1.22,.11,.05,'mid',7);
  // belt up to the line shaft
- M.bar([-1.5,-.56,1.25],[-1.5,-.17,3.0],.07,'#3f5864',8).bar([-1.5,.56,1.25],[-1.5,.17,3.0],.07,'#3f5864',8);
+ M.bar([-1.5,-.56,1.25],[-1.5,-.17,3.0],.07,'#0c6a6a',8).bar([-1.5,.56,1.25],[-1.5,.17,3.0],.07,'#0c6a6a',8);
  M.add();
 }
 function oldHall(g,s){
  const cam=camera({k:134,yaw:15*DEG,sx:985,sy:640}).zoom(1.0+.05*inout(prog(s.t,s.cue('p11s06'),s.dur)),985,640);
  const S=scene(cam);
- S.decal((g,cam)=>{groundPoly(g,cam,rect(0,.6,18,7.4),{fill:'#dde5e8'});
-  for(let x=-9;x<=9;x+=1.5)groundPoly(g,cam,[[x,-3.1],[x,4.3]],{stroke:'#c6d2d7',width:2,close:false})});
+ S.decal((g,cam)=>{groundPoly(g,cam,rect(0,.6,18,7.4),{fill:'#deecea'});
+  for(let x=-9;x<=9;x+=1.5)groundPoly(g,cam,[[x,-3.1],[x,4.3]],{stroke:'#bddad7',width:2,close:false})});
  // the old wall with its tall windows
  const Wl=model(S,{x:0,y:-2.45});
  Wl.box(-9,9,-.18,.18,0,3.1,'pale',0).box(-9,9,-.24,.24,3.1,3.3,'mid',1);
- for(let x=-7.8;x<8;x+=2.2){Wl.face([[x-.55,.182,.9],[x+.55,.182,.9],[x+.55,.182,2.55],[x-.55,.182,2.55]],'#637983',2,{normal:[0,1,0]});
-  for(const[a,b,c,d]of[[x,.9,x,2.55],[x-.55,1.72,x+.55,1.72]])Wl.bar([a,.19,b],[c,.19,d],.05,'#d5dfe3',3,false)}
+ for(let x=-7.8;x<8;x+=2.2){Wl.face([[x-.55,.182,.9],[x+.55,.182,.9],[x+.55,.182,2.55],[x-.55,.182,2.55]],'#0e827f',2,{normal:[0,1,0]});
+  for(const[a,b,c,d]of[[x,.9,x,2.55],[x-.55,1.72,x+.55,1.72]])Wl.bar([a,.19,b],[c,.19,d],.05,'#d5e7e5',3,false)}
  Wl.add();
  // stock and drums on the floor
  [[5.9,-.95],[6.55,-1.3],[6.35,-.45]].forEach(([x,y])=>{S.cylinder({x,y,r:.34,h:.8,mat:'mid'});S.cylinder({x,y,r:.36,h:.08,z0:.8,mat:'ink'})});
@@ -128,7 +128,7 @@ function oldHall(g,s){
  const Z=3.05;
  for(const x of[-6.2,6.2])S.box({x,y:-.2,w:.22,d:.22,h:Z+.2,mat:'mid'});
  S.item({x:0,y:-.2,key:1e3,draw:(g,cam)=>{const a=cam.p(-6.2,0,Z),b=cam.p(6.2,0,Z);g.lineCap='round';g.strokeStyle=INK;g.lineWidth=.13*cam.k;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke();
-   for(const x of xs){const ring=r=>[...Array(20)].map((_,i)=>cam.p(x-1.5,Math.cos(i/20*TAU)*r,Z+Math.sin(i/20*TAU)*r));g.fillStyle='#223a45';polyPath(g,ring(.24));g.fill();g.fillStyle='#8a9da5';polyPath(g,ring(.08));g.fill()}},
+   for(const x of xs){const ring=r=>[...Array(20)].map((_,i)=>cam.p(x-1.5,Math.cos(i/20*TAU)*r,Z+Math.sin(i/20*TAU)*r));g.fillStyle='#08494e';polyPath(g,ring(.24));g.fill();g.fillStyle='#3fa39e';polyPath(g,ring(.08));g.fill()}},
   shadow:(g,cam)=>{g.strokeStyle='#000';g.lineWidth=.12*cam.k;g.beginPath();g.moveTo(...cam.sh(-6.2,0,Z));g.lineTo(...cam.sh(6.2,0,Z));g.stroke()}});
  // one carries the parts past, in front
  const w=walk([[4.3,2.05],[1.0,2.2]],s.t,s.cue('p11s06'),s.dur+.6,{});

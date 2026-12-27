@@ -14,7 +14,7 @@ function crowd10a(kind){
  for(let sy=-20;sy<H+60;sy+=22,row++)for(let sx=-30+(row%2)*12;sx<W+40;sx+=24){
   const x=sx+R.range(-5,5),y=sy+R.range(-4,4);if(blocked(x,y)||(!kind&&R()<.05))continue;add(x,y,kind&&RIM(x,y)>0)}
  if(kind){row=0;for(let sy=0;sy<H;sy+=15,row++)for(let sx=(row%2)*8;sx<W;sx+=17){const x=sx+R.range(-3,3),y=sy+R.range(-2,2);if(RIM(x,y)>0&&!blocked(x,y))add(x,y,true)}}
- const white=mk(W,H);if(kind)glyph(white.getContext('2d'),'#ffffff',8);
+ const white=mk(W,H);if(kind)glyph(white.getContext('2d'),'#f3f7f6',8);
  return{people,white};
 }
 shot({id:'10a',from:['p10s01'],to:['p10s03',1],draw(g,s){
@@ -81,8 +81,8 @@ function house(S,x,y,turn,lit){
  const M=model(S,{x,y,turn});
  M.box(-1,1,-.8,.8,0,1.25,'white',0);
  M.extrude([[-1.12,1.25],[1.12,1.25],[0,1.95]],'y',-.92,.92,'mid',1);
- for(const u of[-.5,.5])M.face([[u-.24,.802,.45],[u+.24,.802,.45],[u+.24,.802,.95],[u-.24,.802,.95]],lit?'#ffffff':'#3f5864',2,{normal:[0,1,0],stroke:INK,width:3});
- M.face([[1.002,-.3,0],[1.002,.2,0],[1.002,.2,.85],[1.002,-.3,.85]],'#4c6772',2,{normal:[1,0,0]});
+ for(const u of[-.5,.5])M.face([[u-.24,.802,.45],[u+.24,.802,.45],[u+.24,.802,.95],[u-.24,.802,.95]],lit?'#f3f7f6':'#0c6a6a',2,{normal:[0,1,0],stroke:INK,width:3});
+ M.face([[1.002,-.3,0],[1.002,.2,0],[1.002,.2,.85],[1.002,-.3,.85]],'#0d7574',2,{normal:[1,0,0]});
  M.add();
 }
 const LA=-19*DEG;                                    // the line runs up to the right
@@ -96,7 +96,7 @@ shot({id:'10c',from:['p10s06'],to:['p10s06',1],draw(g,s){
  for(let i=0;i<3;i++)for(let w=0;w<6;w++){
   const a=P[i].wireAt[w],b=P[i+1].wireAt[w],u1=i<2?1:strung;if(u1<=0)continue;
   const pts=[...Array(17)].map((_,j)=>{const u=j/16*u1;return[lerp(a[0],b[0],u),lerp(a[1],b[1],u),lerp(a[2],b[2],u)-Math.sin(u*Math.PI)*.55]});
-  S.rope(pts,{width:.028,color:'#3f5864',shadow:w<2});
+  S.rope(pts,{width:.028,color:'#0c6a6a',shadow:w<2});
  }
  // houses at the foot of the line: the windows come on
  const lit=s.since('p10s06',.85)>0;
@@ -142,9 +142,9 @@ shot({id:'10c',from:['p10s06'],to:['p10s06',1],draw(g,s){
 const TW=1.3,TD=.98,TX=1.62,TY=2.0,COLN=6,ROWN=3,BAD={r:1,c:3};
 function tile(g,cam,x,y,bad,red){
  const q=rect(x,y,TW,TD),z=.07;
- groundPoly(g,cam,rect(x+.09,y+.07,TW,TD),{fill:'#1c4052',alpha:.16});
- drawPrism(g,cam,q,0,z,red>0?{top:mix('#fbfdfd','#ff4d3d',red),front:mix('#bccad0','#c2352a',red),side:mix('#8da2ac','#a92b21',red)}:'white',{edge:'rgba(120,145,158,.55)'});
- const col=red>.5?'#ffffff':'#3f5864';
+ groundPoly(g,cam,rect(x+.09,y+.07,TW,TD),{fill:'#0a5055',alpha:.16});
+ drawPrism(g,cam,q,0,z,red>0?{top:mix('#f1f6f5','#f7b017',red),front:mix('#add2cf','#ae7500',red),side:mix('#47a8a3','#915f00',red)}:'white',{edge:'rgba(120,145,158,.55)'});
+ const col=red>.5?'#f3f7f6':'#0c6a6a';
  const L=(a,b,c,d,w)=>groundPoly(g,cam,[[x+a,y+b],[x+c,y+d]],{stroke:col,width:w*cam.k,close:false,z});
  L(-.45,-.26,.45,-.26,.075);
  if(bad){L(-.45,.0,-.02,.0,.055);L(.14,.09,.45,-.07,.055);L(-.45,.24,.1,.24,.055)}
@@ -185,21 +185,21 @@ shot({id:'10d',from:['p10s07'],to:['p10s10',1],draw(g,s){
 /* ---------- 10e: show the work, not the paper ---------- */
 function certificate(g,cam,x,y,turn){
  const c=Math.cos(turn),s=Math.sin(turn),P=(a,b)=>[x+a*c-b*s,y+a*s+b*c],R=(w,d)=>[P(-w/2,-d/2),P(w/2,-d/2),P(w/2,d/2),P(-w/2,d/2)];
- groundPoly(g,cam,R(3.1,2.2).map(p=>[p[0]+.14,p[1]+.1]),{fill:'#1c4052',alpha:.16});
- groundPoly(g,cam,R(3.1,2.2),{fill:PAPER,stroke:'#637983',width:3});
- groundPoly(g,cam,R(2.8,1.9),{stroke:'#4c6772',width:2});
- const L=(a,b,c2,d,w,col='#8da2ac')=>groundPoly(g,cam,[P(a,b),P(c2,d)],{stroke:col,width:w*cam.k,close:false});
- L(-.75,-.6,.75,-.6,.13,'#223a45');L(-1.0,-.24,1.0,-.24,.06);L(-.85,.04,.85,.04,.06);L(-.95,.54,-.35,.54,.04);
- const q=P(.82,.52);groundPoly(g,cam,circlePts(q[0],q[1],.3,18),{fill:'#4c6772'});groundPoly(g,cam,circlePts(q[0],q[1],.19,18),{stroke:PAPER,width:2});
- L(.72,.76,.62,1.04,.09,'#4c6772');L(.92,.76,1.02,1.04,.09,'#4c6772');
+ groundPoly(g,cam,R(3.1,2.2).map(p=>[p[0]+.14,p[1]+.1]),{fill:'#0a5055',alpha:.16});
+ groundPoly(g,cam,R(3.1,2.2),{fill:PAPER,stroke:'#0e827f',width:3});
+ groundPoly(g,cam,R(2.8,1.9),{stroke:'#0d7574',width:2});
+ const L=(a,b,c2,d,w,col='#47a8a3')=>groundPoly(g,cam,[P(a,b),P(c2,d)],{stroke:col,width:w*cam.k,close:false});
+ L(-.75,-.6,.75,-.6,.13,'#08494e');L(-1.0,-.24,1.0,-.24,.06);L(-.85,.04,.85,.04,.06);L(-.95,.54,-.35,.54,.04);
+ const q=P(.82,.52);groundPoly(g,cam,circlePts(q[0],q[1],.3,18),{fill:'#0d7574'});groundPoly(g,cam,circlePts(q[0],q[1],.19,18),{stroke:PAPER,width:2});
+ L(.72,.76,.62,1.04,.09,'#0d7574');L(.92,.76,1.02,1.04,.09,'#0d7574');
 }
 function blueprint(g,cam,x,y,turn){
  const c=Math.cos(turn),s=Math.sin(turn),P=(a,b)=>[x+a*c-b*s,y+a*s+b*c];
  const q=[P(-1.2,-.9),P(1.2,-.9),P(1.2,.9),P(-1.2,.9)];
- groundPoly(g,cam,q.map(p=>[p[0]+.12,p[1]+.09]),{fill:'#1c4052',alpha:.16});
- groundPoly(g,cam,q,{fill:'#3f5864'});
+ groundPoly(g,cam,q.map(p=>[p[0]+.12,p[1]+.09]),{fill:'#0a5055',alpha:.16});
+ groundPoly(g,cam,q,{fill:'#0c6a6a'});
  const L=(pts,w=2.5)=>groundPoly(g,cam,pts.map(p=>P(...p)),{stroke:PAPER,width:w,close:false});
- for(let a=-.9;a<1;a+=.45)groundPoly(g,cam,[P(a,-.9),P(a,.9)],{stroke:'#637983',width:1,close:false});
+ for(let a=-.9;a<1;a+=.45)groundPoly(g,cam,[P(a,-.9),P(a,.9)],{stroke:'#0e827f',width:1,close:false});
  L([[-.8,-.45],[-.1,-.45],[-.1,.15],[-.8,.15],[-.8,-.45]]);L([[-.1,-.15],[.35,-.15],[.35,.45]]);
  L(circlePts(.35,.45,.24,20).concat([[.59,.45]]));L([[.59,.45],[.95,.45],[.95,-.5]]);L([[-.8,.55],[-.3,.55]],4);
 }
@@ -207,20 +207,20 @@ function machine(S,x,y,run,lamp){
  const M=model(S,{x,y,scale:1.25});
  for(const u of[-1.9,1.9])for(const v of[-.45,.45])M.box(u-.08,u+.08,v-.08,v+.08,0,.55,'ink',0);
  M.box(-2.2,2.2,-.6,.6,.5,.72,'mid',1);
- M.face([[-2.12,-.46,.722],[2.12,-.46,.722],[2.12,.46,.722],[-2.12,.46,.722]],'#223a45',2);
- for(let i=0;i<14;i++){const u=-2.12+((i*.303+run*.75)%4.2);M.face([[u,-.46,.723],[u+.05,-.46,.723],[u+.05,.46,.723],[u,.46,.723]],'#637983',3)}
+ M.face([[-2.12,-.46,.722],[2.12,-.46,.722],[2.12,.46,.722],[-2.12,.46,.722]],'#08494e',2);
+ for(let i=0;i<14;i++){const u=-2.12+((i*.303+run*.75)%4.2);M.face([[u,-.46,.723],[u+.05,-.46,.723],[u+.05,.46,.723],[u,.46,.723]],'#0e827f',3)}
  for(const u of[-2.2,2.2])M.disc('y',0,u,.61,.17,1.24,'ink',u<0?0:4);
  // cartons ride the belt
  for(let i=0;i<3;i++){const u=-1.75+((i*1.33+run*.75)%3.5);M.box(u,u+.55,-.28,.28,.73,1.15,'pale',5+u*.001)}
  // motor with its fan, control box with the RUN lamp
  M.disc('x',2.62,.05,.5,.42,.6,'ink',6);
  M.disc('x',2.95,.05,.5,.3,.06,'mid',7);
- for(let i=0;i<4;i++){const a=run*7+i*TAU/4;M.face([[2.985,.05,.5],[2.985,.05+Math.cos(a)*.26,.5+Math.sin(a)*.26],[2.985,.05+Math.cos(a+.55)*.26,.5+Math.sin(a+.55)*.26]],'#10222b',8,{normal:[1,0,0]})}
+ for(let i=0;i<4;i++){const a=run*7+i*TAU/4;M.face([[2.985,.05,.5],[2.985,.05+Math.cos(a)*.26,.5+Math.sin(a)*.26],[2.985,.05+Math.cos(a+.55)*.26,.5+Math.sin(a+.55)*.26]],'#022428',8,{normal:[1,0,0]})}
  // the control panel, bolted to the side of the frame; lamp and label lie on its face
  M.box(.55,1.65,.6,.82,.3,1.72,'white',9);
  M.custom([1.1,.83,1.0],(g,cam)=>{const O=M.w([1.1,.825,1.72]),a=cam.p(...O),u=cam.p(...M.w([2.1,.825,1.72])),v=cam.p(...M.w([1.1,.825,.72]));
   g.save();g.transform((u[0]-a[0])/100,(u[1]-a[1])/100,(v[0]-a[0])/100,(v[1]-a[1])/100,a[0],a[1]);
-  g.fillStyle=mix('#637983','#ffffff',lamp);g.strokeStyle=INK;g.lineWidth=4.5;g.beginPath();g.arc(0,44,21,0,TAU);g.fill();g.stroke();
+  g.fillStyle=mix('#0e827f','#f3f7f6',lamp);g.strokeStyle=INK;g.lineWidth=4.5;g.beginPath();g.arc(0,44,21,0,TAU);g.fill();g.stroke();
   if(lamp>0){g.globalAlpha=lamp;g.lineCap='round';for(let i=0;i<8;i++){const q=i/8*TAU+.39;g.beginPath();g.moveTo(Math.cos(q)*27,44+Math.sin(q)*27);g.lineTo(Math.cos(q)*37,44+Math.sin(q)*37);g.stroke()}g.globalAlpha=1}
   text(g,[['RUN',38,600]],0,122,{align:'center'});g.restore()},10);
  M.add();
@@ -273,9 +273,9 @@ const NTOP=21;
 /* the three demands as line styles, the same on the ads and in the list */
 function demand(g,cam,x,y,kind,len){
  const L=(a,b,c,d,w,col)=>groundPoly(g,cam,[[x+a,y+b],[x+c,y+d]],{stroke:col,width:w*cam.k,close:false});
- if(kind==0){L(0,0,len,0,.085,'#10222b');L(0,.14,len,.14,.035,'#10222b')}
- if(kind==1){for(let a=0;a<len-.05;a+=.2)L(a,0,a+.1,0,.085,'#4c6772')}
- if(kind==2){L(0,0,len*.45,0,.085,'#637983');L(len*.55,0,len,0,.085,'#637983')}
+ if(kind==0){L(0,0,len,0,.085,'#022428');L(0,.14,len,.14,.035,'#022428')}
+ if(kind==1){for(let a=0;a<len-.05;a+=.2)L(a,0,a+.1,0,.085,'#0d7574')}
+ if(kind==2){L(0,0,len*.45,0,.085,'#0e827f');L(len*.55,0,len,0,.085,'#0e827f')}
 }
 shot({id:'10f',from:['p10s17'],to:['p10s20',1],draw(g,s){
  const cam=camera({k:80,el:64*DEG,yaw:-4*DEG,sx:545,sy:570}).zoom(.985+.03*inout(s.u),900,540);
@@ -292,13 +292,13 @@ shot({id:'10f',from:['p10s17'],to:['p10s20',1],draw(g,s){
    const ox=(1-u)*-1.1,oy=(1-u)*-1.5;
    g.save();g.globalAlpha=clamp(u*2.2);
    const q=rect(x+ox,y+oy,SW,SD,(hash(i+7)-.5)*.05+(1-u)*.3);
-   groundPoly(g,cam,q.map(p=>[p[0]+.08+(1-u)*.5,p[1]+.06+(1-u)*.3]),{fill:'#1c4052',alpha:.17});
-   groundPoly(g,cam,q,{fill:PAPER,stroke:'#8da2ac',width:2});
+   groundPoly(g,cam,q.map(p=>[p[0]+.08+(1-u)*.5,p[1]+.06+(1-u)*.3]),{fill:'#0a5055',alpha:.17});
+   groundPoly(g,cam,q,{fill:PAPER,stroke:'#47a8a3',width:2});
    const X=x+ox-SW/2+.2,Y=y+oy-SD/2;
-   groundPoly(g,cam,[[X,Y+.3],[X+.75,Y+.3]],{stroke:'#4c6772',width:.11*cam.k,close:false});
+   groundPoly(g,cam,[[X,Y+.3],[X+.75,Y+.3]],{stroke:'#0d7574',width:.11*cam.k,close:false});
    const slot=[(i*7)%4,(i*7+2)%4,(i*7+1)%4],occ={};for(let k=0;k<3;k++)if(HAS[k].has(i))occ[slot[k]]=k;
-   [.62,.9,1.18,1.46].forEach((v,j)=>{if(occ[j]!=null){if(occ[j]==0&&mk_.has(i))groundPoly(g,cam,rect(X+.55,Y+v+.04,1.3,.3),{fill:'#a9c4cd'});demand(g,cam,X,Y+v,occ[j],1.08)}
-     else groundPoly(g,cam,[[X,Y+v],[X+.7+hash(i*4+j)*.42,Y+v]],{stroke:'#b8c7cd',width:.05*cam.k,close:false})});
+   [.62,.9,1.18,1.46].forEach((v,j)=>{if(occ[j]!=null){if(occ[j]==0&&mk_.has(i))groundPoly(g,cam,rect(X+.55,Y+v+.04,1.3,.3),{fill:'#98c8c5'});demand(g,cam,X,Y+v,occ[j],1.08)}
+     else groundPoly(g,cam,[[X,Y+v],[X+.7+hash(i*4+j)*.42,Y+v]],{stroke:'#a7cecb',width:.05*cam.k,close:false})});
    g.restore();
   }
   if(s.t>1.6)assertCount(n,30,'10f ads');
@@ -307,9 +307,9 @@ shot({id:'10f',from:['p10s17'],to:['p10s20',1],draw(g,s){
  const slide=out((s.since('p10s19')+.45)/.55),LX=9.4+(1-slide)*15,LY=1.6,LW=6.3,LD=6.4;
  const write=[shown,Math.round(9*count),Math.round(6*count)];
  S.decal((g,cam)=>{
-  groundPoly(g,cam,rect(LX+.16,LY+.12,LW,LD),{fill:'#1c4052',alpha:.17});
-  groundPoly(g,cam,rect(LX,LY,LW,LD),{fill:PAPER,stroke:'#4c6772',width:3});
-  groundPoly(g,cam,rect(LX-LW/2+1.12,LY-LD/2+2.05,1.6,.42),{fill:'#a9c4cd'});
+  groundPoly(g,cam,rect(LX+.16,LY+.12,LW,LD),{fill:'#0a5055',alpha:.17});
+  groundPoly(g,cam,rect(LX,LY,LW,LD),{fill:PAPER,stroke:'#0d7574',width:3});
+  groundPoly(g,cam,rect(LX-LW/2+1.12,LY-LD/2+2.05,1.6,.42),{fill:'#98c8c5'});
   [0,1,2].forEach(k=>{
    const y=LY-LD/2+2.0+k*1.55,x=LX-LW/2+.45;
    demand(g,cam,x,y,k,1.35);
