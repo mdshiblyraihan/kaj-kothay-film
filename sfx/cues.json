@@ -10,8 +10,8 @@
       {"s":"p01s03","at":0,"snd":"tap","db":-3,"pan":0.45}
     ] },
     { "shot": "1c", "cues": [
-      {"s":"p01s04","at":0.05,"snd":"motor","db":-5,"pan":-0.25},
-      {"s":"p01s04","at":0.7,"snd":"relay","db":-3,"pan":0.2}
+      {"s":"p01s04","at":0.4,"snd":"motor","db":-5,"pan":-0.25},
+      {"s":"p01s04","at":0.36,"snd":"relay","db":-3,"pan":0.2}
     ] },
     { "shot": "1d", "cues": [
       {"s":"p01s05","at":0.45,"snd":"relay","db":-6,"pan":0},
@@ -34,9 +34,9 @@
     ] },
     { "shot": "2b", "cues": [
       {"s":"p02s04","at":0.3,"snd":"pen","db":-4,"pan":-0.3},
-      {"s":"p02s05","at":0.45,"snd":"step","db":-4,"pan":0.4},
-      {"s":"p02s05","at":0.62,"snd":"step","db":-6,"pan":0.55},
-      {"s":"p02s05","at":0.8,"snd":"step","db":-7,"pan":0.3}
+      {"s":"p02s05","at":0.12,"snd":"step","db":-4,"pan":0.4},
+      {"s":"p02s05","at":0.3,"snd":"step","db":-6,"pan":0.55},
+      {"s":"p02s05","at":0.48,"snd":"step","db":-7,"pan":0.3}
     ] },
     { "shot": "2c", "cues": [
       {"s":"p02s06","at":0,"snd":"crowd_steps","db":-6,"pan":0}

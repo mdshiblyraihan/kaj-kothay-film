@@ -174,8 +174,8 @@ shot({id:'1c',from:['p01s04'],to:['p01s04',1],draw(g,s){
    const arm=robotArm(S,{x,y:-1.32,turn:.12*a,a1:.3+.09*a,a2:2.2+.13*Math.cos(s.t*3.1+i*1.7),grip:.5+.4*a,scale:1.08});arm.d=cam.depth(x,.1)}});
  assertCount(people,robots?3:9,'1c people');assertCount(arms,robots?6:0,'1c arms');
  S.render(g);S.checkHeights();
- if(!robots)flat(g,cam,-8.6,3.1,0,g=>text(g,[['কারখানায়',250,200]],0,0,{in:s.since('p01s04',0)+.15}));
- else flat(g,cam,-8.2,3.15,0,g=>{text(g,[['কারখানায় ',168,200],['রোবট',276,600,CORAL]],0,0,{in:s.since('p01s04',.36)+.1})});
+ if(!robots)flat(g,cam,-8.6,3.45,0,g=>text(g,[['কারখানায়',250,200]],0,0,{in:s.since('p01s04',0)+.15}));
+ else flat(g,cam,-8.2,3.5,0,g=>{text(g,[['কারখানায় ',168,200],['রোবট',276,600,CORAL]],0,0,{in:s.since('p01s04',.36)+.1})});
  credit(g);
 }});
 
@@ -207,7 +207,7 @@ shot({id:'1d',from:['p01s05'],to:['p01s05',1],draw(g,s){
   S.person({x,y,...look(d.i,33),pose:'sitchair',dir:sway(s.t,n,.08)});
  });
  S.render(g);S.checkHeights();
- flat(g,cam,0,0,0,g=>text(g,[['এআই',196,600,PAPER]],0,62,{align:'center',in:s.since('p01s05',.25)}),.58);
+ flat(g,cam,0,0,0,g=>text(g,[['এআই',126,600,PAPER]],0,40,{align:'center',in:s.since('p01s05',.25)}),.58);
  text(g,[['অফিসে',176,200]],100,218,{in:s.since('p01s05',0)+.25});
  credit(g);
 }});

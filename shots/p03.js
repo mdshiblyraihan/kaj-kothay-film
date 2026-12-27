@@ -64,8 +64,8 @@ const P3_WAYS=[   // direction of the road, how many take it, the words, when
 const P3_ROAD=3.3;
 function p3_cross(){
  return P3_WAYS.map((w,a)=>{const[dx,dy]=w.d,R=rng(331+a);
-  return loose(w.n,[1.75,-1.3,8.3,1.3],.76,{seed:341+a}).map(([u,v],i)=>({x:dx*u-dy*v,y:dy*u+dx*v,u,...look(i+a*40,61),
-    dir:face(-dx,-dy)+R.range(-.9,.9),late:(8.3-u)/6.5}))});
+  return loose(w.n,[2.6,-1.3,8.8,1.3],.72,{seed:341+a}).map(([u,v],i)=>({x:dx*u-dy*v,y:dy*u+dx*v,u,...look(i+a*40,61),
+    dir:face(-dx,-dy)+R.range(-.9,.9),late:(8.8-u)/6.5}))});
 }
 shot({id:'3c',from:['p03s05'],to:['p03s06',1],draw(g,s){
  const cam=camera({k:54,yaw:45*DEG,sx:960,sy:585}).zoom(1+.05*inout(s.u),960,585);
@@ -86,7 +86,7 @@ shot({id:'3c',from:['p03s05'],to:['p03s06',1],draw(g,s){
    S.person({...p,...m,red,dir:m.s!=null?m.dir:m.dir+sway(s.t,i+a*30)});
   })});
  S.render(g);S.checkHeights();
- flat(g,cam,0,0,0,g=>text(g,[['না।',150,600,CORAL]],0,48,{align:'center',in:s.since('p03s05')+.25}),0);
+ flat(g,cam,0,0,0,g=>text(g,[['না।',132,600,CORAL]],0,44,{align:'center',in:s.since('p03s05')+.25}),0);
  // every word lies beside its own road
  const lay=(w,X,Y,angle,align)=>flat(g,cam,X,Y,angle,g=>text(g,[[w.word,82,600]],0,0,{align,in:s.since('p03s06',w.at)}));
  lay(P3_WAYS[0],3.0,3.7,0,'left');
@@ -112,7 +112,7 @@ function p3_gap(){
 }
 shot({id:'3d',from:['p03s07'],to:['p03s08',1],draw(g,s){
  const D=s.once('d',p3_gap),base=P3D_CAM();
- const cam=base.zoom(1.3-.3*inout(prog(s.t,-.2,1.5))+.02*s.u,900,560);
+ const cam=base.zoom(1.1-.1*inout(prog(s.t,-.2,1.5))+.015*s.u,900,1000);
  assertCount(D.on.length,P3_JOBS,'3d platform');assertCount(D.on.length+D.rim.length,P3_TOTAL,'3d total');
  const S=scene(cam);
  S.decal((g,cam)=>{
@@ -131,7 +131,7 @@ shot({id:'3d',from:['p03s07'],to:['p03s08',1],draw(g,s){
  D.on.forEach((p,i)=>S.person({...p,on:plat,dir:p.dir+sway(s.t,i)}));
  D.rim.forEach((p,i)=>S.person({...p,dir:p.dir+sway(s.t,i+50)}));
  S.render(g);S.checkHeights();
- text(g,[['ফাঁকটা বিশাল',116,200]],96,208,{in:s.since('p03s07')+.3});
- text(g,[['সত্যিকারের',146,600,CORAL]],96,378,{in:s.since('p03s08',.55)});
+ text(g,[['ফাঁকটা বিশাল',116,200]],96,184,{in:s.since('p03s07')+.3});
+ text(g,[['সত্যিকারের',146,600,CORAL]],96,334,{in:s.since('p03s08',.55)});
  legend(g,'১ জন = ১ কোটি');credit(g);
 }});

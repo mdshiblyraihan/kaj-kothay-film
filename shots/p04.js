@@ -174,7 +174,7 @@ const P4C=[{x:4.2,y:-2.9,t:'খসড়া রিপোর্ট'},{x:2.6,y:.15
 function p4_desktop(g,cam){
  // a desk seen from above: giant keyboard and mug set the scale
  groundPoly(g,cam,rect(0,0,40,30),{fill:'#f4f7f8'});
- for(let r=0;r<3;r++)for(let i=0;i<14;i++){const x=-4.6+i*.8+r*.22,y=-6.7+r*.56;groundPoly(g,cam,rect(x,y,.68,.46),{fill:'#d5dfe3',stroke:'#b3c2c9',width:2})}
+ for(let r=0;r<3;r++)for(let i=0;i<14;i++){const x=-4.6+i*.8+r*.22,y=-6.3+r*.56;groundPoly(g,cam,rect(x,y,.68,.46),{fill:'#d5dfe3',stroke:'#b3c2c9',width:2})}
 }
 shot({id:'4c',from:['p04s09'],to:['p04s11',1],draw(g,s){
  const taken=s.since('p04s11',.04)>=0;
@@ -183,7 +183,7 @@ shot({id:'4c',from:['p04s09'],to:['p04s11',1],draw(g,s){
   const S=scene(cam);
   S.decal(p4_desktop);
   P4C.forEach((w,n)=>{
-   const t0=s.cue('p04s09')+n*.15,t1=s.cue('p04s10',0,-.1)+n*.15,u=prog(s.t,t0-.2,t1),x=lerp(w.x+3.4,w.x,u*u*(3-2*u)),gone=w.x+3.4-x,moving=u>0&&u<1;
+   const t0=s.cue('p04s09')+n*.15,t1=s.cue('p04s10',0,-.1)+n*.15,u=prog(s.t,t0-.2,t1),x=lerp(w.x+1.7,w.x,u*u*(3-2*u)),gone=w.x+1.7-x,moving=u>0&&u<1;
    const named=s.since('p04s10',[0,.36,.7][n]);
    p4_paper(S,{x,y:w.y,z:1.02,w:3.9,d:1.9,title:named>0?w.t:null,size:66});
    // the one in front walks forward, the one behind walks backwards
@@ -199,7 +199,7 @@ shot({id:'4c',from:['p04s09'],to:['p04s11',1],draw(g,s){
   const S=scene(cam);
   const lines=[...Array(10)].map((_,i)=>{const s0=i<5?-1:1,v=(i%5-2)*1.1;const e=s0<0?5.6:9;return[[s0*3.9,v],[s0*4.6,v],[s0*5.2,v*1.9],[s0*e,v*1.9]]});
   const c=chip(S,{x:0,y:0,size:7.2,h:.4,traces:lines,signal:s.t});
-  P4C.forEach((w,n)=>p4_paper(S,{x:0,y:(n-1)*2.2,w:4,d:1.8,title:w.t,size:60,on:c}));
+  P4C.forEach((w,n)=>p4_paper(S,{x:0,y:(n-1)*2.2,w:4.4,d:1.8,title:w.t,size:52,on:c}));
   [[-5,-2.4],[-5.4,.4],[-4.9,3],[5,-2.2],[5.4,.7],[4.9,3.1]].forEach(([x,y],i)=>
    S.person({x,y,...look(i,111),red:true,dir:face(-x,-y)+sway(s.t,i,.12)}));
   S.render(g);S.checkHeights();

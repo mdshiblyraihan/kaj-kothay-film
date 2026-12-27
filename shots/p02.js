@@ -13,11 +13,13 @@ shot({id:'2a',from:['p02s01'],to:['p02s03',1],draw(g,s){
  const field=s.once('field',p2a_field);
  assertCount(field.length,1000,'2a');assertCount(field.filter(p=>p.out).length,49,'2a jobless');
  const second=s.since('p02s03',0)>=0;
- const wide=camera({k:34,yaw:-8*DEG,sx:970,sy:668});
+ const wide=camera({k:34,yaw:-8*DEG,sx:970,sy:622});
  const cam=second?camera({k:82,yaw:14*DEG,sx:960,sy:1345}).zoom(1+.05*inout(prog(s.t,s.cue('p02s03'),s.dur)),960,620)
-                 :wide.zoom(.975+.025*inout(prog(s.t,0,s.cue('p02s03'))),970,668);
+                 :wide.zoom(.975+.025*inout(prog(s.t,0,s.cue('p02s03'))),970,622);
  const S=second?scene(cam).clearText({source:'আন্তর্জাতিক শ্রম সংস্থা (ILO), জানুয়ারি ২০২৬'}):scene(cam),turn=s.since('p02s02',.7);
- field.forEach((p,i)=>{const red=p.out&&turn>p.late*.8;S.person({...p,red,dir:p.dir+sway(s.t,i,.13)})});
+ field.forEach((p,i)=>{const red=p.out&&turn>p.late*.8;
+  // in the close view nobody stands under the source or the name
+  if(second){const[px,py]=cam.p(p.x,p.y);if(py>985&&py<1200&&(px<660||px>1560))return}S.person({...p,red,dir:p.dir+sway(s.t,i,.13)})});
  S.render(g,{shadow:.17});
  if(!second){
   const along=draw=>flat(g,cam,-23,-13.3,0,draw);
@@ -104,7 +106,7 @@ shot({id:'2c',from:['p02s06'],to:['p02s06',1],draw(g,s){
   return{inside,out};
  });
  assertCount(data.inside.length+data.out.length,P2_ALL,'2c jobs wanted');
- const c0=end.p(0,0),near=end.zoom(2.1,c0[0]-170,c0[1]+40);
+ const c0=end.p(0,0),near=end.zoom(1.7,c0[0]-230,c0[1]+200);
  const cam=camMix(near,end,inout(prog(s.t,-.1,2.2))).zoom(1+.02*s.u,960,620);
  const S=scene(cam);
  S.decal(p2_ring);
@@ -128,8 +130,8 @@ shot({id:'2d',from:['p02s07'],to:['p02s08',1],draw(g,s){
  const cam=base.zoom(1+.015*s.u+.025*push,1180,330);
  const S=scene(cam);
  S.decal((g,cam)=>{
-  groundPoly(g,cam,rect(0,2.95,60,2.1),{fill:'#d5dfe3'});
-  groundPoly(g,cam,[[-30,2.95],[30,2.95]],{stroke:PAPER,width:5,dash:[36,30],close:false});
+  groundPoly(g,cam,rect(0,3.25,60,2.3),{fill:'#d5dfe3'});
+  groundPoly(g,cam,[[-30,3.25],[30,3.25]],{stroke:PAPER,width:5,dash:[36,30],close:false});
   for(const w of P2_WORK){const q=rect(w.x,.55,2.9,1.55);groundPoly(g,cam,q,{fill:PAPER});groundPoly(g,cam,q,{stroke:CORAL,width:5,dash:[18,11]})}
  });
  const man=(o,i)=>S.person({...look(i,63),...o,dir:(o.dir||0)+sway(s.t,i,.07)});
@@ -168,7 +170,7 @@ shot({id:'2d',from:['p02s07'],to:['p02s08',1],draw(g,s){
   }
  }
  // one rickshaw passing on the road
- rickshaw(S,{x:-11+s.t*1.5,y:2.9,turn:face(1,0),s:s.t*1.5,driver:{v:5,col:1,wear:'lungi'}});
+ rickshaw(S,{x:-11+s.t*1.5,y:3.75,turn:face(1,0),s:s.t*1.5,driver:{v:5,col:1,wear:'lungi'}});
  S.render(g);S.checkHeights();
  for(const w of P2_WORK)if(w.word)flat(g,cam,w.x,1.08,0,g=>text(g,[[w.word,60,500]],0,0,{align:'center',in:s.since('p02s08',w.at)}));
  flat(g,cam,-9.6,6.05,0,g=>{
