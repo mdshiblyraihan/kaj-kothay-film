@@ -73,14 +73,14 @@ function chairRing_layout(){
  }
  return people;
 }
-shot({id:'1g',from:['p01s08'],to:['p01s11',1],tail:false,draw(g,s){
+shot({id:'1g',from:['p01s08'],to:['p01s09',1],tail:false,draw(g,s){
  const cam=camera({k:54,sun:[2.15,.92]}),[cx,cy]=cam.toWorld(...CHAIR_AT);
  const people=s.once('people',()=>chairRing_layout().map(p=>{const[x,y]=cam.toWorld(p.sx,p.sy);return{...p,x,y}}));
  const z=1+.03*inout(s.u);
  g.save();g.translate(...CHAIR_AT);g.scale(z,z);g.translate(-CHAIR_AT[0],-CHAIR_AT[1]);
  const S=scene(cam);
  chair(S,{x:cx,y:cy,scale:166/54});
- const step=s.cue('p01s10');
+ const step=s.cue('p01s09');
  people.forEach((p,i)=>{
   const dir=face(cx-p.x,cy-p.y)+p.turn+sway(s.t,i,.07);
   // the near edge on the chair's side steps closer
@@ -99,7 +99,6 @@ shot({id:'1g',from:['p01s08'],to:['p01s11',1],tail:false,draw(g,s){
  if(c>0){g.globalAlpha=ease(c/.3);g.fillStyle=INK;g.fillRect(cx2,834,2,76);g.globalAlpha=1}
  text(g,[['© মোঃ শিবলী রায়হান',30,500]],cx2+36,864,{in:c});
  text(g,[['সহকারী প্রশিক্ষক, ইন্ডাস্ট্রিয়াল অটোমেশন',27,400,SUB]],cx2+36,904,{in:c});
- text(g,[['তথ্য কী বলছে',44,500]],L+4,880,{in:s.since('p01s11',.3)});
 }});
 
 /* ---------- 1b: the same crowd, three days: today, tomorrow, the day after. One figure = 1,000 babies ---------- */

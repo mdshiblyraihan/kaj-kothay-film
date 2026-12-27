@@ -8,7 +8,7 @@ const big=(g,t,at,str,x,base,w,wt,col,st)=>{const q=FA.wide(g,str,w,wt,st);FA.li
 
 shot({id:'1a',from:['p01s01'],to:['p01s01',1],draw(g,s){FA.ensure();
  g.save();const z=1+.02*inout(s.u);g.translate(960,540);g.scale(z,z);g.translate(-960,-540);
- FA.births(g,pw(s.t,[0,2.0],[.9,2.75],[2.7,3.15],[3.3,3.6],[4.3,4.9],[9,4.99]));g.restore();
+ FA.births(g,pw(s.t,[0,2.4],[.9,2.85],[2.7,3.15],[3.3,3.6],[4.3,4.9],[9,4.99]));g.restore();
 }});
 
 shot({id:'1b',from:['p01s02'],to:['p01s03',1],draw(g,s){FA.ensure();
@@ -28,7 +28,8 @@ shot({id:'1b',from:['p01s02'],to:['p01s03',1],draw(g,s){FA.ensure();
 shot({id:'1c',from:['p01s04'],to:['p01s04',1],draw(g,s){FA.ensure();
  const u=pw(s.t,[0,.12],[.62,.5],[1.3,.85],[2.2,1],[9,1]),z=1.01+.03*s.u;
  FA.fill(g,FA.WHITE);g.save();g.translate(960,1010);g.scale(z,z);g.translate(-960,-1010);FA.robot(g,u);g.restore();
- FA.line(g,s.t,.02,'কারখানায়',96,236,150,300,FA.TEAL,87);
+ FA.line(g,s.t,.02,'কারখানায়',96,210,118,300,FA.TEAL,87);
+ FA.text(g,'© মোঃ শিবলী রায়হান',1824,1056,26,400,FA.DIM,100,'right');
 }});
 
 shot({id:'1e',from:['p01s06'],to:['p01s06',1],draw(g,s){FA.ensure();
@@ -39,8 +40,8 @@ shot({id:'1e',from:['p01s06'],to:['p01s06',1],draw(g,s){FA.ensure();
 shot({id:'1h',from:['p01s10'],to:['p01s10',1],draw(g,s){FA.ensure();
  const t2=s.since('p01s10',.48),u=FA.out(clamp(t2/.4));
  FA.fill(g,FA.WHITE);
- const half=(x,a,b,fg,t,cut)=>{big(g,t,.05,a,x+100,600,740,600,fg,87);FA.line(g,t,.35,b,x+100,800,150,200,fg,100);
-  const k=FA.io(clamp((t-cut)/.32));if(k>0)FA.fill(g,FA.GOLD,x+70,498,800*k,40)};
+ const half=(x,a,b,fg,t,cut)=>{const k=FA.io(clamp((t-cut)/.32));big(g,t,.05,a,x+100,560,740,600,mix(fg,x?FA.TEAL:FA.WHITE,.5*k),87);FA.line(g,t,.35,b,x+100,880,170,300,fg,100);
+  if(k>0)FA.fill(g,FA.GOLD,x+64,462,812*k,22)};
  half(0,'সান্ত্বনা','দেব না',FA.TEAL,s.t+.05,.6);
  if(t2>0){g.save();g.beginPath();g.rect(960,1080*(1-u),960,1080);g.clip();FA.fill(g,FA.TEAL,960,0,960,1080);half(960,'আতঙ্ক','ছড়াব না',FA.WHITE,t2,.6);g.restore()}
  acredit(g,t2>.35?FA.DIM:FA.TEAL);
@@ -50,7 +51,7 @@ shot({id:'1i',from:['p01s11'],to:['p01s11',1],draw(g,s){FA.ensure();
  FA.fill(g,FA.GOLD);
  const H_=[.34,.52,.41,.66,.48,.78,.6,.9,.7,1,.82,.62];
  H_.forEach((h,i)=>{const e=FA.out(clamp((s.t-.05-i*.045)/.6)),y=330*h*e;FA.fill(g,i==9?FA.WHITE:FA.TEAL,i*160+(i?8:0),1080-y,160-(i?8:0),y+2)});
- FA.line(g,s.t,.08,'শুধু দেখব',110,250,150,200,FA.TEAL);
+ FA.line(g,s.t,.08,'শুধু দেখব',110,226,150,200,FA.TEAL);
  big(g,s.t,s.cue('p01s11',.36),'তথ্য কী বলছে',110,560,1600,600,FA.TEAL,87);
  FA.text(g,'© মোঃ শিবলী রায়হান',1824,96,26,400,FA.TEAL,100,'right');
 }});
@@ -66,7 +67,7 @@ shot({id:'2n',from:['p02s01'],to:['p02s01',1],draw(g,s){FA.ensure();
 
 /* 18.6 crore counted as jobless against 40.8 crore who want work: block heights are the data */
 shot({id:'2c',from:['p02s06'],to:['p02s06',1],draw(g,s){FA.ensure();
- const h1=1080*186/408,t2=s.since('p02s06',.12),e1=FA.out(clamp((s.t+.12)/.5)),e2=FA.io(clamp(t2/.9));
+ const h1=1080*186/408,t2=s.since('p02s06',.24),e1=FA.out(clamp((s.t+.12)/.5)),e2=FA.io(clamp(t2/.9));
  FA.fill(g,FA.TEAL);
  g.save();g.beginPath();g.rect(0,0,960,1080-h1*e1+3);g.clip();
  FA.CROWD.forEach(([x,h,who,q],i)=>{const u=FA.back(clamp((s.t-.1-i*.06)/.5));if(u>0)FA.person(g,x-890+Math.sin(s.t*1.7+i),1080-h1+2-(q.back?8:0)+(1-u)*(h+40),h*1.0,who,q.back?FA.DIM:FA.WHITE,q)});

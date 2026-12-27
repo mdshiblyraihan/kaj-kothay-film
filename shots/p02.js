@@ -9,7 +9,7 @@ function p2a_field(){
  const bad=new Set([...red].map(i=>order[i]));
  return grid(1000,50,-24.5*.93,-9.5*1.1,.93,1.1,{jitter:.09,seed:5}).map((q,i)=>({x:q[0],y:q[1],...look(i,41),dir:R.range(-.35,.35),out:bad.has(i),late:R()}));
 }
-shot({id:'2a',from:['p02s01'],to:['p02s03',1],draw(g,s){
+shot({id:'2a',from:['p02s02'],to:['p02s03',1],draw(g,s){
  const field=s.once('field',p2a_field);
  assertCount(field.length,1000,'2a');assertCount(field.filter(p=>p.out).length,49,'2a jobless');
  const second=s.since('p02s03',0)>=0;
@@ -23,7 +23,7 @@ shot({id:'2a',from:['p02s01'],to:['p02s03',1],draw(g,s){
  S.render(g,{shadow:.17});
  if(!second){
   const along=draw=>flat(g,cam,-23,-14.8,0,draw);
-  if(turn<-3.2){
+  if(false){
    along(g=>{text(g,[['প্রথমে একটা ',96,200],['ভালো খবর',150,600]],0,0,{in:s.since('p02s01',0)+.3})});
   }else{
    along(g=>{text(g,[['বিশ্বে বেকারত্ব ',96,200]],0,0,{in:turn+3.2});
@@ -108,7 +108,7 @@ shot({id:'2d',from:['p02s07'],to:['p02s08',1],draw(g,s){
  const cam=base.zoom(1+.015*s.u+.025*push,1180,330);
  const S=scene(cam);
  S.decal((g,cam)=>{
-  groundPoly(g,cam,rect(0,3.25,60,2.3),{fill:'#d5e7e5'});
+  groundPoly(g,cam,rect(0,3.25,60,2.3),{fill:'#0c5a5f'});
   groundPoly(g,cam,[[-30,3.25],[30,3.25]],{stroke:PAPER,width:5,dash:[36,30],close:false});
   for(const w of P2_WORK){if(!w.word)continue;const q=rect(w.x,.55,3.3,1.7);groundPoly(g,cam,q,{fill:PAPER});groundPoly(g,cam,q,{stroke:CORAL,width:5,dash:[18,11]})}
  });
@@ -150,12 +150,12 @@ shot({id:'2d',from:['p02s07'],to:['p02s08',1],draw(g,s){
  // one rickshaw passing on the road
  rickshaw(S,{x:-11+s.t*1.5,y:3.75,turn:face(1,0),s:s.t*1.5,driver:{v:5,col:1,wear:'lungi'}});
  S.render(g);S.checkHeights();
- for(const w of P2_WORK)if(w.word)flat(g,cam,w.x,1.08,0,g=>text(g,[[w.word,50,500]],0,0,{align:'center',in:s.since('p02s08',w.at)}));
+ for(const w of P2_WORK)if(w.word)flat(g,cam,w.x,1.08,0,g=>text(g,[[w.word,50,500,DARK]],0,0,{align:'center',in:s.since('p02s08',w.at)}));
  flat(g,cam,-8.55,5.95,0,g=>{
   text(g,[['২০০ কোটির বেশি',116,600,CORAL]],0,0,{in:s.since('p02s07',.62)});
   text(g,[['অনানুষ্ঠানিক কাজ',90,200]],4,118,{in:s.since('p02s07',.8)});
  });
- source(g,'আন্তর্জাতিক শ্রম সংস্থা (ILO), জানুয়ারি ২০২৬');credit(g);
+ source(g,'আন্তর্জাতিক শ্রম সংস্থা (ILO), জানুয়ারি ২০২৬');text(g,[['© মোঃ শিবলী রায়হান',26,400,SUB]],1824,96,{align:'right'});
 }});
 
 /* ---------- 2e: not just work, good work ---------- */
