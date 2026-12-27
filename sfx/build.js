@@ -1,10 +1,9 @@
 // Builds effects.wav, music.wav, mix.wav (level-test.wav with --standin) and two 60 s files for ears from timing.json, cues.json and music-plan.json.
-//   node sfx/build.js [--voice voice.wav] [--standin] [--out dir]
-// --voice    the real narration, starting at 0 s of the film (never commit it)
+//   node sfx/build.js [--standin] [--out dir]
 // --standin  no voice yet: mix a speech-shaped noise in its place, only to measure levels
 // Every time comes from a sentence cue, so a new timing.json only needs a rerun.
 const fs = require('fs'), path = require('path');
-const { execFileSync, spawnSync } = require('child_process');
+const { execFileSync } = require('child_process');
 const A = require('./lib');
 const { make } = require('./library/make');
 const { RATE, FPS, db2a, a2db } = A;
@@ -15,8 +14,7 @@ const json = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const timing = json(path.join(__dirname, '../timing.json'));
 const cueFile = json(path.join(__dirname, 'cues.json'));
 const plan = json(path.join(__dirname, 'music-plan.json'));
-const voiceFile = arg('--voice');
-const standin = !voiceFile && process.argv.includes('--standin');
+const standin = process.argv.includes('--standin');
 fs.mkdirSync(OUT, { recursive: true });
 
 const S = Object.fromEntries(timing.sentences.map(s => [s.id, s]));
@@ -28,20 +26,10 @@ const problems = [], report = [];
 const say = s => { report.push(s); console.log(s); };
 const fail = s => { problems.push(s); say('FAIL ' + s); };
 
-// ---------- voice (or where speech will be) ----------
+// ---------- where speech is (the real voice is private and is mixed by final.js) ----------
 let voice = null;
-let speech = timing.sentences.map(s => [s.start, s.end]);
-if (voiceFile) {
-  voice = stereo();
-  const d = A.decode(voiceFile);
-  for (let c = 0; c < 2; c++) voice[c].set(d[c].subarray(0, N));
-  // where the voice actually speaks: 20 ms steps above -40 dB of its own loud level
-  const step = RATE / 50, lv = [];
-  for (let i = 0; i < N; i += step) { let s = 0; for (let j = i; j < i + step && j < N; j++) s += voice[0][j] ** 2; lv.push(Math.sqrt(s / step)); }
-  const loud = [...lv].sort((a, b) => a - b)[Math.floor(lv.length * 0.95)];
-  speech = [];
-  lv.forEach((v, i) => { if (v > loud * 0.05) speech.push([i / 50, (i + 1) / 50]); });
-} else if (standin) {
+const speech = timing.sentences.map(s => [s.start, s.end]);
+if (standin) {
   voice = stereo();
   let n = 1;
   for (let i = 0; i < N; i++) voice[0][i] = ((n = (n * 48271) % 2147483647) / 2147483647) * 2 - 1;
@@ -55,15 +43,14 @@ if (voiceFile) {
   }
   for (let i = 0; i < N; i++) voice[0][i] *= env[i];
   voice[1].set(voice[0]);
-}
-if (voice) {
   const g = db2a(-16 - A.gated(A.kBlocks(...voice)));
   for (const c of voice) for (let i = 0; i < N; i++) c[i] *= g;
 }
+// one steady bed: pauses shorter than this do not let the music swell back
 const merged = [];
 for (const [a, b] of speech) {
   const last = merged[merged.length - 1];
-  if (last && a - last[1] < 0.9) last[1] = Math.max(last[1], b); else merged.push([a, b]);
+  if (last && a - last[1] < 1.6) last[1] = Math.max(last[1], b); else merged.push([a, b]);
 }
 
 // ---------- effects ----------
@@ -156,38 +143,14 @@ for (let n = 0; n < N; n++) {
   }
 }
 
-// ---------- mix, look-ahead limiter at -2 dBFS ----------
+// ---------- mix ----------
 const mix = stereo();
 for (let c = 0; c < 2; c++) for (let n = 0; n < N; n++) mix[c][n] = music[c][n] + fx[c][n] + (voice ? voice[c][n] : 0);
-const ceil = db2a(-2), look = 240, rel = 1 - Math.exp(-1 / (0.08 * RATE));
-const need = new Float32Array(N);
-for (let n = 0; n < N; n++) need[n] = Math.min(1, ceil / (Math.max(Math.abs(mix[0][n]), Math.abs(mix[1][n])) || 1e-9));
-// hold each dip for `look` samples ahead, release slowly, then average so the attack is a ramp
-const held = new Float32Array(N), queue = new Int32Array(N);
-let head = 0, tail = 0, ahead = 0, env = 1;
-for (let n = 0; n < N; n++) {
-  while (ahead < Math.min(N, n + look + 1)) { while (tail > head && need[queue[tail - 1]] >= need[ahead]) tail--; queue[tail++] = ahead++; }
-  while (queue[head] < n - look) head++;
-  const target = need[queue[head]];
-  env = target < env ? target : env + (target - env) * rel;
-  held[n] = env;
-}
-let sum = 0, limited = 0;
-for (let n = 0; n < N; n++) {
-  sum += held[n] - (n >= look ? held[n - look] : 0);
-  const g = sum / Math.min(n + 1, look);
-  if (g < 0.89) limited++;
-  mix[0][n] *= g; mix[1][n] *= g;
-}
+const limited = A.limit(mix, -2);
 
-const MIX = standin ? 'level-test' : 'mix'; // a file holding the stand-in noise is never something to listen to
 const files = { effects: fx, music, [MIX]: mix };
 for (const [name, x] of Object.entries(files)) A.writeWav(path.join(OUT, name + '.wav'), x[0], x[1]);
-function measure(file) {
-  const e = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-af', 'ebur128=peak=true', '-f', 'null', '-'], { encoding: 'utf8', maxBuffer: 1 << 28 }).stderr;
-  const sumry = e.slice(e.lastIndexOf('Summary:'));
-  return { I: +/I:\s+(-?[\d.]+)/.exec(sumry)[1], TP: +/Peak:\s+(-?[\d.]+)/.exec(sumry)[1] };
-}
+const measure = A.measure;
 // true peak must be at most -1.5 dB: trim if inter-sample peaks overshoot
 let m = measure(path.join(OUT, MIX + '.wav'));
 if (m.TP > -1.5) {
@@ -224,6 +187,6 @@ for (const [name, x] of [['preview-60s', ears], ['effects-only-60s', onlyFx]]) {
   if (r.TP > -1.5) fail(name + ': true peak above -1.5 dB');
 }
 
-require('./check')({ say, fail, measure, mixLevel: m, limited: limited / N, OUT, lib, placed, fx, music, voice, voiceKind: voiceFile ? 'real voice' : standin ? 'stand-in noise' : 'no voice', starts, edits, dips, cueFile, plan, timing, when, merged, N, LENGTH });
+require('./check')({ say, fail, measure, mixLevel: m, limited, OUT, lib, placed, fx, music, voice, voiceKind: standin ? 'stand-in noise' : 'no voice', starts, edits, dips, cueFile, plan, timing, when, merged, N, LENGTH });
 fs.writeFileSync(path.join(OUT, 'report.txt'), report.join('\n') + '\n');
 if (problems.length) { console.error(problems.length + ' check(s) failed'); process.exit(1); }

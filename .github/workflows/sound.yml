@@ -17,6 +17,15 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       # the stand-in noise takes the voice's place so levels can be measured; effects and music are unaffected apart from ducking
       - run: node sfx/build.js --standin
+      # lossless stems for final.js, which adds the private voice on the owner's machine
+      - run: cd sfx/out && ffmpeg -v error -i music.wav music.flac && ffmpeg -v error -i effects.wav effects.flac && sha256sum ../../timing.json | cut -c1-16 > timing.sha
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sound-stems
+          path: |
+            sfx/out/music.flac
+            sfx/out/effects.flac
+            sfx/out/timing.sha
       - run: ffmpeg -v error -i sfx/out/level-test.wav -c:a aac -b:a 192k sfx/out/level-test.m4a
       - uses: actions/upload-artifact@v4
         if: always()

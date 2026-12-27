@@ -1,6 +1,6 @@
 {
   "help": "Each section starts on sentence s (+off seconds), moved to the nearest bar line of the music already playing. bars = [first bar, one past last] in the track; a section longer than that loops those bars. db and lp (Hz) shape it. dips = the bed leaves a clear space before a big line.",
-  "level": { "open": -25, "underSpeech": -32 },
+  "level": { "open": -25, "underSpeech": -31.2 },
   "tracks": {
     "delightful": { "file": "music/delightful.mp3", "barSec": 1.6, "firstBar": 0.01 },
     "voltaic": { "file": "music/voltaic.mp3", "barSec": 2.0, "firstBar": 0.01 }

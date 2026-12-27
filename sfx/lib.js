@@ -1,6 +1,6 @@
 // Small shared audio helpers: WAV writing, decoding, filters, loudness. Stereo, 48 kHz, Float32.
 const fs = require('fs');
-const { execFileSync } = require('child_process');
+const { execFileSync, spawnSync } = require('child_process');
 const RATE = 48000, FPS = 30;
 const db2a = d => 10 ** (d / 20);
 const a2db = a => 20 * Math.log10(a + 1e-12);
@@ -68,4 +68,35 @@ function gated(blocks, a = 0, b = blocks.length) {
   return lufs(mean(use));
 }
 
-module.exports = { RATE, FPS, db2a, a2db, writeWav, decode, biquad, kBlocks, gated, lufs };
+// look-ahead peak limiter on a stereo pair, in place; returns the share of time it works over 1 dB
+function limit(x, ceilDb) {
+  const N = x[0].length, ceil = db2a(ceilDb), look = 240, rel = 1 - Math.exp(-1 / (0.08 * RATE));
+  const need = new Float32Array(N), held = new Float32Array(N), queue = new Int32Array(N);
+  for (let n = 0; n < N; n++) need[n] = Math.min(1, ceil / (Math.max(Math.abs(x[0][n]), Math.abs(x[1][n])) || 1e-9));
+  // hold each dip `look` samples ahead, release slowly, then average so the attack is a ramp
+  let head = 0, tail = 0, ahead = 0, env = 1;
+  for (let n = 0; n < N; n++) {
+    while (ahead < Math.min(N, n + look + 1)) { while (tail > head && need[queue[tail - 1]] >= need[ahead]) tail--; queue[tail++] = ahead++; }
+    while (queue[head] < n - look) head++;
+    const target = need[queue[head]];
+    env = target < env ? target : env + (target - env) * rel;
+    held[n] = env;
+  }
+  let sum = 0, limited = 0;
+  for (let n = 0; n < N; n++) {
+    sum += held[n] - (n >= look ? held[n - look] : 0);
+    const g = sum / Math.min(n + 1, look);
+    if (g < 0.89) limited++;
+    x[0][n] *= g; x[1][n] *= g;
+  }
+  return limited / N;
+}
+
+// integrated loudness, true peak and loudness range, by ffmpeg
+function measure(file) {
+  const e = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-af', 'ebur128=peak=true', '-f', 'null', '-'], { encoding: 'utf8', maxBuffer: 1 << 28 }).stderr;
+  const s = e.slice(e.lastIndexOf('Summary:'));
+  return { I: +/I:\s+(-?[\d.]+)/.exec(s)[1], TP: +/Peak:\s+(-?[\d.]+)/.exec(s)[1], LRA: +/LRA:\s+(-?[\d.]+)/.exec(s)[1] };
+}
+
+module.exports = { limit, measure, RATE, FPS, db2a, a2db, writeWav, decode, biquad, kBlocks, gated, lufs };
