@@ -16,11 +16,12 @@ shot | sentence | fraction | what happens | soft sound you would expect
 4n | p04s01 | 0 | "এর মধ্যে এসেছে" rises | light tick
 4n | p04s01 | +0.42 s | white bar wipes "এআই" on | quick clean swipe
 4a | p04s02 | 0 / 0.2 / 0.45 | question words lie down on the floor, chip shadow creeps in | soft taps
+4b | p04s03 | 0 | "যুক্তরাষ্ট্রের বেতনের তথ্য" rises | paper tick
 4b | p04s03 | 0.55 / 0.78 | two text lines on the pay sheets | paper ticks
 4b | p04s04 | 0.1 / 0.15 | "ধাক্কা" rises, one row turns gold | marker stroke, small hit
 4e | p04s05 | 0 / 0.16 | giant "২২-২৫", then "বছরের তরুণ" | tick
 4e | p04s05 | 0.56 | gold block (more AI exposure) rises | block slide
-4e | p04s06 | 0 | white block (less exposure) rises higher | block slide
+4e | p04s06 | 0 (-0.1 s) | gold block slides left, white block (less exposure) rises higher | block slide
 4e | p04s06 | 0.66 | missing 19 outlined, "১৯% পিছিয়ে" | dashed ticks, low note
 4e | p04s07 | 0.34 | gold block grows to equal height | smooth rising slide
 4e | p04s07 | 0.55 | "ফাঁক নেই" | soft resolve
@@ -29,4 +30,4 @@ shot | sentence | fraction | what happens | soft sound you would expect
 4c | p04s10 | 0 / 0.36 / 0.7 | three desk labels | tap each
 4c | p04s11 | 0.04 | AI chips drop onto the three desks (0.2 s apart) | three soft electronic clicks
 4d | p04s12 | 0 / 0.4 | staircase, "সিঁড়ি এখনো আছে" | tick
-4d | p04s13 | 0 / 0.56 | "হারিয়ে যাচ্ছে", then the first step cracks and crumbles with a shake | stone crumbling, falling bits
+4d | p04s13 | 0 / 0.45 | both headline lines swap in, then the whole first step shakes, crumbles left to right and leaves a dashed outline | stone crumbling, falling bits

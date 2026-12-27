@@ -89,27 +89,29 @@ shot({id:'4e',from:['p04s05'],to:['p04s08',0,-.3],draw(g,s){FA.ensure();
  const b=a2in(s.t-tb),a=a2in(s.t-ta),even=FA.io(clamp((s.since('p04s07',.34))/.55));
  const hb=FULL*lerp(.81,1,even);
  FA.fill(g,FA.TEAL);
- if(s.t<tb+.5){
+ // the giant age range stays beside the first block until the second one arrives
+ const slide=FA.io(clamp((s.t-ta+.05)/.45)),bx=lerp(1280,660,slide);
+ if(s.t<ta+.45){g.save();g.translate(-slide*1400,0);
   FA.line(g,s.t,-.15,'২২-২৫',110,560,420,600,FA.GOLD,87);
   FA.line(g,s.t,s.cue('p04s05',.16),'বছরের তরুণ',116,800,170,200,FA.WHITE,87);
-  FA.text(g,'সূত্র: '+P4_SRC,96,1038,28,400,FA.DIM);
- }
+  g.restore()}
+ if(s.t<tb)FA.text(g,'সূত্র: '+P4_SRC,96,1038,28,400,FA.DIM);
  const word=(x,t,y,str)=>{ // the label standing in its block, read top down
   FA.line(g,t,.08,'এআইয়ের প্রভাব',x+90,y,88,200,FA.TEAL,87);FA.line(g,t,.18,str,x+90,y+250,250,600,FA.TEAL,87)};
  if(b>0){
   const top=1080-hb*b;
-  FA.fill(g,FA.GOLD,660,top,640,1080-top);
-  g.save();g.beginPath();g.rect(660,top,640,1080-top);g.clip();word(660,s.t-tb,620,'বেশি');g.restore();
+  FA.fill(g,FA.GOLD,bx,top,640,1080-top);
+  g.save();g.beginPath();g.rect(bx,top,640,1080-top);g.clip();word(bx,s.t-tb,620,'বেশি');g.restore();
+  if(a<=0)FA.text(g,'সূত্র: '+P4_SRC,96,1038,28,400,FA.DIM);
  }
  if(a>0){
   const top=1080-FULL*a;
-  FA.fill(g,FA.TEAL,0,0,640,1080);
   FA.fill(g,FA.WHITE,0,top,640,1080-top);
   g.save();g.beginPath();g.rect(0,top,640,1080-top);g.clip();word(0,s.t-ta,620,'কম');FA.text(g,'সূত্র: '+P4_SRC,90,1038,26,400,FA.TEAL);g.restore();
  }
  if(b>0){
   // header over the blocks
-  if(s.t<tx){FA.line(g,s.t,tb+.2,'২২-২৫ বছরের তরুণ',110,210,120,200,FA.WHITE,87)}
+  if(s.t<ta+.25){}else if(s.t<tx){FA.line(g,s.t,ta+.25,'২২-২৫ বছরের তরুণ',110,210,120,200,FA.WHITE,87)}
   else FA.line(g,s.t,tx+.05,'অভিজ্ঞদের বেলায়',110,210,120,200,FA.WHITE,87);
  }
  if(s.t>=tn&&even<1){
@@ -118,7 +120,7 @@ shot({id:'4e',from:['p04s05'],to:['p04s08',0,-.3],draw(g,s){FA.ensure();
   if(s.t<tx){FA.line(g,s.t,tn+.05,'১৯%',1380,480,250,600,FA.GOLD,87);FA.line(g,s.t,tn+.18,'পিছিয়ে',1388,660,150,200,FA.WHITE,87)}
  }
  if(s.t>=tx){const t=s.cue('p04s07',.55);FA.line(g,s.t,t,'ফাঁক',1380,560,250,600,FA.GOLD,87);FA.line(g,s.t,t+.15,'নেই',1388,760,170,200,FA.WHITE,87)}
- acredit(g,FA.DIM);
+ acredit(g,b>.2&&bx>1050?FA.TEAL:FA.DIM);
 }});
 
 /* 4w: why? */
@@ -130,17 +132,32 @@ shot({id:'4w',from:['p04s08',0,-.3],to:['p04s08',1],draw(g,s){FA.ensure();
  acredit(g,FA.TEAL);
 }});
 
-/* 4d: film A's staircase; the first step breaks away */
+/* 4d: film A's staircase; the whole first step breaks away, leaving its outline and a few fragments */
+function a2step(){const c=mk(1920,1080);FA.stepOne(c.getContext('2d'));return c}
+function a2crumble(g,img,t){
+ const S=FA.STEPS[0],N=13,M=8,w=S.w/N,h=(1080-S.y)/M;
+ for(let j=0;j<M;j++)for(let i=0;i<N;i++){
+  const n=j*N+i,x=S.x+i*w,y=S.y+j*h,at=i/N*.6+j/M*.15+hash(n)*.25,u=t-at;
+  if(u<=0){g.drawImage(img,x,y,w+1,h+1,x,y,w+1,h+1);continue}
+  const k=clamp(u/.6),stay=hash(n+.4)<.07;
+  if(k>=1&&!stay)continue;
+  const size=stay?1-.3*k:1-k,X=x+w/2-(stay?(hash(n+.1)-.5)*50:60+hash(n+.1)*230)*k;
+  const Y=stay?lerp(y+h/2,1080-h*1.1,k*k):y+h/2-120*hash(n+.2)*k+420*k*k;
+  g.save();g.translate(X,Y);g.rotate(k*(hash(n+.3)-.5)*5);g.fillStyle=FA.GOLD;g.fillRect(-w*size/2,-h*size/2,w*size,h*size);g.restore();
+ }
+}
 shot({id:'4d',from:['p04s12'],to:['p04s13',1],draw(g,s){FA.ensure();
- const drop=s.cue('p04s13',.56),amt=FA.out(clamp((s.t-drop)/1.1))*.94+.06*clamp((s.t-drop-1.1)/1.2);
- const shake=s.t>drop&&s.t<drop+.3?Math.sin(s.t*90)*7*(1-(s.t-drop)/.3):0,t13=s.cue('p04s13',0,-.15);
+ const img=s.once('step',a2step),t13=s.cue('p04s13',0,-.1),drop=s.cue('p04s13',.45),S=FA.STEPS[0];
+ const shake=s.t>drop&&s.t<drop+.3?Math.sin(s.t*90)*7*(1-(s.t-drop)/.3):0;
  FA.fill(g,FA.TEAL);FA.upperSteps(g);
- g.save();g.translate(shake,0);if(s.t>drop)FA.breaking(g,amt);else FA.stepOne(g);g.restore();
+ const o=clamp((s.t-drop-.5)/.6);
+ if(o>0){g.save();g.beginPath();g.rect(S.x-8,S.y-8,(S.w+16)*o,1100);g.clip();g.strokeStyle=FA.GOLD;g.lineWidth=6;g.setLineDash([26,18]);g.strokeRect(S.x+4,S.y+3,S.w-8,1080-S.y+20);g.restore()}
+ g.save();g.translate(shake,0);a2crumble(g,img,s.t-drop);g.restore();
  if(s.t<t13){FA.line(g,s.t,.02,'সিঁড়ি',110,230,150,200,FA.WHITE);FA.line(g,s.t,s.cue('p04s12',.4),'এখনো আছে',110,450,200,600,FA.WHITE,87)}
  else{
   FA.line(g,s.t,t13,'হারিয়ে যাচ্ছে',110,206,112,200,FA.WHITE);
   const q=FA.wide(g,'প্রথম ধাপটা',1000,600,87);
-  FA.line(g,s.t,drop-.15,'প্রথম ধাপটা',110+q.off,206+q.size*.93,q.size,600,FA.GOLD,87);
+  FA.line(g,s.t,t13+.15,'প্রথম ধাপটা',110+q.off,206+q.size*.93,q.size,600,FA.GOLD,87);
  }
  FA.student(g,168+Math.sin(s.t*1.4)*1.5,1082,352+Math.sin(s.t*2.2)*1.5,FA.WHITE);
  FA.text(g,'সূত্র: Stanford, আগস্ট ২০২৬',1810,922,26,500,FA.WHITE,100,'right');FA.text(g,'(যুক্তরাষ্ট্রের তথ্য)',1810,958,26,500,FA.WHITE,100,'right');

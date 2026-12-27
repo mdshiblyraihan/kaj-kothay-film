@@ -39,13 +39,14 @@ shot({id:'4a',from:['p04s02'],to:['p04s02',1],draw(g,s){
   S.person({x,y,...look(d.i,81),pose:'sitchair',dir:sway(s.t,n,.12)});
  });
  S.render(g,{shadow:.17});S.checkHeights();
- // the chip itself stays out of sight: only what it casts
- const u=inout(prog(s.t,.1,s.dur+.6)),L=layer('chip4a',.45);
- L.save();L.translate(lerp(2350,1600,u),lerp(-520,330,u));L.rotate(-.22);L.fillStyle=SHADOW;
- const a=350,pitch=2*a/7;L.fillRect(-a,-a,2*a,2*a);
- for(let i=0;i<7;i++){const o=-a+pitch*(i+.5)-24;L.fillRect(o,-a-120,48,121);L.fillRect(o,a-1,48,121);L.fillRect(-a-120,o,121,48);L.fillRect(a-1,o,121,48)}
+ // the chip itself stays out of sight: only its hard-edged shadow, which turns what it covers a darker teal
+ const u=inout(prog(s.t,0,s.dur-.25)),L=layer('chip4a');
+ L.save();L.translate(lerp(2130,1430,u),lerp(-250,450,u));L.rotate(-.2);
+ const a=330,pitch=2*a/6;L.fillStyle='#2b8f8c';L.fillRect(-a,-a,2*a,2*a);
+ for(let i=0;i<6;i++){const o=-a+pitch*(i+.5)-27;L.fillRect(o,-a-130,54,106);L.fillRect(o,a+24,54,106);L.fillRect(-a-130,o,106,54);L.fillRect(a+24,o,106,54)}
+ L.strokeStyle='#ffffff';L.lineWidth=18;L.strokeRect(-a+62,-a+62,2*a-124,2*a-124);
  L.restore();
- g.save();g.globalAlpha=.34;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(L.canvas,0,0,W,H);g.restore();
+ g.save();g.globalCompositeOperation='multiply';g.drawImage(L.canvas,0,0,W,H);g.restore();
  const lay=(y,runs,t,x=-11.6)=>flat(g,cam,x,y,0,g=>text(g,runs,0,0,{in:t}));
  lay(1.0,[['এআই কি',150,200]],s.since('p04s02'));
  lay(4.8,[['সবার চাকরি',178,600,CORAL]],s.since('p04s02',.2));
@@ -78,6 +79,7 @@ function p4_sheets(g,s){
  men.forEach((m,i)=>{const w=walk([m.a,m.b],s.t,.3+i*.35,.3+i*.35+2.6,{face:m.pose=='point'?face(1,.3):face(-.3,.5)+(hash(i)-.5)});
   S.person({v:m.v,col:i%3,var:i,pose:m.pose,...(m.a==m.b?{x:m.a[0],y:m.a[1],dir:face(1,.2)}:w),size:1.05})});
  S.render(g);S.checkHeights();
+ text(g,[['যুক্তরাষ্ট্রের বেতনের তথ্য',62,500,SUB]],98,184,{in:s.t+.25});
  text(g,[['সবার চাকরি যাচ্ছে,',82,200]],96,318,{in:s.since('p04s03',.55)});
  text(g,[['এমন প্রমাণ নেই',102,600]],94,462,{in:s.since('p04s03',.78)});
  text(g,[['কিন্তু একটা দলে ',72,200],['ধাক্কা',72,600,CORAL]],98,610,{in:s.since('p04s04',.1)});

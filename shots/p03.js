@@ -80,6 +80,6 @@ shot({id:'3d',from:['p03s07'],to:['p03s08',1],draw(g,s){
  D.rim.forEach((p,i)=>S.person({...p,dir:p.dir+sway(s.t,i+50)}));
  S.render(g);S.checkHeights();
  text(g,[['ফাঁকটা বিশাল',116,200]],96,184,{in:s.since('p03s07')+.3});
- text(g,[['সত্যিকারের চাপ',122,600,CORAL]],96,330,{in:s.since('p03s08',.55)});
+ text(g,[['সত্যিকারের চাপ',108,600,CORAL]],96,330,{in:s.since('p03s08',.55)});
  legend(g,'১ জন = ১ কোটি');credit(g);
 }});
