@@ -21,6 +21,10 @@ on:
       music:
         description: 'optional music file in the repo'
         default: ''
+      sound:
+        description: 'build effects + music from sfx/ (no voice) and mux them'
+        type: boolean
+        default: false
       allow_missing:
         description: 'let times without a shot through'
         type: boolean
@@ -80,12 +84,15 @@ jobs:
           pattern: seg_*
           path: segs
           merge-multiple: true
+      - name: build the soundtrack from sfx/
+        if: inputs.sound
+        run: node sfx/build.js
       - name: join, mux and verify
         env:
           FRAMES: ${{ needs.plan.outputs.frames }}
           FROM: ${{ needs.plan.outputs.from }}
-          AUDIO: ${{ inputs.audio }}
-          MUSIC: ${{ inputs.music }}
+          AUDIO: ${{ inputs.sound && 'sfx/out/mix.wav' || inputs.audio }}
+          MUSIC: ${{ !inputs.sound && inputs.music || '' }}
         run: |
           set -euo pipefail
           for f in $(ls segs/seg_*.mp4 | sort); do echo "file '$PWD/$f'"; done > list.txt
@@ -99,6 +106,10 @@ jobs:
           else
             if [ $n = 2 ]; then flt="[1:a][2:a]amix=inputs=2:normalize=0,apad[a]"; else flt="[1:a]apad[a]"; fi
             ffmpeg -v error -i video.mp4 "${in[@]}" -filter_complex "$flt" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 256k -ar 48000 -t "$DUR" -movflags +faststart film.mp4
+          fi
+          if [ $n != 0 ]; then
+            ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels,duration -of default=nw=1 film.mp4
+            ffmpeg -hide_banner -i film.mp4 -vn -af volumedetect -f null - 2>&1 | grep -E 'mean_volume|max_volume'
           fi
           got=$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 film.mp4 | tr -dc 0-9)
           echo "frames: $got expected: $FRAMES"
