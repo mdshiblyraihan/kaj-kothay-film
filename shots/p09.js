@@ -37,40 +37,32 @@ function doors_cast(){
  assertCount(people.length,100,'9b');assertCount(people.filter(p=>p.red).length,55,'9b coral');
  return people;
 }
-function doorway(g,cam,cx,open){
+function doorway(g,cam,cx){
  const x0=cx-DW/2,x1=cx+DW/2,arch=[[x0,0]];
  for(let i=0;i<=20;i++){const a=Math.PI+i/20*Math.PI;arch.push([cx+Math.cos(a)*DW/2,-DD+DW/2*.62+Math.sin(a)*DW/2*.62])}
  arch.push([x1,0]);
- groundPoly(g,cam,arch,{fill:PAPER});
+ groundPoly(g,cam,arch,{fill:'#0c5a5f'});
  groundPoly(g,cam,arch,{stroke:INK,width:9,close:false});
  // threshold and the leaf swung open to one side
  groundPoly(g,cam,[[x0-.3,0],[x1+.3,0]],{stroke:INK,width:9,close:false});
  groundPoly(g,cam,[[x0,0],[x0-.55,.55],[x0-.55,-DD+1.9],[x0,-DD+1.36]],{fill:'#9cc9c6'});
- const[kx,ky]=cam.p(x0-.4,-1.0,0);g.fillStyle=INK;g.beginPath();g.ellipse(kx,ky,6,5,0,0,TAU);g.fill();
+ const[kx,ky]=cam.p(x0-.4,-1.0,0);g.fillStyle=DARK;g.beginPath();g.ellipse(kx,ky,6,5,0,0,TAU);g.fill();
 }
-shot({id:'9b',from:['p09s02'],to:['p09s04',1],draw(g,s){
+/* the doors after the others have gone through: the 55 who held back, in gold */
+shot({id:'9b',from:['p09s04'],to:['p09s04',1],draw(g,s){
  const cast=s.once('cast',doors_cast);
  const cam=camera({k:57,yaw:-17*DEG,sx:1108,sy:606}).zoom(.985+.035*inout(s.u),1100,600);
  const S=scene(cam);
  S.decal((g,cam)=>{DOORS.forEach((d,j)=>doorway(g,cam,(j-1.5)*PITCH))});
- const go=s.cue('p09s02',.55),red=s.cue('p09s03',.12);
  cast.forEach((p,i)=>{
-  if(!p.red){                                         // the others go through
-   const t0=go+(Math.floor(p.y))*.22+p.delay*.2,L=6.85;
-   const w=walk([[p.x,p.y],[p.x,p.y-L]],s.t,t0,t0+L/1.45,{startFace:p.dir,face:Math.PI});
-   S.person({...p,...w,red:false});
-  }else{
-   const on=s.t>red+p.delay*1.1;
-   S.person({...p,red:on,dir:p.dir+sway(s.t,i,.16),pose:i%5==0?'wait':i%7==3?'phone':'stand'});
-  }
+  if(!p.red)S.person({...p,y:p.y-6.85,red:false,dir:Math.PI+sway(s.t,i,.14)});
+  else S.person({...p,dir:p.dir+sway(s.t,i,.16),pose:i%5==0?'wait':i%7==3?'phone':'stand'});
  });
  S.render(g);S.checkHeights();
  DOORS.forEach(([word,f],j)=>{
-  const c=s.since('p09s04',f);
-  flat(g,cam,(j-1.5)*PITCH,-1.15,0,g=>text(g,[[word,word.length>6?50:70,600]],0,0,{align:'center',in:c}));
+  flat(g,cam,(j-1.5)*PITCH,-1.15,0,g=>text(g,[[word,word.length>6?56:76,600]],0,0,{align:'center',in:s.since('p09s04',f)+.04}));
  });
- text(g,[['জেন জি-র ',104,200],['৫৫%',212,600,CORAL]],100,232,{in:s.since('p09s03',0)+.02});
- text(g,[['বড় সিদ্ধান্ত পিছিয়েছেন',70,500]],106,322,{in:s.since('p09s03',.55)});
+ text(g,[['যা যা পিছিয়ে গেল',104,200]],100,232,{in:s.t+.2});
  source(g,'Deloitte ২০২৬, ৪৪ দেশ',{pill:true});credit(g,{pill:true});
 }});
 
@@ -239,7 +231,7 @@ shot({id:'9e',from:['p09s10'],to:['p09s10',1],draw(g,s){
   for(let d=w.d-.45,i=0;d>0;d-=.55,i++){const q=pathAt(w.pts,d),side=(Math.floor(w.d/.55)-i)%2?1:-1;
    const nx=Math.cos(q[2]),ny=Math.sin(q[2]),[px,py]=cam.p(q[0]+nx*.11*side,q[1]+ny*.11*side);
    const fx=-Math.sin(q[2]),fy=Math.cos(q[2]);
-   g.fillStyle='rgba(63,88,100,.55)';g.beginPath();g.ellipse(px,py,9,4.6,Math.atan2(fy*cam.SE,fx),0,TAU);g.fill()}
+   g.fillStyle='#5aa9a5';g.beginPath();g.ellipse(px,py,9,4.6,Math.atan2(fy*cam.SE,fx),0,TAU);g.fill()}
  }});
  who.forEach(w=>S.person({x:w.x,y:w.y,dir:w.dir,s:w.s,v:w.v,col:w.col}));
  S.render(g);S.checkHeights();
@@ -262,13 +254,13 @@ function dawn_cast(){
  assertCount(all.length,100,'9f');assert(all.filter(p=>p.turn).length>50,'9f more than half');
  return all;
 }
-shot({id:'9f',from:['p09s11'],to:['p09s13',1],draw(g,s){
+shot({id:'9f',from:['p09s11'],to:['p09s11',1],draw(g,s){
  const cast=s.once('c',dawn_cast);
- const rise=inout(prog(s.t,.3,s.cue('p09s13',1)));
+ const rise=inout(prog(s.t,.3,s.cue('p09s11',1)));
  const sun=[lerp(3.6,.85,rise),lerp(1.75,.42,rise)];
  const cam=camera({k:66,sun}).zoom(1.035-.035*inout(s.u),960,540);
  // the ground gets brighter from the side the sun is on
- const lg=g.createLinearGradient(0,0,1500,1080);lg.addColorStop(0,`rgba(255,255,255,${.7*rise})`);lg.addColorStop(1,`rgba(255,255,255,${.1*rise})`);
+ const lg=g.createLinearGradient(0,0,1500,1080);lg.addColorStop(0,`rgba(15,138,134,${.75*rise})`);lg.addColorStop(1,`rgba(15,138,134,${.05*rise})`);
  g.fillStyle=lg;g.fillRect(0,0,W,H);
  const S=scene(cam);
  const t0=s.cue('p09s11',.36);
@@ -283,8 +275,8 @@ shot({id:'9f',from:['p09s11'],to:['p09s13',1],draw(g,s){
   S.person({...p,pose,...extra,dir});
  });
  S.render(g,{shadow:.2});S.checkHeights();
- text(g,[['ভয় আছে,',128,150]],960,478,{align:'center',in:s.since('p09s12')});
- text(g,[['আশাও আছে',210,600]],960,712,{align:'center',in:s.since('p09s13')});
+ text(g,[['অর্ধেকের বেশি',190,600,CORAL]],960,566,{align:'center',in:s.since('p09s11',.24)});
+ text(g,[['সামনে ভালো দিন আশা করেন',96,200]],960,724,{align:'center',in:s.since('p09s11',.52)});
  source(g,'Deloitte ২০২৬, ৪৪ দেশ',{pill:true});credit(g,{pill:true});
 }});
 })();

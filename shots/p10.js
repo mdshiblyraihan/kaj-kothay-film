@@ -1,36 +1,29 @@
 'use strict';
 /* Part 10: what do we do (10a-10f). Calm and practical; coral only on the one mistake. */
 (()=>{
-/* ---------- 10a: three things, then the first ---------- */
-function crowd10a(kind){
- const R=rng(kind?102:101),people=[];
- const glyph=(x,col,w)=>{setFont(x,1060,600);x.textAlign='center';x.fillStyle=x.strokeStyle=col;x.lineJoin='round';if(w){x.lineWidth=w;x.strokeText('১',960,900)}x.fillText('১',960,900)};
- const D=kind?mask(x=>glyph(x,'#000',14)):null,RIM=kind?mask(x=>glyph(x,'#000',74)):null;
+/* ---------- 10a: the question ---------- */
+function crowd10a(){
+ const R=rng(102),people=[];
  const noise=(x,k)=>Math.sin(x*.019+k)*.55+Math.sin(x*.047+k*3.1)*.3+Math.sin(x*.0071+k*5)*.4;
- const clear=(x,y)=>{if(kind)return D(x,y)>50;return Math.pow(Math.abs(x-960)/(690+noise(y*2,1)*60),4)+Math.pow(Math.abs(y-545)/(285+noise(x,2)*34),4)<1};
- const add=(x,y,dark)=>people.push({sx:x,sy:y,dir:face(960-x,545-y)+R.range(-.6,.6),v:R.int(16),col:dark?[0,0,1,1,2][R.int(5)]:[0,1,2,2,3,3,4][R.int(7)],var:R.int(12),size:R()<.07?.7:1});
+ const clear=(x,y)=>Math.pow(Math.abs(x-960)/(690+noise(y*2,1)*60),4)+Math.pow(Math.abs(y-545)/(285+noise(x,2)*34),4)<1;
+ const add=(x,y)=>people.push({sx:x,sy:y,dir:face(960-x,545-y)+R.range(-.6,.6),v:R.int(16),col:[0,1,2,2,3,3,4][R.int(7)],var:R.int(12),size:R()<.07?.7:1});
  const blocked=(x,y)=>[0,-12,-24].some(dy=>clear(x,y+dy)||clear(x-7,y+dy)||clear(x+7,y+dy))||(y>1000&&y<1062&&x>1540);
  let row=0;
  for(let sy=-20;sy<H+60;sy+=22,row++)for(let sx=-30+(row%2)*12;sx<W+40;sx+=24){
-  const x=sx+R.range(-5,5),y=sy+R.range(-4,4);if(blocked(x,y)||(!kind&&R()<.05))continue;add(x,y,kind&&RIM(x,y)>0)}
- if(kind){row=0;for(let sy=0;sy<H;sy+=15,row++)for(let sx=(row%2)*8;sx<W;sx+=17){const x=sx+R.range(-3,3),y=sy+R.range(-2,2);if(RIM(x,y)>0&&!blocked(x,y))add(x,y,true)}}
- const white=mk(W,H);if(kind)glyph(white.getContext('2d'),'#f3f7f6',8);
- return{people,white};
+  const x=sx+R.range(-5,5),y=sy+R.range(-4,4);if(blocked(x,y)||R()<.05)continue;add(x,y)}
+ return{people};
 }
-shot({id:'10a',from:['p10s01'],to:['p10s03',1],draw(g,s){
- const second=s.since('p10s03',-.06)>=0;            // cut on the word
- const L=s.once(second?'one':'ask',()=>crowd10a(second));
+shot({id:'10a',from:['p10s01'],to:['p10s01',1],draw(g,s){
+ const L=s.once('ask',crowd10a);
  const cam=camera({k:27,sun:[1.15,.6]});
- const people=s.once(second?'p1':'p0',()=>L.people.map(p=>{const[x,y]=cam.toWorld(p.sx,p.sy);return{...p,x,y}}));
- const z=second?1+.045*out(s.since('p10s03')/1.4):1.05-.05*inout(prog(s.t,0,s.cue('p10s03')));
+ const people=s.once('p0',()=>L.people.map(p=>{const[x,y]=cam.toWorld(p.sx,p.sy);return{...p,x,y}}));
+ const z=1.05-.05*inout(s.u);
  g.save();g.translate(960,540);g.scale(z,z);g.translate(-960,-540);
  const S=scene(cam);
  people.forEach((p,i)=>S.person({...p,dir:p.dir+sway(s.t,i,.2)}));
- S.render(g,{shadow:.17,under:second?g=>g.drawImage(L.white,0,0,W,H):null});
- if(!second){
-  text(g,[['তাহলে আমরা কী করব?',92,200]],960,412,{align:'center',in:s.since('p10s01')+.15});
-  text(g,[['তিনটা ',250,150],['কথা',250,600]],960,706,{align:'center',in:s.since('p10s01',.6)});
- }
+ S.render(g,{shadow:.17});
+ text(g,[['তাহলে আমরা',110,200]],960,450,{align:'center',in:s.t+.15});
+ text(g,[['কী করব?',250,600]],960,720,{align:'center',in:s.since('p10s01',.45)});
  g.restore();
  credit(g);
 }});
@@ -56,21 +49,21 @@ const ICONS=[
     g.arc(0,0,r,a-TAU/N+b,a-b);for(const q of[P(R,-hw),P(R,hw),P(r*Math.cos(b),hw)])g.lineTo(...q)}
    g.closePath();g.moveTo(58,0);g.arc(0,0,58,0,TAU,true);g.fill('evenodd')},20],
 ];
-shot({id:'10b',from:['p10s04'],to:['p10s05',1],draw(g,s){
+globalThis.ICONS10=ICONS;                              // the same five signs on the card (a5.js)
+shot({id:'10b',from:['p10s04'],to:['p10s04',1],draw(g,s){
  const cam=camera({k:33,sun:[1.1,.55]});
  const groups=s.once('g',()=>ICONS.map(([word,f,c,draw,gap=25],j)=>{const pts=shapePts(draw,390,420,gap);
    return{word,f,c,p:pts.map((q,i)=>({q,...look(i+j*97,23),col:[0,0,0,1,1,2][i%6]}))}}));
- const z=1+.035*inout(s.u);
- g.save();g.translate(960,560);g.scale(z,z);g.translate(-960,-560);
+ const z=.89*(1+.025*inout(s.u));
+ g.save();g.translate(960,1000);g.scale(z,z);g.translate(-960,-1000);
  const S=scene(cam);
  groups.forEach((G,j)=>{
-  const t0=s.cue('p10s05',G.f),u=inout((s.t-t0+.15)/.7),k=lerp(1.34,1,u);   // the group closes ranks on its word
+  const t0=s.cue('p10s04',.12+j*.11),u=inout((s.t-t0+.15)/.7),k=lerp(1.34,1,u);   // the group closes ranks on its word
   G.p.forEach((p,i)=>{const sx=G.c[0]+p.q[0]*k,sy=G.c[1]+p.q[1]*k+12,[x,y]=cam.toWorld(sx,sy);
    const moving=u>0&&u<1,d=Math.hypot(p.q[0],p.q[1])*(1.34-k)/cam.k;
    S.person({...p,x,y,dir:moving?face(-p.q[0],-p.q[1]):sway(s.t,i+j*13,.35),s:moving?d:null})});
  });
  S.render(g,{shadow:.16});
- groups.forEach(G=>text(g,[[G.word,76,600]],G.c[0],G.c[1]+258,{align:'center',in:s.since('p10s05',G.f)+.05}));
  g.restore();
  text(g,[['প্রয়োজনের ',92,200],['কাছে থাকুন',150,600,CORAL]],960,182,{align:'center',in:s.since('p10s04')+.1});
  credit(g);
@@ -86,13 +79,13 @@ function house(S,x,y,turn,lit){
  M.add();
 }
 const LA=-19*DEG;                                    // the line runs up to the right
-shot({id:'10c',from:['p10s06'],to:['p10s06',1],draw(g,s){
+shot({id:'10c',from:['p10s06',.6],to:['p10s06',1],draw(g,s){
  const base=camera({k:58,sx:760,sy:748});
  const along=(d,off=0)=>[d*Math.cos(LA)-off*Math.sin(LA),d*Math.sin(LA)+off*Math.cos(LA)];
  const cam=base.pan(-150*inout(s.u),52*inout(s.u)).zoom(1+.035*inout(s.u),960,640);
  const S=scene(cam);
  const P=[-10.4,.2,10.8,21.4].map(d=>{const[x,y]=along(d);return pylon(S,{x,y,h:8.2,turn:LA+Math.PI/2})});
- const strung=inout((s.t-s.cue('p10s06',.42))/3.2);
+ const strung=inout((s.t-s.cue('p10s06',.6))/2.6);
  for(let i=0;i<3;i++)for(let w=0;w<6;w++){
   const a=P[i].wireAt[w],b=P[i+1].wireAt[w],u1=i<2?1:strung;if(u1<=0)continue;
   const pts=[...Array(17)].map((_,j)=>{const u=j/16*u1;return[lerp(a[0],b[0],u),lerp(a[1],b[1],u),lerp(a[2],b[2],u)-Math.sin(u*Math.PI)*.55]});
@@ -130,12 +123,10 @@ shot({id:'10c',from:['p10s06'],to:['p10s06',1],draw(g,s){
  S.render(g);S.checkHeights();
  const[X,Y]=base.pan(-150*inout(s.u),52*inout(s.u)).toWorld(200,440);
  flat(g,cam,X,Y,LA,g=>{
-  text(g,[['জ্বালানি খাতে ২০২৫-এ',72,200]],6,-182,{in:s.since('p10s06',.08)});
-  const a=[['১৩ লাখ ',176,600]];
-  text(g,a,0,0,{in:s.since('p10s06',.36)});
-  text(g,[['নতুন কাজ',100,500]],textWidth(a)+4,0,{in:s.since('p10s06',.5)});
+  text(g,[['সবচেয়ে বড় ভরসা',84,200]],6,-176,{in:s.since('p10s06',.76)});
+  text(g,[['বিদ্যুতের কাজ',156,600]],0,0,{in:s.since('p10s06',.64)});
  });
- text(g,[['১ জন = ১ লাখ',30,500,SUB]],1824,982,{align:'right',in:s.since('p10s06',.36)});source(g,'IEA ২০২৬');credit(g);
+ text(g,[['১ জন = ১ লাখ',30,500,SUB]],1824,982,{align:'right'});source(g,'IEA ২০২৬');credit(g);
 }});
 
 /* ---------- 10d: learn to check the machine's work ---------- */
@@ -150,10 +141,10 @@ function tile(g,cam,x,y,bad,red){
  if(bad){L(-.45,.0,-.02,.0,.055);L(.14,.09,.45,-.07,.055);L(-.45,.24,.1,.24,.055)}
  else{L(-.45,0,.45,0,.055);L(-.45,.24,.16,.24,.055)}
 }
-shot({id:'10d',from:['p10s07'],to:['p10s10',1],draw(g,s){
+shot({id:'10d',from:['p10s08'],to:['p10s10',1],draw(g,s){
  const cam=camera({k:101,yaw:17*DEG,sx:1110,sy:396}).zoom(.985+.025*inout(s.u),1000,520);
  const chipAt=[-5.6,0],S=scene(cam);
- const lay=[s.cue('p10s07',.1),s.cue('p10s09',0),s.cue('p10s09',.35)];
+ const lay=[-.25,s.cue('p10s09',0),s.cue('p10s09',.35)];
  const rowY=r=>(r-1)*TY,colX=c=>(c-2)*TX;
  const red=ease(s.since('p10s10',.35)/.25);
  S.decal((g,cam)=>{
@@ -174,7 +165,7 @@ shot({id:'10d',from:['p10s07'],to:['p10s10',1],draw(g,s){
  const there=s.t>t1+.1;
  S.person({...w,v:1,col:0,pose:there?'point':'stand'});
  S.render(g);S.checkHeights();
- text(g,[['২',330,600]],96,314,{in:s.since('p10s07')+.12});
+ text(g,[['২',330,600]],96,314,{in:s.t+.3});
  flat(g,cam,-6.9,6.35,0,g=>{
   text(g,[['এআইকে',112,200]],6,-196,{in:s.since('p10s08')});
   text(g,[['যাচাই করুন',186,600]],0,0,{in:s.since('p10s09')});
@@ -220,12 +211,12 @@ function machine(S,x,y,run,lamp){
  M.box(.55,1.65,.6,.82,.3,1.72,'white',9);
  M.custom([1.1,.83,1.0],(g,cam)=>{const O=M.w([1.1,.825,1.72]),a=cam.p(...O),u=cam.p(...M.w([2.1,.825,1.72])),v=cam.p(...M.w([1.1,.825,.72]));
   g.save();g.transform((u[0]-a[0])/100,(u[1]-a[1])/100,(v[0]-a[0])/100,(v[1]-a[1])/100,a[0],a[1]);
-  g.fillStyle=mix('#0e827f','#f3f7f6',lamp);g.strokeStyle=INK;g.lineWidth=4.5;g.beginPath();g.arc(0,44,21,0,TAU);g.fill();g.stroke();
+  g.fillStyle=mix('#0e827f',CORAL,lamp);g.strokeStyle=DARK;g.lineWidth=4.5;g.beginPath();g.arc(0,44,21,0,TAU);g.fill();g.stroke();
   if(lamp>0){g.globalAlpha=lamp;g.lineCap='round';for(let i=0;i<8;i++){const q=i/8*TAU+.39;g.beginPath();g.moveTo(Math.cos(q)*27,44+Math.sin(q)*27);g.lineTo(Math.cos(q)*37,44+Math.sin(q)*37);g.stroke()}g.globalAlpha=1}
-  text(g,[['RUN',38,600]],0,122,{align:'center'});g.restore()},10);
+  text(g,[['RUN',38,600,DARK]],0,122,{align:'center'});g.restore()},10);
  M.add();
 }
-shot({id:'10e',from:['p10s11'],to:['p10s16',1],draw(g,s){
+shot({id:'10e',from:['p10s12'],to:['p10s16',1],draw(g,s){
  const base=camera({k:132,yaw:-12*DEG,sx:1140,sy:660});
  const cam=base.zoom(1+.03*inout(prog(s.t,s.cue('p10s14'),s.dur)),1350,620);
  const S=scene(cam);
@@ -252,13 +243,13 @@ shot({id:'10e',from:['p10s11'],to:['p10s16',1],draw(g,s){
  if(ok>0){const a=cam.p(3.45,.06,1.15),b=cam.p(3.45,.06,2.0);g.save();g.globalAlpha=ok;g.strokeStyle=INK;g.lineWidth=5;g.lineCap='round';
   g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke();g.fillStyle=INK;g.beginPath();g.arc(a[0],a[1],9,0,TAU);g.fill();
   g.fillStyle=PAPER;g.beginPath();g.arc(b[0],b[1]-52,52,0,TAU);g.fill();g.stroke();
-  g.lineWidth=12;g.beginPath();g.moveTo(b[0]-24,b[1]-52);g.lineTo(b[0]-6,b[1]-34);g.lineTo(b[0]+26,b[1]-72);g.stroke();g.restore()}
+  g.strokeStyle=DARK;g.lineWidth=12;g.beginPath();g.moveTo(b[0]-24,b[1]-52);g.lineTo(b[0]-6,b[1]-34);g.lineTo(b[0]+26,b[1]-72);g.stroke();g.restore()}
  const word=(t,x,y,a)=>flat(g,cam,x,y,0,g=>text(g,[[t,62,600]],0,0,{align:'center',in:a}));
  word('সার্টিফিকেট',CERT[0],CERT[1]+1.75,s.since('p10s12')+.05);
  word('প্রজেক্ট',PRO[0],PRO[1]+1.42,s.since('p10s13'));
  word('চালু মেশিন',-1.05,2.05,s.since('p10s14'));
  word('সমাধান',3.55,1.75,s.since('p10s15'));
- text(g,[['৩',290,600]],92,292,{in:s.since('p10s11')+.05});
+ text(g,[['৩',290,600]],92,292,{in:s.t+.3});
  flat(g,cam,-2.6,-3.05,0,g=>{
   text(g,[['মুখে না,',110,200]],6,-190,{in:s.since('p10s16')});
   text(g,[['কাজ দেখান',180,600,CORAL]],0,0,{in:s.since('p10s16',.22)});
@@ -314,15 +305,15 @@ shot({id:'10f',from:['p10s17'],to:['p10s20',1],draw(g,s){
    const y=LY-LD/2+2.0+k*1.55,x=LX-LW/2+.45;
    demand(g,cam,x,y,k,1.35);
    for(let t=0;t<write[k];t++){const gr=Math.floor(t/5),j=t%5,x0=x+(gr%5)*.74,y0=y+.34+Math.floor(gr/5)*.52;
-    groundPoly(g,cam,j<4?[[x0+j*.12,y0],[x0+j*.12-.04,y0+.4]]:[[x0-.1,y0+.3],[x0+.46,y0+.08]],{stroke:INK,width:.05*cam.k,close:false})}
+    groundPoly(g,cam,j<4?[[x0+j*.12,y0],[x0+j*.12-.04,y0+.4]]:[[x0-.1,y0+.3],[x0+.46,y0+.08]],{stroke:DARK,width:.05*cam.k,close:false})}
   });
-  const u=inout((s.t-s.cue('p10s20',.5))/.8);
-  if(u>0){const y=LY-LD/2+2.0+.42,pts=[];for(let i=0;i<=48;i++){const a=-2.6+i/48*TAU*1.04*u;pts.push([LX-.45+Math.cos(a)*2.75,y+Math.sin(a)*.82+Math.cos(a*3)*.03])}
-   groundPoly(g,cam,pts,{stroke:INK,width:6,close:false})}
+  const u=inout((s.t-s.cue('p10s20',.5))/.8);       // ringed: the answer
+  if(u>0){const y=LY-LD/2+2.0+.42,pts=[];for(let i=0;i<=48;i++){const a=-2.6+i/48*TAU*1.04*u;pts.push([LX-.15+Math.cos(a)*2.85,y+Math.sin(a)*.82+Math.cos(a*3)*.03])}
+   groundPoly(g,cam,pts,{stroke:'#e09a00',width:9,close:false})}
  });
  S.person({x:LX+LW/2+.65,y:LY+LD/2-.7,v:1,col:0,dir:face(-1,-.4),pose:s.since('p10s20',.5)>0?'point':s.since('p10s19')>0?'carry':'phone'});
  S.render(g);
- flat(g,cam,LX-LW/2+.42,LY-LD/2+.95,0,g=>text(g,[['যা বারবার চায়',62,600]],0,0,{in:s.since('p10s19')}));
+ flat(g,cam,LX-LW/2+.42,LY-LD/2+.95,0,g=>text(g,[['যা বারবার চায়',62,600,DARK]],0,0,{in:s.since('p10s19')}));
  flat(g,cam,6.25,-3.2,0,g=>{
   text(g,[['আজই:',100,200]],6,-150,{in:s.since('p10s17')+.1});
   text(g,[['৩০টা ',124,600,CORAL],['বিজ্ঞাপন',124,600]],0,0,{in:s.since('p10s17')+.45});

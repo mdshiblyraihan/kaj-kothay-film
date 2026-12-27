@@ -46,7 +46,7 @@ function pot(S,x,y,{z=0,scale=1,on=null}={}){
 function tubeWell(g,s){
  const cam=camera({k:134,yaw:14*DEG,sx:1130,sy:610}).zoom(1.06-.06*inout(s.u),1100,600);
  const S=scene(cam);
- S.decal((g,cam)=>{groundPoly(g,cam,[[1.5,.2],[2.6,.9],[4.4,2.2],[8,3.0],[8,3.7],[4,2.9],[2.2,1.5],[1.2,.9]],{fill:'#d5e7e5'})});
+ S.decal((g,cam)=>{groundPoly(g,cam,[[1.5,.2],[2.6,.9],[4.4,2.2],[8,3.0],[8,3.7],[4,2.9],[2.2,1.5],[1.2,.9]],{fill:'#0c5a5f'})});
  const slab=S.box({x:0,y:0,w:3.4,d:2.7,h:.14,mat:'pale',top:(g,cam,z)=>{groundPoly(g,cam,rect(.3,.15,2.6,2.0),{stroke:'#47a8a3',width:4,z});groundPoly(g,cam,circlePts(.82,.25,.42),{fill:'#9cc9c6',z})}});
  const P=0;                                              // the handle rests while the pots wait
  const M=model(S,{x:0,y:0,on:slab});
@@ -60,7 +60,7 @@ function tubeWell(g,s){
  S.person({x:1.3,y:.85,on:slab,dir:face(-.7,-.7),v:2,col:1,bag:'none',pose:'wait',var:1});
  [[2.35,1.2,10,0,1],[3.25,1.75,13,2,1],[3.95,2.35,6,1,.68]].forEach(([x,y,v,col,size],i)=>{
   S.person({x,y,v,col,size,bag:'none',var:i,dir:face(-1,-.55)+sway(s.t,i,.18),pose:i%2?'wait':'stand'});
-  if(size>.8)pot(S,x-.12,y+.48)});
+  if(size>.8)pot(S,x-.34,y+.78)});
  tree(S,{x:-4.6,y:-1.4,scale:1.15,seed:4});tree(S,{x:5.6,y:-2.2,scale:.95,seed:9});
  const H=model(S,{x:2.3,y:-3.3,turn:.05});
  H.box(-1.5,1.5,-.9,.9,0,1.5,'white',0);H.extrude([[-1.7,1.5],[1.7,1.5],[1.2,2.35],[-1.2,2.35]],'y',-1.05,1.05,'mid',1);
@@ -108,8 +108,8 @@ function lathe(S,x,y,t,i){
 function oldHall(g,s){
  const cam=camera({k:134,yaw:15*DEG,sx:985,sy:640}).zoom(1.0+.05*inout(prog(s.t,s.cue('p11s06'),s.dur)),985,640);
  const S=scene(cam);
- S.decal((g,cam)=>{groundPoly(g,cam,rect(0,.6,18,7.4),{fill:'#deecea'});
-  for(let x=-9;x<=9;x+=1.5)groundPoly(g,cam,[[x,-3.1],[x,4.3]],{stroke:'#bddad7',width:2,close:false})});
+ S.decal((g,cam)=>{groundPoly(g,cam,rect(0,.6,18,7.4),{fill:'#0c5a5f'});
+  for(let x=-9;x<=9;x+=1.5)groundPoly(g,cam,[[x,-3.1],[x,4.3]],{stroke:'#0f6a6c',width:2,close:false})});
  // the old wall with its tall windows
  const Wl=model(S,{x:0,y:-2.45});
  Wl.box(-9,9,-.18,.18,0,3.1,'pale',0).box(-9,9,-.24,.24,3.1,3.3,'mid',1);
@@ -156,7 +156,7 @@ function globe_layout(){
  const gaps=[3,9,14,22,28,35,41,48,54,61,67,74,80,86];
  return{pts,gaps:gaps.map(i=>outer[i])};
 }
-shot({id:'11c',from:['p11s07'],to:['p11s08',1],draw(g,s){
+shot({id:'11c',from:['p11s07'],to:['p11s07',1],draw(g,s){
  const L=s.once('l',globe_layout),base=camera({k:35,sun:[1.15,.6]});
  const cam=base.zoom(1+.045*inout(s.u),GX,GY);
  const S=scene(cam),R=rng(111);
@@ -164,7 +164,7 @@ shot({id:'11c',from:['p11s07'],to:['p11s08',1],draw(g,s){
   const gap=L.gaps.indexOf(p),[x,y]=base.toWorld(p[0],p[1]+14);
   if(gap<0){S.person({x,y,...look(i,51),dir:R.range(-.6,.6)+sway(s.t,i,.25)});return}
   const dx=p[0]-GX,dy=p[1]-GY,r=Math.hypot(dx,dy),[ox,oy]=base.toWorld(p[0]+dx/r*118,p[1]+dy/r*118+14);
-  const t0=s.cue('p11s07',.05)+(gap*5%14)*.085,t1=Math.min(s.cue('p11s08',.5),t0+2.1);
+  const t0=s.cue('p11s07',.05)+(gap*5%14)*.085,t1=Math.min(s.cue('p11s07',1),t0+2.1);
   const w=walk([[ox,oy],[x,y]],s.t,t0,t1,{face:0,startFace:face(x-ox,y-oy)});
   S.person({...w,...look(i,51),red:true});
  });
@@ -174,25 +174,17 @@ shot({id:'11c',from:['p11s07'],to:['p11s08',1],draw(g,s){
  credit(g);
 }});
 
-/* ---------- 11d: the first step is back (the staircase of 4d) ---------- */
-shot({id:'11d',from:['p11s09'],to:['p11s10',1],draw(g,s){
+/* ---------- 11d: not every answer today (the staircase of 4d) ---------- */
+shot({id:'11d',from:['p11s09'],to:['p11s09',1],draw(g,s){
  const{on,waiting}=s.once('cast',stair_cast);
- const back=s.cue('p11s10',-.3),rise=inout((s.t-back)/1.25),first=STAIR.STEP*rise;
  const cam=STAIR.cam().zoom(.955+.045*inout(s.u),1100,620);
- const S=scene(cam),steps=stairs(S,{first,outline:1-clamp(rise*1.6)});
+ const S=scene(cam),steps=stairs(S,{first:0,outline:1});
  on.forEach((p,i)=>S.person({...p,on:steps[p.strip],dir:p.dir+sway(s.t,i,.08)}));
- const ONE=8,[y0,y1]=STAIR.strip(0),to=[.55,(y0+y1)/2+.08];
- waiting.forEach((p,i)=>{
-  if(i!=ONE){S.person({...p,red:false,col:[1,0,2][i%3],dir:p.dir+sway(s.t,i+40,.09)});return}
-  const t0=back+.75,t1=back+1.8;
-  const w=walk([[p.x,p.y],to],s.t,t0,t1,{startFace:p.dir,face:p.dir});
-  if(s.t>=t1&&steps[0])S.person({...p,...w,on:steps[0]});
-  else S.person({...p,...w,z:first*ease((y1+.3-w.y)/.5)});
- });
+ waiting.forEach((p,i)=>S.person({...p,red:i==8,col:[1,0,2][i%3],dir:p.dir+sway(s.t,i+40,.09)}));
  S.render(g);S.checkHeights();
  flat(g,cam,-STAIR.W/2,STAIR.D/2,0,g=>{
-  text(g,[['আজ শুধু',112,200]],-114,-170,{align:'right',in:s.since('p11s10')});
-  text(g,[['পরের ধাপটা',172,600]],-110,-4,{align:'right',in:s.since('p11s10',.2)});
+  text(g,[['বিশ বছরের সব উত্তর',92,200]],-114,-190,{align:'right',in:s.since('p11s09',.12)});
+  text(g,[['আজই না',196,600]],-110,-4,{align:'right',in:s.since('p11s09',.66)});
  });
  credit(g);
 }});
@@ -214,14 +206,14 @@ shot({id:'11e',from:['p11s11'],to:['p11s13',1,5],tail:true,draw(g,s){
  const S=scene(cam),SC=1.85,SIZE=2.36,C=cam.toWorld(960,630);
  // the chair of 1g, still empty: yours. The view draws back and it settles among the others
  const back=inout(prog(s.t,0,.9)),main=cam.toWorld(lerp(CHAIR_AT[0],440,back),lerp(CHAIR_AT[1],356,back));
- chair(S,{x:main[0],y:main[1],scale:lerp(166/54,SC,back)});
+ chair(S,{x:main[0],y:main[1],scale:lerp(166/54,SC,back),mat:'pale'});
  RING.forEach(([sx,sy],i)=>{
   const t0=s.cue('p11s11',.1)+[0,1,2,3,5,4][i]*.22,u=out((s.t-t0)/1.5);
   if(s.t<t0)return;
   const far=1-u,low=i==3||i==4,px=sx+(low?0:(sx-960)*far*1.1),py=sy+(low?far*460:(sy-600)*far*1.35)+(i==0?-far*260:0);   // the two near ones rise straight up, clear of the credit
   const[x,y]=cam.toWorld(px,py),turn=face(C[0]-x,C[1]-y);
   const taken=[0,1,2,5].includes(i);
-  chair(S,{x,y,scale:SC,turn,sitter:taken,mat:taken?'mid':'ink'});
+  chair(S,{x,y,scale:SC,turn,sitter:taken,mat:taken?'mid':'pale'});
   if(!taken)return;
   const b=-.2,X=x-b*Math.sin(turn),Y=y+b*Math.cos(turn);
   sitter(S,{x:X,y:Y,size:SIZE,pose:'sitchair',var:i,v:[3,6,11,0,0,13][i],col:0,dir:turn+sway(s.t,i*3,.05),bag:'none'},cam.depth(x,y)+.01);
