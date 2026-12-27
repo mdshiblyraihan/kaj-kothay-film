@@ -43,8 +43,8 @@ function shapePts(draw,w,h,gap){
 }
 const ICONS=[
  // word, cue, centre, draw
- ['খাবার',0,[262,455],g=>{g.fillRect(-12,-60,24,230);const grain=(x,y,a)=>{g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.ellipse(0,0,30,62,0,0,TAU);g.fill();g.restore()};
-   grain(0,-118,0);for(const y of[-60,25,108]){grain(-58,y,-.62);grain(58,y,.62)}}],
+ ['খাবার',0,[262,455],g=>{g.fillRect(-11,-80,22,270);const grain=(x,y,a,rx,ry)=>{g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(0,-ry-22);g.bezierCurveTo(rx*1.3,-ry*.45,rx*1.3,ry*.6,0,ry);g.bezierCurveTo(-rx*1.3,ry*.6,-rx*1.3,-ry*.45,0,-ry-22);g.fill();g.restore()};
+   grain(0,-130,0,34,60);for(const y of[-25,108]){grain(-76,y,-.72,30,66);grain(76,y,.72,30,66)}}],
  ['পানি',.22,[614,715],g=>{g.beginPath();g.moveTo(0,-175);g.bezierCurveTo(55,-80,128,-5,128,55);g.arc(0,55,128,0,Math.PI);g.bezierCurveTo(-128,-5,-55,-80,0,-175);g.fill()}],
  ['বিদ্যুৎ',.44,[966,455],g=>{g.lineWidth=36;g.lineCap='round';g.lineJoin='round';const L=(a,b,c,d)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()};
    L(-92,165,-26,-160);L(92,165,26,-160);L(-26,-160,26,-160);L(-138,-92,138,-92);L(-118,-14,118,-14);L(-62,20,58,100);L(62,20,-58,100)}],
@@ -53,7 +53,7 @@ const ICONS=[
 ];
 shot({id:'10b',from:['p10s04'],to:['p10s05',1],draw(g,s){
  const cam=camera({k:33,sun:[1.1,.55]});
- const groups=s.once('g',()=>ICONS.map(([word,f,c,draw],j)=>{const pts=shapePts(draw,360,360,27);
+ const groups=s.once('g',()=>ICONS.map(([word,f,c,draw],j)=>{const pts=shapePts(draw,360,420,25);
    return{word,f,c,p:pts.map((q,i)=>({q,...look(i+j*97,23),col:[0,0,0,1,1,2][i%6]}))}}));
  const z=1+.035*inout(s.u);
  g.save();g.translate(960,560);g.scale(z,z);g.translate(-960,-560);
@@ -82,7 +82,7 @@ function house(S,x,y,turn,lit){
 }
 const LA=-19*DEG;                                    // the line runs up to the right
 shot({id:'10c',from:['p10s06'],to:['p10s06',1],draw(g,s){
- const base=camera({k:58,sx:760,sy:655});
+ const base=camera({k:58,sx:760,sy:748});
  const along=(d,off=0)=>[d*Math.cos(LA)-off*Math.sin(LA),d*Math.sin(LA)+off*Math.cos(LA)];
  const cam=base.pan(-150*inout(s.u),52*inout(s.u)).zoom(1+.035*inout(s.u),960,640);
  const S=scene(cam);
@@ -95,7 +95,7 @@ shot({id:'10c',from:['p10s06'],to:['p10s06',1],draw(g,s){
  }
  // houses at the foot of the line: the windows come on
  const lit=s.since('p10s06',.85)>0;
- [[-7.6,3.4],[-4.3,3.9],[-10.6,4.3]].forEach(([d,o])=>{const[x,y]=along(d,o);house(S,x,y,LA,lit)});
+ [[7.2,5.4],[10.6,5.8],[14,5.4]].forEach(([d,o])=>{const[x,y]=along(d,o);house(S,x,y,LA,lit)});
  // thirteen people, one for every lakh
  let n=0;const put=p=>{n++;S.person(p)};
  const L1=(()=>{const[x,y]=along(10.8,1.55);return ladder(S,{x,y,h:3.3,run:.9,turn:LA})})();
@@ -114,8 +114,8 @@ shot({id:'10c',from:['p10s06'],to:['p10s06',1],draw(g,s){
  // two walk the line with coils
  for(const[d0,o,v]of[[-6.2,1.3,2],[-4.9,1.75,13]]){const w=walk([along(d0,o),along(d0+7,o)],s.t,0,s.dur+1,{});put({...w,v,col:2,pose:'carry',hair:'helmet'})}
  // at the lit houses
- {const[x,y]=along(-5.9,5.3);put({x,y,v:4,col:1,dir:face(-.6,-1),pose:'point'})}
- {const[x,y]=along(-8.9,5.6);put({x,y,v:7,col:0,dir:face(.3,-1)})}
+ {const[x,y]=along(8.6,7.2);put({x,y,v:4,col:1,dir:face(-.6,-1),pose:'point'})}
+ {const[x,y]=along(12.2,7.3);put({x,y,v:7,col:0,dir:face(.3,-1)})}
  // two at the first tower, one with the plan
  {const[x,y]=along(1.6,1.7);put({x,y,v:10,col:0,pose:'carry',dir:face(.4,1),hair:'helmet'})}
  {const[x,y]=along(2.6,1.35);put({x,y,v:6,col:2,pose:'point',dir:face(-.2,-1),hair:'helmet'})}
@@ -123,17 +123,18 @@ shot({id:'10c',from:['p10s06'],to:['p10s06',1],draw(g,s){
  {const[x,y]=along(-.9,1.9);put({x,y,v:12,col:1,pose:'wait',var:2,dir:face(.6,1),hair:'helmet'})}
  assertCount(n,13,'10c workers');
  S.render(g);S.checkHeights();
- const[X,Y]=base.pan(-150*inout(s.u),52*inout(s.u)).toWorld(1150,815);
+ const[X,Y]=base.pan(-150*inout(s.u),52*inout(s.u)).toWorld(128,440);
  flat(g,cam,X,Y,LA,g=>{
-  text(g,[['জ্বালানি খাতে ২০২৫-এ',78,200]],6,-176,{in:s.since('p10s06',.08)});
-  text(g,[['১৩ লাখ',196,600]],0,0,{in:s.since('p10s06',.36)});
-  text(g,[['নতুন কাজ',96,500]],4,122,{in:s.since('p10s06',.5)});
+  text(g,[['জ্বালানি খাতে ২০২৫-এ',72,200]],6,-182,{in:s.since('p10s06',.08)});
+  const a=[['১৩ লাখ ',176,600]];
+  text(g,a,0,0,{in:s.since('p10s06',.36)});
+  text(g,[['নতুন কাজ',100,500]],textWidth(a)+4,0,{in:s.since('p10s06',.5)});
  });
- legend(g,'১ জন = ১ লাখ',{in:s.since('p10s06',.36)});source(g,'IEA ২০২৬');credit(g);
+ text(g,[['১ জন = ১ লাখ',30,500,SUB]],1824,982,{align:'right',in:s.since('p10s06',.36)});source(g,'IEA ২০২৬');credit(g);
 }});
 
 /* ---------- 10d: learn to check the machine's work ---------- */
-const TW=1.3,TD=.98,TX=1.62,TY=2.0,COLN=6,ROWN=4,BAD={r:2,c:3};
+const TW=1.3,TD=.98,TX=1.62,TY=2.0,COLN=6,ROWN=3,BAD={r:1,c:3};
 function tile(g,cam,x,y,bad,red){
  const q=rect(x,y,TW,TD),z=.07;
  groundPoly(g,cam,rect(x+.09,y+.07,TW,TD),{fill:'#1c4052',alpha:.16});
@@ -145,14 +146,14 @@ function tile(g,cam,x,y,bad,red){
  else{L(-.45,0,.45,0,.055);L(-.45,.24,.16,.24,.055)}
 }
 shot({id:'10d',from:['p10s07'],to:['p10s10',1],draw(g,s){
- const cam=camera({k:88,yaw:17*DEG,sx:1090,sy:505}).zoom(.97+.05*inout(s.u),1150,520);
+ const cam=camera({k:101,yaw:17*DEG,sx:1062,sy:336}).zoom(.985+.025*inout(s.u),1000,520);
  const chipAt=[-5.6,0],S=scene(cam);
- const lay=[s.cue('p10s07',.1),s.cue('p10s09',0),s.cue('p10s09',.3),s.cue('p10s09',.6)];
- const rowY=r=>(r-1.5)*TY,colX=c=>(c-2)*TX;
+ const lay=[s.cue('p10s07',.1),s.cue('p10s09',0),s.cue('p10s09',.35)];
+ const rowY=r=>(r-1)*TY,colX=c=>(c-2)*TX;
  const red=ease(s.since('p10s10',.35)/.25);
  S.decal((g,cam)=>{
   for(let r=0;r<ROWN;r++){
-   groundPoly(g,cam,[[chipAt[0],r*.34-.51],[chipAt[0]+1.6,rowY(r)],[colX(0),rowY(r)]],{stroke:INK,width:.06*cam.k,close:false});
+   groundPoly(g,cam,[[chipAt[0],r*.4-.4],[chipAt[0]+1.6,rowY(r)],[colX(0),rowY(r)]],{stroke:INK,width:.06*cam.k,close:false});
    for(let c=COLN-1;c>=0;c--){
     const u=out((s.t-lay[r]-(COLN-1-c)*.09)/.55);if(u<=0)continue;
     const x=lerp(chipAt[0],colX(c),u),y=lerp(rowY(r)*.3,rowY(r),clamp(u*2));
@@ -160,7 +161,7 @@ shot({id:'10d',from:['p10s07'],to:['p10s10',1],draw(g,s){
    }
   }
  });
- chip(S,{x:chipAt[0],y:chipAt[1],size:2.5,h:.55,signal:s.t});
+ chip(S,{x:chipAt[0],y:chipAt[1],size:2.9,h:.65,signal:s.t});
  // one person walks the aisle and stops at the wrong one
  const stop=[colX(BAD.c)+.15,rowY(BAD.r)+1.0];
  const t1=s.cue('p10s10',.22),t0=s.cue('p10s09',.35);
@@ -168,9 +169,11 @@ shot({id:'10d',from:['p10s07'],to:['p10s10',1],draw(g,s){
  const there=s.t>t1+.1;
  S.person({...w,v:1,col:0,pose:there?'point':'stand'});
  S.render(g);S.checkHeights();
- text(g,[['২',330,600]],1800,330,{align:'right',in:s.since('p10s07')+.12});
- text(g,[['এআইকে',118,200]],108,850,{in:s.since('p10s08')});
- text(g,[['যাচাই করুন',196,600]],100,1010,{in:s.since('p10s09')});
+ text(g,[['২',330,600]],96,300,{in:s.since('p10s07')+.12});
+ flat(g,cam,-6.9,6.35,0,g=>{
+  text(g,[['এআইকে',112,200]],6,-196,{in:s.since('p10s08')});
+  text(g,[['যাচাই করুন',186,600]],0,0,{in:s.since('p10s09')});
+ });
  credit(g);
 }});
 
@@ -208,48 +211,51 @@ function machine(S,x,y,run,lamp){
  M.disc('x',2.62,.05,.5,.42,.6,'ink',6);
  M.disc('x',2.95,.05,.5,.3,.06,'mid',7);
  for(let i=0;i<4;i++){const a=run*7+i*TAU/4;M.face([[2.985,.05,.5],[2.985,.05+Math.cos(a)*.26,.5+Math.sin(a)*.26],[2.985,.05+Math.cos(a+.55)*.26,.5+Math.sin(a+.55)*.26]],'#10222b',8,{normal:[1,0,0]})}
- M.box(1.0,2.0,.62,1.0,0,1.5,'white',9);
- M.face([[1.12,1.001,.35],[1.88,1.001,.35],[1.88,1.001,.72],[1.12,1.001,.72]],'#4c6772',10,{normal:[0,1,0]});
- M.custom([1.5,1.002,1.12],(g,cam,w)=>{const[px,py]=cam.p(...w),r=.2*cam.k;
-  g.fillStyle=mix('#637983','#ffffff',lamp);g.strokeStyle=INK;g.lineWidth=3;g.beginPath();g.arc(px,py,r,0,TAU);g.fill();g.stroke();
-  if(lamp>0){g.globalAlpha=lamp;g.lineCap='round';g.lineWidth=4;for(let i=0;i<8;i++){const a=i/8*TAU+.39;g.beginPath();g.moveTo(px+Math.cos(a)*r*1.35,py+Math.sin(a)*r*1.35);g.lineTo(px+Math.cos(a)*r*1.85,py+Math.sin(a)*r*1.85);g.stroke()}g.globalAlpha=1}
+ M.box(1.0,2.0,.62,1.0,0,1.45,'white',9);
+ M.cyl(1.5,.81,.07,1.45,1.72,'ink',10);
+ M.custom([1.5,.81,1.9],(g,cam,w)=>{const[px,py]=cam.p(...w),r=.25*cam.k;
+  g.fillStyle=mix('#637983','#ffffff',lamp);g.strokeStyle=INK;g.lineWidth=5;g.beginPath();g.arc(px,py,r,0,TAU);g.fill();g.stroke();
+  if(lamp>0){g.globalAlpha=lamp;g.lineCap='round';g.lineWidth=6;for(let i=0;i<8;i++){const a=i/8*TAU+.39;g.beginPath();g.moveTo(px+Math.cos(a)*r*1.35,py+Math.sin(a)*r*1.35);g.lineTo(px+Math.cos(a)*r*1.8,py+Math.sin(a)*r*1.8);g.stroke()}g.globalAlpha=1}
  },11);
+ M.custom([1.5,1.005,.62],(g,cam,w)=>flat(g,cam,w[0],w[1],0,g=>text(g,[['RUN',50,600]],0,0,{align:'center'}),w[2]),12);
  M.add();
 }
 shot({id:'10e',from:['p10s11'],to:['p10s16',1],draw(g,s){
- const base=camera({k:88,yaw:-13*DEG,sx:960,sy:640});
- const cam=base.zoom(1+.045*inout(prog(s.t,s.cue('p10s14'),s.dur)),1350,560);
+ const base=camera({k:132,yaw:-12*DEG,sx:1190,sy:660});
+ const cam=base.zoom(1+.03*inout(prog(s.t,s.cue('p10s14'),s.dur)),1350,620);
  const S=scene(cam);
- const CERT=[-7.4,.3],PRO=[-3.35,.3],MX=3.0,MY=-.55;
+ const CERT=base.toWorld(340,505),PRO=base.toWorld(505,860);
  S.decal((g,cam)=>{
-  certificate(g,cam,...CERT,-.06);
+  certificate(g,cam,...CERT,-.04);
   const u=out(s.since('p10s13',-.1)/.55);
-  if(u>0){g.save();g.globalAlpha=clamp(u*2);blueprint(g,cam,PRO[0],lerp(PRO[1]+1.6,PRO[1],u),.07*(1-u)+.05);g.restore()}
+  if(u>0){g.save();g.globalAlpha=clamp(u*2);blueprint(g,cam,PRO[0]-(1-u)*1.2,PRO[1],.06);g.restore()}
   if(s.since('p10s15')>0){g.save();g.globalAlpha=ease(s.since('p10s15')/.3);
-   groundPoly(g,cam,circlePts(6.65,1.25,.55,28),{fill:PAPER,stroke:INK,width:4});
-   groundPoly(g,cam,[[6.4,1.25],[6.58,1.48],[6.95,.98]],{stroke:INK,width:9,close:false});g.restore()}
+   groundPoly(g,cam,circlePts(4.35,.95,.48,28),{fill:PAPER,stroke:INK,width:5});
+   groundPoly(g,cam,[[4.12,.95],[4.28,1.15],[4.62,.72]],{stroke:INK,width:11,close:false});g.restore()}
  });
  const tm=Math.max(0,s.since('p10s14')),run=tm<.8?tm*tm/1.6:tm-.4;      // the motor eases up to speed
- machine(S,MX,MY,run,ease(s.since('p10s14',.9)/.15));
+ machine(S,0,0,run,ease(s.since('p10s14',.9)/.15));
  // the worn part that was taken out
- S.cylinder({x:5.85,y:.55,r:.36,h:.16,mat:'ink'});S.cylinder({x:5.85,y:.55,r:.13,h:.2,mat:'mid'});
+ S.cylinder({x:3.75,y:.25,r:.33,h:.16,mat:'ink'});S.cylinder({x:3.75,y:.25,r:.12,h:.2,mat:'mid'});
  // the one who built it
- S.person({x:MX+1.5,y:MY+1.62,v:6,col:0,dir:s.since('p10s14')>0?.2:Math.PI,pose:s.since('p10s16')>0?'point':'stand'});
- // people drift from the paper side toward the machine
- const go=s.cue('p10s16',.1);
- [[[-1.0,3.3],[.55,1.35]],[[-1.9,2.6],[-.35,.85]],[[-.3,4.2],[1.75,2.3]],[[.9,4.5],[2.95,2.45]],[[5.9,3.9],[4.3,1.85]],[[7.0,3.0],[5.0,1.05]],[[-1.5,4.3],[.35,2.75]]].forEach(([a,b],i)=>{
-  const w=walk([a,b],s.t,go+i*.1-.8,go+i*.1+.9,{startFace:face(b[0]-a[0],b[1]-a[1]),face:face(MX+.5-b[0],MY-b[1])});
+ S.person({x:-1.75,y:1.15,v:6,col:0,dir:s.since('p10s14')>0?.3:Math.PI,pose:s.since('p10s16')>0?'point':'stand'});
+ // people come to see it run
+ const go=s.cue('p10s16',.05);
+ [[[-4.6,2.6],[-2.75,1.55]],[[-3.8,3.9],[-2.35,2.75]],[[-5.3,1.3],[-3.45,.95]],[[4.6,3.4],[2.75,1.95]],[[3.2,4.3],[2.0,2.85]],[[5.6,2.4],[3.75,1.75]]].forEach(([a,b],i)=>{
+  const w=walk([a,b],s.t,go+i*.09-1.0,go+i*.09+.8,{startFace:face(b[0]-a[0],b[1]-a[1]),face:face(.4-b[0],-b[1])});
   S.person({...w,...look(i,41)});
  });
  S.render(g);S.checkHeights();
- const word=(t,x,y,a)=>flat(g,cam,x,y,0,g=>text(g,[[t,54,600]],0,0,{align:'center',in:a}));
- word('সার্টিফিকেট',CERT[0],CERT[1]+2.1,s.since('p10s12')+.05);
- word('প্রজেক্ট',PRO[0],PRO[1]+2.0,s.since('p10s13'));
- word('চালু মেশিন',MX-1.5,MY+1.75,s.since('p10s14'));
- word('সমাধান',6.45,2.75,s.since('p10s15'));
- text(g,[['৩',300,600]],96,330,{in:s.since('p10s11')+.05});
- text(g,[['মুখে না,',118,200]],1822,190,{align:'right',in:s.since('p10s16')});
- text(g,[['কাজ দেখান',200,600]],1824,362,{align:'right',in:s.since('p10s16',.22)});
+ const word=(t,x,y,a)=>flat(g,cam,x,y,0,g=>text(g,[[t,62,600]],0,0,{align:'center',in:a}));
+ word('সার্টিফিকেট',CERT[0],CERT[1]+1.75,s.since('p10s12')+.05);
+ word('প্রজেক্ট',PRO[0],PRO[1]+1.42,s.since('p10s13'));
+ word('চালু মেশিন',-.25,1.95,s.since('p10s14'));
+ word('সমাধান',4.3,2.05,s.since('p10s15'));
+ text(g,[['৩',290,600]],92,292,{in:s.since('p10s11')+.05});
+ flat(g,cam,-2.6,-3.55,0,g=>{
+  text(g,[['মুখে না,',110,200]],6,-190,{in:s.since('p10s16')});
+  text(g,[['কাজ দেখান',180,600]],0,0,{in:s.since('p10s16',.22)});
+ });
  credit(g);
 }});
 
@@ -274,7 +280,7 @@ shot({id:'10f',from:['p10s17'],to:['p10s20',1],draw(g,s){
   let n=0;
   for(let i=0;i<30;i++){
    const c=i%6,r=Math.floor(i/6),x=(c-2.5)*1.82+(hash(i)-.5)*.1,y=(r-2)*2.14+(hash(i+40)-.5)*.1;
-   const t0=r<1?-9:s.cue('p10s18',.02)+(i-6)*.07,u=out((s.t-t0)/.45);if(u<=0)continue;
+   const t0=r<1?-9:.05+(i-6)*.04,u=out((s.t-t0)/.45);if(u<=0)continue;
    n++;
    const ox=(1-u)*-1.1,oy=(1-u)*-1.5;
    g.save();g.globalAlpha=clamp(u*2.2);
@@ -288,14 +294,15 @@ shot({id:'10f',from:['p10s17'],to:['p10s20',1],draw(g,s){
      else groundPoly(g,cam,[[X,Y+v],[X+.7+hash(i*4+j)*.42,Y+v]],{stroke:'#b8c7cd',width:.05*cam.k,close:false})});
    g.restore();
   }
-  if(s.since('p10s18',1)>0)assertCount(n,30,'10f ads');
+  if(s.t>1.6)assertCount(n,30,'10f ads');
  });
  // the list
- const LX=8.55,LY=1.6,LW=6.3,LD=6.4;
+ const slide=out((s.since('p10s19')+.45)/.55),LX=8.55+(1-slide)*9,LY=1.6,LW=6.3,LD=6.4;
  const write=[shown,Math.round(9*count),Math.round(6*count)];
  S.decal((g,cam)=>{
   groundPoly(g,cam,rect(LX+.16,LY+.12,LW,LD),{fill:'#1c4052',alpha:.17});
   groundPoly(g,cam,rect(LX,LY,LW,LD),{fill:PAPER,stroke:'#4c6772',width:3});
+  groundPoly(g,cam,rect(LX-LW/2+1.12,LY-LD/2+2.05,1.6,.42),{fill:'#a9c4cd'});
   [0,1,2].forEach(k=>{
    const y=LY-LD/2+2.0+k*1.55,x=LX-LW/2+.45;
    demand(g,cam,x,y,k,1.35);
@@ -309,8 +316,10 @@ shot({id:'10f',from:['p10s17'],to:['p10s20',1],draw(g,s){
  S.person({x:LX+LW/2+.65,y:LY+LD/2-.7,v:1,col:0,dir:face(-1,-.4),pose:s.since('p10s20',.5)>0?'point':s.since('p10s19')>0?'carry':'phone'});
  S.render(g);
  flat(g,cam,LX-LW/2+.42,LY-LD/2+.95,0,g=>text(g,[['যা বারবার চায়',62,600]],0,0,{in:s.since('p10s19')}));
- text(g,[['আজই:',104,200]],1822,166,{align:'right',in:s.since('p10s17')+.1});
- text(g,[['৩০টা বিজ্ঞাপন',132,600]],1824,310,{align:'right',in:s.since('p10s18')});
+ flat(g,cam,5.45,-3.05,0,g=>{
+  text(g,[['আজই:',100,200]],6,-150,{in:s.since('p10s17')+.1});
+  text(g,[['৩০টা বিজ্ঞাপন',124,600]],0,0,{in:s.since('p10s17')+.45});
+ });
  credit(g);
 }});
 })();

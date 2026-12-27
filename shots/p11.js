@@ -6,7 +6,7 @@ const ROAD={L:3.3,GAP:.9,W:1.75,N:6};
 const segX=i=>(i-(ROAD.N-1)/2)*(ROAD.L+ROAD.GAP);
 const segH=i=>.3+i*.42;
 shot({id:'11a',from:['p11s01'],to:['p11s02',1],draw(g,s){
- const cam=camera({k:78,yaw:-27*DEG,sx:905,sy:612}).zoom(1.05-.05*inout(s.u),905,612);
+ const cam=camera({k:73,yaw:-27*DEG,sx:850,sy:522}).zoom(1.04-.04*inout(s.u),850,522);
  const S=scene(cam);
  const seg=[...Array(ROAD.N)].map((_,i)=>S.box({x:segX(i),y:0,w:ROAD.L,d:ROAD.W,h:segH(i),mat:'white',
   top:(g,cam,z)=>groundPoly(g,cam,[[segX(i)-ROAD.L/2+.25,0],[segX(i)+ROAD.L/2-.25,0]],{stroke:'#a9bac1',width:4,dash:[18,16],close:false,z})}));
@@ -23,8 +23,11 @@ shot({id:'11a',from:['p11s01'],to:['p11s02',1],draw(g,s){
  const f=s.since('p11s02',.85)/.55;
  if(f>0&&f<1.25){for(let i=0;i<9;i++){const x=segX(3)+ROAD.L/2+.08+hash(i)*.3,y=ROAD.W/2-.05-hash(i+3)*.5,z=Math.max(0,segH(3)*(1-inQ(f*(.85+hash(i+5)*.3))));
    drawPrism(g,cam,rect(x,y,.14+hash(i+9)*.14,.12+hash(i+2)*.12,hash(i)*3),z,z+.1,'pale',{edge:false})}}
- text(g,[['পথটা',120,200]],1824,802,{align:'right',in:s.since('p11s02',.45)});
- text(g,[['কঠিন',260,600]],1826,990-6,{align:'right',in:s.since('p11s02',.66)});
+ const[X,Y]=cam.toWorld(1105,1018);
+ flat(g,cam,X,Y,0,g=>{
+  text(g,[['পথটা',118,200]],6,-262,{in:s.since('p11s01')+.15});
+  text(g,[['কঠিন',236,600]],0,0,{in:s.since('p11s02',.12)});
+ });
 }});
 
 /* ---------- 11b: look around ---------- */
@@ -40,7 +43,7 @@ function pot(S,x,y,{z=0,scale=1,on=null}={}){
  M.add();
 }
 function tubeWell(g,s){
- const cam=camera({k:122,yaw:14*DEG,sx:1150,sy:640}).zoom(1.07-.07*inout(s.u),1100,600);
+ const cam=camera({k:134,yaw:14*DEG,sx:1130,sy:610}).zoom(1.06-.06*inout(s.u),1100,600);
  const S=scene(cam);
  S.decal((g,cam)=>{groundPoly(g,cam,[[1.5,.2],[2.6,.9],[4.4,2.2],[8,3.0],[8,3.7],[4,2.9],[2.2,1.5],[1.2,.9]],{fill:'#d5dfe3'})});
  const slab=S.box({x:0,y:0,w:3.4,d:2.7,h:.14,mat:'pale',top:(g,cam,z)=>{groundPoly(g,cam,rect(.3,.15,2.6,2.0),{stroke:'#8da2ac',width:4,z});groundPoly(g,cam,circlePts(.82,.25,.42),{fill:'#b3c2c9',z})}});
@@ -48,7 +51,7 @@ function tubeWell(g,s){
  const M=model(S,{x:0,y:0,on:slab});
  M.cyl(0,.05,.2,0,.12,'mid',0).cyl(0,.05,.085,.1,1.0,'ink',1).cyl(0,.05,.15,.92,1.24,'ink',2).cyl(0,.05,.18,1.24,1.3,'mid',3);
  M.bar([.08,.1,1.08],[.62,.2,1.02],.085,INK,4).bar([.62,.2,1.02],[.74,.22,.9],.085,INK,4);
- const tip=[-.78,.02,1.2+P*.2];
+ const tip=[-.55,.12,1.03+P*.1];
  M.bar([0,.05,1.28],tip,.065,INK,5).bar([0,.05,1.28],[.2,.07,1.3-P*.05],.065,INK,5);
  // water
  M.custom([.76,.23,.5],(g,cam)=>{const a=cam.p(...M.w([.75,.23,.88])),b=cam.p(...M.w([.83,.25,.36]));
@@ -69,7 +72,7 @@ function tubeWell(g,s){
  H.face([[-.35,.902,0],[.35,.902,0],[.35,.902,1.1],[-.35,.902,1.1]],'#3f5864',2,{normal:[0,1,0]});
  H.face([[.75,.902,.55],[1.2,.902,.55],[1.2,.902,1.05],[.75,.902,1.05]],'#637983',2,{normal:[0,1,0]});H.add();
  S.render(g);S.checkHeights();
- text(g,[['নিরাপদ পানি',182,600]],104,948,{in:s.since('p11s04',.05)});
+ flat(g,cam,...cam.toWorld(104,905),0,g=>text(g,[['নিরাপদ পানি',172,600]],0,0,{in:s.since('p11s04',.05)}));
 }
 function clinic(g,s){
  const cam=camera({k:104,yaw:-19*DEG,sx:870,sy:520}).zoom(1+.06*inout(prog(s.t,s.cue('p11s05'),s.cue('p11s06'))),900,560);
@@ -90,7 +93,7 @@ function clinic(g,s){
  [[-1.5,.75],[-1.15,1.6],[-1.5,2.45],[-1.05,3.3],[-1.55,4.1]].forEach(([x,y],i)=>S.person({x,y,v:[4,7,0,10,3][i],col:i%3,size:i==3?.68:1,pose:i%2?'wait':'stand',var:i,dir:face(-.15,-1)+sway(s.t,i,.14)}));
  tree(S,{x:-6.4,y:.2,scale:1.05,seed:2});tree(S,{x:4.9,y:-1.9,scale:1.2,seed:7});
  S.render(g);S.checkHeights();
- text(g,[['চিকিৎসা',210,600]],1822,962,{align:'right',in:s.since('p11s05',.05)});
+ flat(g,cam,...cam.toWorld(1130,1030),0,g=>text(g,[['চিকিৎসা',196,600]],0,0,{in:s.since('p11s05',.05)}));
 }
 function lathe(S,x,y,t,i){
  const M=model(S,{x,y});
@@ -108,10 +111,19 @@ function lathe(S,x,y,t,i){
  M.add();
 }
 function oldHall(g,s){
- const cam=camera({k:88,yaw:27*DEG,sx:960,sy:640}).zoom(1.0+.06*inout(prog(s.t,s.cue('p11s06'),s.dur)),960,640);
+ const cam=camera({k:134,yaw:15*DEG,sx:985,sy:640}).zoom(1.0+.05*inout(prog(s.t,s.cue('p11s06'),s.dur)),985,640);
  const S=scene(cam);
- S.decal((g,cam)=>{groundPoly(g,cam,rect(0,.4,13,5.6),{fill:'#dde5e8'});
-  for(let x=-6;x<=6;x+=1.5)groundPoly(g,cam,[[x,-2.4],[x,3.2]],{stroke:'#c6d2d7',width:2,close:false})});
+ S.decal((g,cam)=>{groundPoly(g,cam,rect(0,.6,18,7.4),{fill:'#dde5e8'});
+  for(let x=-9;x<=9;x+=1.5)groundPoly(g,cam,[[x,-3.1],[x,4.3]],{stroke:'#c6d2d7',width:2,close:false})});
+ // the old wall with its tall windows
+ const Wl=model(S,{x:0,y:-2.45});
+ Wl.box(-9,9,-.18,.18,0,3.1,'pale',0).box(-9,9,-.24,.24,3.1,3.3,'mid',1);
+ for(let x=-7.8;x<8;x+=2.2){Wl.face([[x-.55,.182,.9],[x+.55,.182,.9],[x+.55,.182,2.55],[x-.55,.182,2.55]],'#637983',2,{normal:[0,1,0]});
+  for(const[a,b,c,d]of[[x,.9,x,2.55],[x-.55,1.72,x+.55,1.72]])Wl.bar([a,.19,b],[c,.19,d],.05,'#d5dfe3',3,false)}
+ Wl.add();
+ // stock and drums on the floor
+ [[5.3,1.6],[5.95,1.25],[5.75,2.15]].forEach(([x,y])=>{S.cylinder({x,y,r:.34,h:.8,mat:'mid'});S.cylinder({x,y,r:.36,h:.08,z0:.8,mat:'ink'})});
+ pallet(S,{x:-5.6,y:1.5,count:8,box:[.55,.55,.42]});pallet(S,{x:-5.9,y:-.6,count:6,box:[.55,.55,.42]});
  const xs=[-3.9,0,3.9];
  xs.forEach((x,i)=>{
   lathe(S,x,0,s.t,i);
@@ -124,17 +136,17 @@ function oldHall(g,s){
    for(const x of xs){const ring=r=>[...Array(20)].map((_,i)=>cam.p(x-1.5,Math.cos(i/20*TAU)*r,Z+Math.sin(i/20*TAU)*r));g.fillStyle='#223a45';polyPath(g,ring(.24));g.fill();g.fillStyle='#8a9da5';polyPath(g,ring(.08));g.fill()}},
   shadow:(g,cam)=>{g.strokeStyle='#000';g.lineWidth=.12*cam.k;g.beginPath();g.moveTo(...cam.sh(-6.2,0,Z));g.lineTo(...cam.sh(6.2,0,Z));g.stroke()}});
  // one carries the parts past, in front
- const w=walk([[5.6,2.1],[1.2,2.25]],s.t,s.cue('p11s06'),s.dur+.6,{});
+ const w=walk([[4.3,2.05],[1.0,2.2]],s.t,s.cue('p11s06'),s.dur+.6,{});
  S.person({...w,v:5,col:1,pose:'carry',bag:'none'});
  S.render(g);S.checkHeights();
- text(g,[['পুরোনো যন্ত্র',190,600]],100,1000,{in:s.since('p11s06',.05)});
+ flat(g,cam,...cam.toWorld(96,850),0,g=>text(g,[['পুরোনো যন্ত্র',170,600]],0,0,{in:s.since('p11s06',.05)}));
 }
 shot({id:'11b',from:['p11s03'],to:['p11s06',1],draw(g,s){
  if(s.since('p11s06',-.08)>=0)oldHall(g,s);else if(s.since('p11s05',-.08)>=0)clinic(g,s);else tubeWell(g,s);
 }});
 
 /* ---------- 11c: the world, with room still in it ---------- */
-const GX=575,GY=548,GR=424;
+const GX=538,GY=548,GR=412;
 function globe_layout(){
  const pts=[],outer=[];
  const ell=(rx,ry,n,a0=0)=>[...Array(n)].map((_,i)=>{const a=a0+i/n*TAU;return[GX+Math.cos(a)*rx,GY+Math.sin(a)*ry]});
@@ -162,7 +174,7 @@ shot({id:'11c',from:['p11s07'],to:['p11s08',1],draw(g,s){
  });
  S.render(g,{shadow:.17});S.checkHeights();
  text(g,[['পৃথিবীর কাজ',112,200]],1822,488,{align:'right',in:s.since('p11s07',.02)});
- text(g,[['শেষ হয়ে যায়নি',128,600]],1824,660,{align:'right',in:s.since('p11s07',.35)});
+ text(g,[['শেষ হয়ে যায়নি',122,600]],1824,660,{align:'right',in:s.since('p11s07',.35)});
  credit(g);
 }});
 
@@ -190,9 +202,9 @@ shot({id:'11d',from:['p11s09'],to:['p11s10',1],draw(g,s){
 }});
 
 /* ---------- 11e: the chair is no longer alone; end card ---------- */
-const RING=[[962,262],[1442,392],[1676,668],[1434,958],[486,958],[232,668]];
+const RING=[[962,268],[1446,394],[1684,668],[1592,990],[322,990],[232,668]];
 shot({id:'11e',from:['p11s11'],to:['p11s13',1,5],tail:true,draw(g,s){
- const sun=[lerp(2.15,1.6,inout(prog(s.t,0,s.dur))),lerp(.92,.7,inout(prog(s.t,0,s.dur)))];
+ const sun=[lerp(.72,.6,inout(prog(s.t,0,s.dur))),lerp(.36,.3,inout(prog(s.t,0,s.dur)))];
  const cam=camera({k:54,sun});
  const S=scene(cam),SC=166/54,C=cam.toWorld(960,630);
  const main=cam.toWorld(...CHAIR_AT);
@@ -202,15 +214,13 @@ shot({id:'11e',from:['p11s11'],to:['p11s13',1,5],tail:true,draw(g,s){
   if(s.t<t0)return;
   const far=1-u,px=sx+(sx-960)*far*1.1,py=sy+(sy-600)*far*1.35+(i==0?-far*260:0);
   const[x,y]=cam.toWorld(px,py),turn=face(C[0]-x,C[1]-y);
-  const taken=[1,2,4,5].includes(i);
-  chair(S,{x,y,scale:SC,turn,sitter:taken,mat:'ink'});
+  const taken=[0,1,2,5].includes(i);
+  chair(S,{x,y,scale:SC,turn,sitter:taken,mat:taken?'mid':'ink'});
   if(!taken)return;
   const c=Math.cos(turn),sn=Math.sin(turn),key=cam.depth(x,y);
-  (i%2?[-.45,.45]:[0]).forEach((a,j)=>{
-   const b=.74,X=x+a*c-b*sn,Y=y+a*sn+b*c,n=S.items.length;
-   S.person({x:X,y:Y,z:.72*SC-.47,pose:'sitchair',var:i+j,v:[3,6,11,2,9,13,0,8][(i+j*3)%8],col:2+(i+j)%3,dir:turn+sway(s.t,i*3+j,.08),bag:'none'});
-   if(S.items.length>n)S.items[n].d=key+.01+j*.001;
-  });
+  const b=.42,X=x-b*sn,Y=y+b*c,size=1.85,n=S.items.length;
+  S.person({x:X,y:Y,z:.72*SC-.5*size,size,pose:'sitchair',var:i,v:[3,6,11,0,0,13][i],col:0,dir:turn+sway(s.t,i*3,.06),bag:'none'});
+  if(S.items.length>n)S.items[n].d=key+.01;
  });
  S.render(g,{shadow:.17});S.checkHeights();
  text(g,[['আপনার সবচেয়ে বড়',92,200]],960,446,{align:'center',in:s.since('p11s11')+.05});
