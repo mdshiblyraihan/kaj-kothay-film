@@ -127,7 +127,7 @@ const{box,prismX,prismY,prismZ,cylX,cylY,cylZ,circ,rrect,paint,cast,far,plane,fi
 shot({id:'5a',from:['p05s01'],to:['p05s02',1],draw(g,s){
  const base=camera({k:27,yaw:-24*DEG,sx:960,sy:560});
  const cam=base.zoom(1.0+.075*(s.t/s.dur),760,700).pan(-30*(s.t/s.dur),12*(s.t/s.dur));
- const TX=base.toWorld(170,975);                                      // left end of the type on the ground
+ const TX=base.toWorld(330,985);                                      // left end of the type on the ground
  const data=s.once('field',()=>{
   const quad=flatQuad(base,TX[0],TX[1],0,-70,-468,1530,95),R=rng(5),list=[];
   for(let r=-7;r<=7;r++)for(let c=-8;c<=8;c++){
@@ -136,7 +136,7 @@ shot({id:'5a',from:['p05s01'],to:['p05s02',1],draw(g,s){
    const sc=base.p(x,y);if(sc[0]<-330||sc[0]>2250||sc[1]<-200||sc[1]>1330)continue;
    const pts=[];for(const a of[-1,0,1])for(const b of[-1,0,1])for(const z of[0,f.h+1.2])pts.push(base.p(x+a*f.w/2,y+b*f.d/2,z));
    if(f.chimney)pts.push(base.p(x+f.w*.32,y-f.d/2-.55,f.ch+.3));
-   if(hits(quad,pts))continue;
+   if(hits(quad,pts)||hits([[1480,985],[1960,985],[1960,1100],[1480,1100]],pts))continue;
    list.push(f);
   }
   const men=[];
@@ -160,9 +160,9 @@ shot({id:'5a',from:['p05s01'],to:['p05s02',1],draw(g,s){
 
 /* ============================ 5b: the year 2000, then what did not exist ============================ */
 shot({id:'5b',from:['p05s03'],to:['p05s04',1],draw(g,s){
- const cam=camera({k:30,el:60*DEG,sy:560}).zoom(1.07-.06*inout(s.u),960,560);
+ const cam=camera({k:30,el:56*DEG,yaw:-17*DEG,sy:560}).zoom(1.07-.06*inout(s.u),960,560);
  const list=s.once('ring',()=>{
-  const c=camera({k:30,el:60*DEG,sy:560}),R=rng(17),o=[];
+  const c=camera({k:30,el:56*DEG,yaw:-17*DEG,sy:560}),R=rng(17),o=[];
   const clear=[[250,170],[1670,170],[1670,900],[250,900]];
   for(let r=-6;r<=6;r++)for(let i=-4;i<=4;i++){
    const x=i*11.6+(r&1)*4.4+R.range(-.6,.6),y=r*9.4+R.range(-.4,.4),f={x,y,w:R.pick([8,8.8,9.4]),d:R.pick([5.6,6.2,6.6]),h:R.pick([2.2,2.6,3]),teeth:R.pick([3,4,4]),ch:R.range(4.4,6.6),chimney:R()<.8,gl:-1};
@@ -181,9 +181,9 @@ shot({id:'5b',from:['p05s03'],to:['p05s04',1],draw(g,s){
  S.decal((g,c)=>{for(const f of list)groundPoly(g,c,rect(f.x,f.y,f.w,f.d),{fill:'#dfe7ea',stroke:'#c3d0d6',width:2})});
  S.render(g);
  for(const[t,i]of tops)smoke(g,cam,t[0],t[1],t[2],s.t+i*.29,{r:.4});
- const[wx,wy]=camera({k:30,el:60*DEG,sy:560}).toWorld(960,735);
- flat(g,cam,wx,wy,0,g=>text(g,[['২০০০',590,600]],0,0,{align:'center',in:s.since('p05s03',.08)}));
- flat(g,cam,wx,wy,0,g=>text(g,[['ভাবুন সেই সাল',92,200]],0,128,{align:'center',in:s.since('p05s03',.45)}));
+ const[wx,wy]=camera({k:30,el:56*DEG,yaw:-17*DEG,sy:560}).toWorld(960,735);
+ flat(g,cam,wx,wy,17*DEG,g=>text(g,[['২০০০',590,600]],0,0,{align:'center',in:s.since('p05s03',.08)}));
+ flat(g,cam,wx,wy,17*DEG,g=>text(g,[['ভাবুন সেই সাল',92,200]],0,128,{align:'center',in:s.since('p05s03',.45)}));
  credit(g);
 }});
 
@@ -215,12 +215,12 @@ function phoneAt(S,ox,oy,s,{people=true}={}){
  }
 }
 /* a house with a flat roof and rows of solar panels on it */
-function solarHouse(S,ox,oy,{w=8,d=6,h=2.6,rows=3,cols=4,men=0,t=0,lit=1,seed=1,ladderOn=false}={}){
+function solarHouse(S,ox,oy,{w=8,d=6,h=2.6,rows=3,cols=4,men=0,t=0,lit=1,seed=1,ladderOn=false,front:gap=.45}={}){
  const x0=ox-w/2,x1=ox+w/2,y0=oy-d/2,y1=oy+d/2,c=S.cam;
  const base=box(x0,x1,y0,y1,0,h,'wall');
  const par=[box(x0,x1,y0,y0+.14,h,h+.3,'wall'),box(x0,x0+.14,y0,y1,h,h+.3,'wall'),box(x1-.14,x1,y0,y1,h,h+.3,'wall')];
  const front=box(x0,x1,y1-.14,y1,h,h+.3,'wall');
- const panels=[],pw=(w-1.0)/cols,pd=(d-.9)/rows,n=Math.round(rows*cols*lit);
+ const panels=[],pw=(w-1.0)/cols,pd=(d-.45-gap)/rows,n=Math.round(rows*cols*lit);
  let i=0;
  for(let r=0;r<rows;r++)for(let k=0;k<cols;k++,i++){
   if(i>=n)break;
@@ -322,12 +322,12 @@ function groundLabel(g,cam,wx,wy,lead,key,s,at,o={}){
 }
 
 shot({id:'5b2',from:['p05s05'],to:['p05s05',1],draw(g,s){
- const cam=camera({x:0,y:0,sx:1420,sy:842,k:74,yaw:-20*DEG}).zoom(.985+.04*out(s.u),1420,600);
+ const cam=camera({x:0,y:0,sx:1400,sy:800,k:82,yaw:-20*DEG}).zoom(.985+.04*out(s.u),1420,600);
  const S=scene(cam);
  S.decal((g,c)=>groundPoly(g,c,circlePts(0,.4,4.6),{fill:'#dde6e9'}));
  phoneAt(S,0,0,s);
  S.render(g);S.checkHeights();
- const b=camera({sx:1420,sy:842,k:74,yaw:-20*DEG});const[wx,wy]=b.toWorld(120,872);
+ const b=camera({sx:1400,sy:800,k:82,yaw:-20*DEG});const[wx,wy]=b.toWorld(215,880);
  groundLabel(g,cam,wx,wy,'তখন হাতে ছিল না','স্মার্টফোন',s,s.since('p05s05',.14),{ks:220,gap:246,ls:92});
  credit(g);
 }});
@@ -336,15 +336,15 @@ shot({id:'5b3',from:['p05s06'],to:['p05s06',1],draw(g,s){
  const cam=base.zoom(1.0+.05*(s.u),1100,480).pan(-30*s.u,0);
  const S=scene(cam);
  const[ax,ay]=base.toWorld(1190,530);
- solarHouse(S,ax,ay,{w:10,d:7.6,h:2.6,rows:4,cols:5,ladderOn:true});
+ solarHouse(S,ax,ay,{w:10,d:7.8,h:2.6,rows:3,cols:5,ladderOn:true,front:1.9});
  const o=(px,py,opt)=>{const[x,y]=base.toWorld(px,py);solarHouse(S,x,y,opt)};
  o(330,200,{w:7,d:5.4,h:2.2,lit:0});o(870,70,{w:7.4,d:5.6,h:2.8,lit:.34});o(1830,150,{w:6.6,d:5,h:2.4,lit:0});o(1900,890,{w:6.6,d:5.2,h:2.3,lit:0});o(1340,1120,{w:7.6,d:5.4,h:2.5,lit:.25});o(150,520,{w:6,d:4.8,h:2.0,lit:0});
  const H=2.6;
- S.person({x:ax-3.2,y:ay+2.9,z:H,dir:face(1,.3)+sway(s.t,1),pose:'carry',...look(4,23),hair:'helmet'});
- S.person({x:ax+4.3,y:ay+1.2,z:H,dir:face(-1,.1)+sway(s.t,2),pose:'point',...look(8,23),hair:'helmet'});
+ S.person({x:ax-3.2,y:ay+2.95,z:H,dir:face(1,.1)+sway(s.t,1),pose:'carry',...look(4,23),hair:'helmet'});
+ S.person({x:ax+3.6,y:ay+2.9,z:H,dir:face(-1,.1)+sway(s.t,2),pose:'point',...look(8,23),hair:'helmet'});
  [[ -1.6,5.2,'stand',face(-.4,-1),5],[.3,5.6,'point',face(-.5,-1),3],[5.6,4.4,'stand',face(-1,-1),11]].forEach(([x,y,pose,dir,i])=>S.person({x:ax+x,y:ay+y,pose,dir:dir+sway(s.t,i),...look(i,23)}));
  S.render(g);S.checkHeights();
- const[wx,wy]=base.toWorld(110,800);
+ const[wx,wy]=base.toWorld(175,810);
  flat(g,cam,wx,wy,-28*DEG,g=>{
   text(g,[['ছাদে তখন হাতে গোনা',80,200]],8,-176,{in:s.since('p05s06',.1)});
   text(g,[['সোলার',212,600]],0,20,{in:s.since('p05s06',.18)});
@@ -352,8 +352,8 @@ shot({id:'5b3',from:['p05s06'],to:['p05s06',1],draw(g,s){
  credit(g);
 }});
 shot({id:'5b4',from:['p05s07'],to:['p05s07',.34],draw(g,s){
- const base=camera({sx:1040,sy:640,k:92,yaw:-30*DEG,el:40*DEG});
- const cam=base.zoom(.98+.05*out(s.u),1040,520);
+ const base=camera({sx:1060,sy:745,k:82,yaw:-30*DEG,el:40*DEG});
+ const cam=base.zoom(.98+.04*out(s.u),1060,700);
  const S=scene(cam);
  S.decal((g,c)=>{groundPoly(g,c,rect(-.8,.6,17,7.4),{fill:'#dde6e9'});for(const x of[-6.9,6.9])groundPoly(g,c,[[x,-2.6],[x,3.8]],{stroke:PAPER,width:9,close:false})});
  evAt(S,0,0,s);
@@ -400,7 +400,7 @@ shot({id:'5c',from:['p05s09'],to:['p05s10',1],draw(g,s){
   const mk=(n,px,py,seed)=>{const[x0,y0]=base.toWorld(px,py),cols=Math.ceil(n/C5.ROWS),o=[];
    for(let i=0;i<n;i++){const c=Math.floor(i/C5.ROWS),r=i%C5.ROWS;o.push({c,r,x:x0+c*dx+(hash(i+seed)-.5)*.16,y:y0+r*dy+(hash(i*3+seed)-.5)*.16,...look(i,seed)})}
    return{o,x0,y0,cols}};
-  return{a:mk(C5.NEW,150,345,3),b:mk(C5.GONE,1320,238,7)};
+  return{a:mk(C5.NEW,150,345,3),b:mk(C5.GONE,1262,238,7)};
  });
  assertCount(lay.a.o.length,170,'5c new jobs');assertCount(lay.b.o.length,92,'5c jobs lost');
  assert(C5.NEW*10==1700&&C5.GONE*10==920,'5c legend: one person = 10 lakh');
@@ -416,7 +416,7 @@ shot({id:'5c',from:['p05s09'],to:['p05s10',1],draw(g,s){
  const ay=lay.a.y0+(C5.ROWS-1)*dy,by=lay.b.y0+(C5.ROWS-1)*dy;
  text(g,[['২০৩০-এর মধ্যে',92,200]],112,168,{in:s.since('p05s09',.22)});
  flat(g,cam,lay.a.x0-.3,ay,0,g=>{
-  text(g,[['১৭ কোটি ',178,600],['নতুন কাজ',104,200]],0,206,{in:s.since('p05s09',.6)});});
+  text(g,[['১৭ কোটি ',160,600],['নতুন কাজ',86,200]],0,206,{in:s.since('p05s09',.6)});});
  flat(g,cam,lay.b.x0-.3,by,0,g=>{
   text(g,[['৯.২ কোটি',150,600,CORAL]],0,180,{in:s.since('p05s10',.12)});
   text(g,[['হারাতে পারে',76,200]],6,270,{in:s.since('p05s10',.55)});});
@@ -439,8 +439,8 @@ shot({id:'5c2',from:['p05s11'],to:['p05s11',1],draw(g,s){
  const base=camera({k:96,yaw:22*DEG,el:48*DEG,sx:960,sy:640});
  const cam=base.zoom(1+.06*inout(s.u),1150,640);
  const S=scene(cam),at=(px,py)=>base.toWorld(px,py);
- S.decal((g,c)=>{const a=at(690,1140),b=at(1230,120);groundPoly(g,c,[a,b],{stroke:CORAL,width:8,dash:[30,20],close:false});
-  groundPoly(g,c,[at(1235,110),at(2100,110),at(2100,1140),at(700,1140)],{fill:'#dde6e9'})});
+ S.decal((g,c)=>{const a=at(770,1140),b=at(1350,120);groundPoly(g,c,[a,b],{stroke:CORAL,width:8,dash:[30,20],close:false});
+  groundPoly(g,c,[at(1355,110),at(2100,110),at(2100,1140),at(778,1140)],{fill:'#dde6e9'})});
  const r1=at(1530,430);robotArm(S,r1[0],r1[1],s.t);
  const r2=at(1180,875);                                     // panel being mounted
  const sp=S.cam;
@@ -612,7 +612,7 @@ function conveyorAt(S,ox,oy,t,{len=15,g0=1.0,g1=3.6,drop=1,boxes=true}={}){
  section(ox+g0+.04,ox+g1-.04,z,c.depth(ox+(g0+g1)/2,oy)+.02,{moving:false});
  /* parts riding the belt */
  if(boxes)for(let i=0;i<6;i++){const x=x0+.8+((t*.55+i*2.6)%(len*.5));if(x>ox+g0-.9)continue;
-  const b=box(x-.42,x+.42,oy-.4,oy+.4,H,H+.62,'white');S.item({x,y:oy,key:c.depth(x0+len*.25,oy)+i*.001+.001,draw:(g,c)=>{paint(g,c,b,true);line3(g,c,[[x,oy-.4,H+.622],[x,oy+.4,H+.622]],'#8da2ac',.09)}})}
+  const b=box(x-.42,x+.42,oy-.4,oy+.4,H,H+.62,'steel');S.item({x,y:oy,key:c.depth(x0+len*.25,oy)+i*.001+.001,draw:(g,c)=>{paint(g,c,b,true);line3(g,c,[[x,oy-.4,H+.622],[x,oy+.4,H+.622]],'#8da2ac',.09)}})}
  /* drive: geared motor at the head end */
  const mx=x1-.7,my=y1+.55;
  const m=[box(mx-.3,mx+.3,y1,y1+.35,H-.62,H-.05,'frame'),cylY(y1+.35,y1+1.15,mx,H-.34,.34,'frame',24),cylY(y1+1.15,y1+1.4,mx,H-.34,.36,'ink',24)];
@@ -622,8 +622,8 @@ function conveyorAt(S,ox,oy,t,{len=15,g0=1.0,g1=3.6,drop=1,boxes=true}={}){
  return{H,y0,y1};
 }
 shot({id:'5d',from:['p05s12'],to:['p05s13',1],draw(g,s){
- const base=camera({k:46,yaw:26*DEG,el:54*DEG,sx:1180,sy:640});
- const cam=base.zoom(.97+.07*inout(s.u),1180,600);
+ const base=camera({k:42,yaw:26*DEG,el:54*DEG,sx:1275,sy:710});
+ const cam=base.zoom(.98+.05*inout(s.u),1275,710);
  const S=scene(cam);
  S.decal((g,c)=>{groundPoly(g,c,rect(0,0,25,17),{fill:'#f4f8f9',stroke:'#b3c2c9',width:3});
   for(let x=-12.5;x<=12.5;x+=2.5)groundPoly(g,c,[[x,-8.5],[x,8.5]],{stroke:'#e3eaed',width:2,close:false});
@@ -644,15 +644,15 @@ shot({id:'5d',from:['p05s12'],to:['p05s13',1],draw(g,s){
  credit(g);
 }});
 shot({id:'5d2',from:['p05s13',1],to:['p05s14',1],draw(g,s){
- const base=camera({k:128,yaw:30*DEG,el:40*DEG,sx:1150,sy:760});
+ const base=camera({k:128,yaw:30*DEG,el:40*DEG,sx:1150,sy:720});
  const cam=base.zoom(1+.045*out(s.u),1150,600);
  const S=scene(cam);
  S.decal((g,c)=>groundPoly(g,c,rect(.3,0,9,5.2),{fill:'#dde6e9'}));
  const m=motorAt(S,0,0,s.t);
- ladderTo(S,-1.45,1.5,3.1,1.3,cam.depth(0,0)+3);
- S.person({x:-1.45,y:2.45,z:.55,dir:Math.PI+.15,pose:'climb',ph:s.t*.45,...look(3,43),hair:'helmet'});
- S.person({x:3.6,y:1.9,dir:face(-1,-.55)+sway(s.t,2),pose:'point',...look(6,43),hair:'helmet'});
- S.person({x:4.7,y:2.4,dir:face(-1,-.6)+sway(s.t,5),pose:'stand',...look(1,43),bag:'case'});
+ ladderTo(S,-1.45,1.5,3.1,1.3,cam.depth(0,0)+1.2);
+ S.person({x:-1.45,y:2.4,z:.75,dir:Math.PI+.15,pose:'climb',ph:s.t*.45,...look(3,43),hair:'helmet'});
+ S.person({x:3.2,y:1.5,dir:face(-1,-.55)+sway(s.t,2),pose:'point',...look(6,43),hair:'helmet'});
+ S.person({x:4.3,y:1.8,dir:face(-1,-.6)+sway(s.t,5),pose:'stand',...look(1,43),bag:'case'});
  S.render(g);S.checkHeights();
  smoke(g,cam,.4,0,4.4,s.t+.5,{n:7,r:.34,rise:1.9,drift:-.9,col:'#3f5864',speed:.62,a:.62});
  const t=s.t;                                          // short line: the words come with the cut
@@ -715,7 +715,7 @@ shot({id:'5e',from:['p05s17'],to:['p05s19',1],draw(g,s){
   for(let i=0;i<3;i++){const a=-4.5+i*2.95;P([[a,-1.6],[a,-5],[a+2.95,-1.6]],roof);P([[a,-1.6],[a,-5],[a+.75,-4.1],[a+.75,-1.6]],dark)}
   P([[2.7,-7.2],[4.1,-7.2],[4.1,-3],[2.7,-3]],dark);
   return cv});
- const ink=sprite('ink','#3f5864','#637983','#10222b'),red=sprite('red','#ff4d3d','#ff786b','#a92b21');
+ const ink=sprite('ink','#8a9da5','#c3d0d6','#24404d'),red=sprite('red','#ff4d3d','#ff786b','#a92b21');
  const sweep=s.since('p05s19',.34),dur=s.cue('p05s19',.56)-s.cue('p05s19',.34),f=cam.k/9.2;
  for(const[X,Y,i]of data.list){
   const[px,py]=cam.p(X,Y);if(px<-20||px>1940||py<-20||py>1100)continue;
@@ -740,8 +740,8 @@ shot({id:'5f',from:['p05s20'],to:['p05s20',1],draw(g,s){
  const day=s.t/1.45,a=.55+day*TAU;
  const night=Math.pow(Math.max(0,-Math.sin(a+.35)),.8);
  const L=1.15+.55*(1-Math.abs(Math.sin(a+.35)));
- const base=camera({k:66,yaw:-18*DEG,el:50*DEG,sx:1150,sy:560});
- const cam=base.zoom(1+.05*inout(s.u),1150,560).with({sun:[Math.cos(a)*L,Math.sin(a)*L]});
+ const base=camera({k:60,yaw:-18*DEG,el:50*DEG,sx:1180,sy:640});
+ const cam=base.zoom(1+.04*inout(s.u),1180,640).with({sun:[Math.cos(a)*L,Math.sin(a)*L]});
  const S=scene(cam);
  S.decal((g,c)=>{groundPoly(g,c,rect(0,1,17,12.4),{fill:'#dde6e9'});groundPoly(g,c,rect(-1,6.4,21,1.9),{fill:'#c9d5da'});
   groundPoly(g,c,[[-11,6.4],[9,6.4]],{stroke:PAPER,width:5,dash:[26,22],close:false})});
@@ -751,8 +751,8 @@ shot({id:'5f',from:['p05s20'],to:['p05s20',1],draw(g,s){
  const fence=(x0,x1,y)=>S.item({x:(x0+x1)/2,y,draw:(g,c)=>{for(const z of[.55,.95])line3(g,c,[[x0,y,z],[x1,y,z]],'#3f5864',.06);for(let x=x0;x<=x1+.01;x+=.55)line3(g,c,[[x,y,0],[x,y,1.05]],'#3f5864',.06)},
   shadow:(g,c)=>{g.strokeStyle='#000';g.lineWidth=.06*c.k;for(let x=x0;x<=x1+.01;x+=.55){polyPath(g,[c.sh(x,y,0),c.sh(x,y,1.05)],false);g.stroke()}}});
  fence(-8.4,-2.4,5.0);fence(1.2,8.4,5.0);
- for(let i=0;i<7;i++){const x=-.6+(i%2)*.7,d=(s.t*.95+i*1.05)%5.6,y=7.2-d;if(y<2.95)continue;
-  S.person({x:x+(i%3)*.2,y,dir:Math.PI,s:s.t*.95+i*1.05,...look(i,59),hair:i%3==0?'helmet':null,bag:i%2?'case':'none'})}
+ for(let i=0;i<7;i++){const x=-.6+(i%2)*.7,d=(s.t*.6+i*.45)%2.6,y=5.3-d;if(y<2.95)continue;
+  S.person({x:x+(i%3)*.2,y,dir:Math.PI,s:s.t*.6+i*.45,...look(i,59),hair:i%3==0?'helmet':null,bag:i%2?'case':'none'})}
  S.render(g);S.checkHeights();
  smoke(g,cam,F.top[0],F.top[1],F.top[2],s.t,{n:6,r:.5,rise:3,drift:1.4,speed:.55});
  if(night>0){g.save();g.globalCompositeOperation='multiply';g.fillStyle=mix('#ffffff','#7f9cb4',night*.85);g.fillRect(0,0,W,H);g.restore();
