@@ -9,6 +9,7 @@ gh workflow run stills.yml -f at="7a,7b@0.9,p07s03@0.5,212.5"            shot id
 gh run list --workflow stills --limit 3 ; gh run watch <id> ; gh run download <id> -n stills -D <new folder in your scratchpad>
 gh workflow run render.yml -f from=200 -f to=240 -f draft=true            a range; -f allow_missing=true if shots are missing
 gh workflow run render.yml -f sound=true                                  full film with effects + music built from sfx/ (no voice; voice: node sfx/final.js, see sfx/README.md)
+gh workflow run render.yml -f draft=true -f lenient=true                   test only: text-area overlaps print LAYOUT lines instead of stopping
 ```
 `node --check shots/p07.js` locally is fine. A JS error or a failed assert stops the run and prints it (`gh run view <id> --log-failed`).
 
