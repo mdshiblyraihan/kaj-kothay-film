@@ -55,7 +55,7 @@ function p4a_desks(){
 shot({id:'4a',from:['p04s01'],to:['p04s02',1],draw(g,s){
  const cam=camera({k:56,yaw:27*DEG,el:55*DEG,sx:960,sy:560}).zoom(1+.05*inout(s.u),960,540);
  const desks=s.once('d',()=>{const base=camera({k:56,yaw:27*DEG,el:55*DEG,sx:960,sy:560});
-  return p4a_desks().filter(d=>{const[x,y]=base.p(d.x,d.y);return x>-90&&x<2010&&y>-60&&y<1150&&!(x<1130&&y<520)&&!(x>1530&&y>985)})});
+  return p4a_desks().filter(d=>{const[x,y]=base.p(d.x,d.y);return x>-90&&x<2010&&y>-60&&y<1150&&!(x<1130&&y<520)&&!(x<720&&y<680)&&!(x>1530&&y>985)})});
  const S=scene(cam).clearText();
  desks.forEach((d,n)=>{
   const q=desk(S,{x:d.x,y:d.y,screen:n%3!=1}),[x,y]=q.seat;
@@ -150,9 +150,9 @@ function p4_experienced(g,s){
 }
 /* D: why? */
 function p4_why(g,s){
- const cam=camera({k:118,yaw:-7*DEG,el:54*DEG,sx:1290,sy:800}).zoom(1+.08*prog(s.t,s.cue('p04s07',1,.1),s.cue('p04s08',1,.6)),1290,700);
+ const cam=camera({k:112,yaw:-7*DEG,el:54*DEG,sx:1390,sy:600}).zoom(1+.08*prog(s.t,s.cue('p04s07',1,.1),s.cue('p04s08',1,.6)),1290,700);
  const S=scene(cam);
- for(let i=0;i<19;i++){const x=(i%5-2)*1.15,y=(Math.floor(i/5)-2)*1.25;if(i!=17)p4_ghost(S,x,y,1);else S.person({x,y,v:3,col:0,var:2,red:true,bag:'pack',dir:.1+sway(s.t,1,.08)})}
+ for(let i=0;i<19;i++){const x=(i%7-3)*1.08,y=(Math.floor(i/7)-1)*2.5;if(i!=16)p4_ghost(S,x,y,1);else S.person({x,y,v:3,col:0,var:2,red:true,bag:'pack',dir:.1+sway(s.t,1,.08)})}
  S.render(g);S.checkHeights(230);
  text(g,[['কেন?',360,600,CORAL]],130,630,{in:s.since('p04s08',0,-.35),rise:8});
  credit(g);
@@ -165,7 +165,7 @@ shot({id:'4b',from:['p04s03'],to:['p04s08',1],draw(g,s){
 const P4C=[{x:4.6,y:-3.3,t:'খসড়া রিপোর্ট'},{x:2.1,y:.1,t:'ডেটা এন্ট্রি'},{x:4.9,y:3.5,t:'সাধারণ কোড'}];
 function p4_desktop(g,cam){
  // a desk seen from above: giant keyboard and mug set the scale
- groundPoly(g,cam,rect(.4,0,23,14),{fill:'#f4f7f8',stroke:'#c4d1d7',width:4});
+ groundPoly(g,cam,rect(0,0,40,30),{fill:'#f4f7f8'});
  for(let r=0;r<3;r++)for(let i=0;i<9;i++){const x=3.2+i*.78+r*.22,y=-6.6+r*.55;groundPoly(g,cam,rect(x,y,.66,.45),{fill:'#d5dfe3',stroke:'#b3c2c9',width:2})}
 }
 shot({id:'4c',from:['p04s09'],to:['p04s11',1],draw(g,s){
@@ -178,7 +178,7 @@ shot({id:'4c',from:['p04s09'],to:['p04s11',1],draw(g,s){
   P4C.forEach((w,n)=>{
    const t0=s.cue('p04s09')+n*.15,t1=s.cue('p04s10',0,-.1)+n*.15,u=prog(s.t,t0-.2,t1),x=lerp(w.x+3.4,w.x,u*u*(3-2*u)),gone=w.x+3.4-x,moving=u>0&&u<1;
    const named=s.since('p04s10',[0,.36,.7][n]);
-   sheet(S,{x,y:w.y,z:1.02,w:3.3,d:1.5,title:named>0?w.t:null,size:56,lines:3});
+   sheet(S,{x,y:w.y,z:1.02,w:3.3,d:1.85,title:named>0?w.t:null,size:54,lines:2});
    // the one in front walks forward, the one behind walks backwards
    S.person({x:x-2.08,y:w.y+.04,...look(n,111),pose:'push',dir:face(1,0),s:moving?-gone:null});
    S.person({x:x+2.08,y:w.y+.06,...look(n+9,111),pose:'push',dir:face(-1,0),s:moving?gone:null});
@@ -190,7 +190,7 @@ shot({id:'4c',from:['p04s09'],to:['p04s11',1],draw(g,s){
  }else{
   const cam=camera({k:84,yaw:-15*DEG,sx:1330,sy:555}).zoom(1+.05*inout(prog(s.t,s.cue('p04s11'),s.dur)),1330,555);
   const S=scene(cam);
-  const lines=[...Array(10)].map((_,i)=>{const s0=i<5?-1:1,v=(i%5-2)*1.1;return[[s0*3.3,v],[s0*4.4,v],[s0*5.2,v*1.9],[s0*9,v*1.9]]});
+  const lines=[...Array(10)].map((_,i)=>{const s0=i<5?-1:1,v=(i%5-2)*1.1;const e=s0<0?4.9:9;return[[s0*3.3,v],[s0*4,v],[s0*4.6,v*1.9],[s0*e,v*1.9]]});
   const c=chip(S,{x:0,y:0,size:6,h:.4,traces:lines,signal:s.t});
   P4C.forEach((w,n)=>sheet(S,{x:0,y:(n-1)*1.78,w:3.6,d:1.55,title:w.t,size:56,lines:3,on:c}));
   [[-4.4,-2.2],[-4.8,.3],[-4.2,2.7],[4.4,-2.0],[4.8,.6],[4.3,2.9]].forEach(([x,y],i)=>

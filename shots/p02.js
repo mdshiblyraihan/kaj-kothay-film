@@ -16,7 +16,7 @@ shot({id:'2a',from:['p02s01'],to:['p02s03',1],draw(g,s){
  const wide=camera({k:31,yaw:-18*DEG,sx:1225,sy:556});
  const cam=second?camera({k:82,yaw:14*DEG,sx:960,sy:1345}).zoom(1+.05*inout(prog(s.t,s.cue('p02s03'),s.dur)),960,620)
                  :wide.zoom(.97+.04*inout(prog(s.t,0,s.cue('p02s03'))),1225,556);
- const S=scene(cam),turn=s.since('p02s02',.7);
+ const S=second?scene(cam).clearText({source:'আন্তর্জাতিক শ্রম সংস্থা (ILO), জানুয়ারি ২০২৬'}):scene(cam),turn=s.since('p02s02',.7);
  field.forEach((p,i)=>{const red=p.out&&turn>p.late*.8;S.person({...p,red,dir:p.dir+sway(s.t,i,.13)})});
  S.render(g,{shadow:.17});
  if(!second){
@@ -25,6 +25,7 @@ shot({id:'2a',from:['p02s01'],to:['p02s03',1],draw(g,s){
    text(g,[['ভালো খবর',112,600]],94,590,{in:s.since('p02s01',.5)});
   }else{
    text(g,[['বিশ্বে বেকারত্ব',66,200]],96,330,{in:turn+3.2});
+   text(g,[['২০২৬ সালে',54,500]],98,224,{in:s.since('p02s02',.34)});
    text(g,[['৪.৯%',210,600,CORAL]],88,560,{in:turn});
    text(g,[['১০০০ জনে ৪৯',56,500]],98,668,{in:s.since('p02s02',.82)});
   }
@@ -71,7 +72,7 @@ function p2_arcText(g,cam,runs,r,mid,alpha){
 const P2_SAT=[[8.5,-4.0],[9.4,-1.3],[8.1,1.2],[10.6,.4],[8.9,3.6],[11.2,-2.7],[11.0,2.9]];
 shot({id:'2b',from:['p02s04'],to:['p02s05',1],draw(g,s){
  const inside=s.once('in',p2_inside),close=s.since('p02s05',.6)>=0;
- const cam=close?camera({k:128,yaw:-20*DEG,x:7.6,y:0,sx:900,sy:640}).zoom(1+.05*inout(prog(s.t,s.cue('p02s05',.6),s.dur)),1100,600)
+ const cam=close?camera({k:128,yaw:-20*DEG,x:7.6,y:0,sx:690,sy:640}).zoom(1+.05*inout(prog(s.t,s.cue('p02s05',.6),s.dur)),1100,600)
                 :camera({k:68,sx:715,sy:668}).zoom(.985+.035*inout(prog(s.t,0,s.cue('p02s05',.6))),715,668);
  const S=scene(cam);
  S.decal(p2_ring);
@@ -87,8 +88,9 @@ shot({id:'2b',from:['p02s04'],to:['p02s05',1],draw(g,s){
  (close?[0,5,6]:[0,5]).forEach(j=>{const[x,y]=P2_SAT[j];const q=close?[x,y]:[x+1.6,y];
   S.person({x:q[0],y:q[1],...look(j,58),pose:'sitground',red:true,var:[1,0,2,1,0,2,0][j],dir:face(1,(hash(j)-.5)*.6)})});
  S.render(g);S.checkHeights();
- if(!close)p2_arcText(g,cam,[['হিসাবের ',150,200],['বাইরে',150,600,CORAL]],P2_R+.75,-Math.PI/2,out(s.since('p02s04',.45)/.3));
- else flat(g,cam,6.6,5.7,0,g=>text(g,[['হিসাবের ',160,200],['বাইরে',160,600,CORAL]],0,0,{in:s.since('p02s05',.6)+.12}));
+ if(!close)p2_arcText(g,cam,[['হিসাবের ',150,200],['বাইরে',150,600,CORAL]],P2_R+2.15,-Math.PI/2,out(s.since('p02s04',.45)/.3));
+ else{const t=s.since('p02s05',.6)+.12;
+  text(g,[['হিসাবের',150,200]],1836,500,{align:'right',in:t});text(g,[['বাইরে',210,600,CORAL]],1836,734,{align:'right',in:t})}
  credit(g);
 }});
 
@@ -96,7 +98,7 @@ shot({id:'2c',from:['p02s06'],to:['p02s06',1],draw(g,s){
  const end=camera({k:37,el:58*DEG,sx:400,sy:742});
  const data=s.once('p',()=>{
   const R=rng(231),inside=loose(P2_IN,[-P2_R,-P2_R,P2_R,P2_R],.64,{seed:233,keep:(x,y)=>Math.hypot(x,y)<P2_R-.35}).map((q,i)=>({x:q[0],y:q[1],...look(i,51),dir:R.range(-.7,.7)}));
-  const out=loose(P2_ALL-P2_IN,[[1010,130],[1600,160],[1870,150],[1880,975],[1500,985],[700,990],[720,900],[770,640],[640,480],[930,430]],54,
+  const out=loose(P2_ALL-P2_IN,[[1085,135],[1870,150],[1880,975],[1500,985],[700,990],[720,900],[770,640],[660,440],[1085,430]],49,
     {seed:232,squash:1.15,keep:(px,py)=>{const[x,y]=end.toWorld(px,py);return Math.hypot(x,y)>P2_R+1&&!(px>1500&&py>970)}})
    .map((q,i)=>{const[x,y]=end.toWorld(...q);return{x,y,...look(i,59),red:true,dir:R.range(-.8,.8),wait:i%4==0}});
   return{inside,out};
@@ -122,7 +124,7 @@ const P2_WORK=[   // x, the label on the empty paper
 shot({id:'2d',from:['p02s07'],to:['p02s08',1],draw(g,s){
  const base=camera({k:88,yaw:28*DEG,sx:1090,sy:505});
  const push=inout(prog(s.t,s.cue('p02s08',-.0,-.4),s.cue('p02s08',.2)));
- const cam=base.zoom(1+.02*s.u+.1*push,1180,330);
+ const cam=base.zoom(1+.015*s.u+.025*push,1180,330);
  const S=scene(cam);
  S.decal((g,cam)=>{
   groundPoly(g,cam,rect(0,2.95,60,2.1),{fill:'#d5dfe3'});
@@ -133,8 +135,8 @@ shot({id:'2d',from:['p02s07'],to:['p02s08',1],draw(g,s){
  for(const w of P2_WORK){
   const x=w.x;
   if(w.job=='tea'){
-   for(const a of[-.95,.95])S.item({x:x+a,y:-2.6,draw:(g,cam)=>p2_line(g,cam,[[x+a,-2.6,0],[x+a,-2.6,2.1]],.09)});
-   S.item({x,y:-2.55,draw:(g,cam)=>drawPrism(g,cam,rect(x,-2.6,2.3,.75),2.1,2.2,'mid'),shadow:(g,cam)=>shadowPrism(g,cam,rect(x,-2.6,2.3,.75),2.1,2.2)});
+   for(const a of[-.95,.95])S.item({x:x+a,y:-2.6,draw:(g,cam)=>p2_line(g,cam,[[x+a,-2.6,0],[x+a,-2.6,1.72]],.09)});
+   S.item({x,y:-2.55,draw:(g,cam)=>drawPrism(g,cam,rect(x,-2.6,2.3,.75),1.72,1.82,'mid'),shadow:(g,cam)=>shadowPrism(g,cam,rect(x,-2.6,2.3,.75),1.72,1.82)});
    man({x,y:-1.95,wear:'lungi',pose:'bench',ph:(s.t*.5)%1},0);
    const b=S.box({x,y:-1.25,w:1.9,d:.62,h:.9,mat:'mid'});
    S.cylinder({x:x-.45,y:-1.25,r:.2,z0:.9,h:.3,mat:'ink',on:b});
@@ -157,7 +159,7 @@ shot({id:'2d',from:['p02s07'],to:['p02s08',1],draw(g,s){
   }else if(w.job=='brick'){
    for(let i=0;i<4;i++)for(let j=0;j<3-(i>1);j++)for(let k=0;k<3-((i+j)%2);k++)
     S.box({x:x-.85+i*.3,y:-1.85+j*.52,w:.26,d:.46,z0:k*.16,h:.15,mat:k==1?'ink':'mid',key:cam.depth(x-.85+i*.3,-1.85+j*.52)+k*.01});
-   man({x:x+.85,y:-1.05,wear:'lungi',hair:'cap',pose:'carry',dir:-.4},3);
+   man({x:x+.85,y:-1.05,wear:'lungi',hair:'cap',pose:'bench',ph:0,dir:-.4},3);
    S.item({x:x+.85,y:-.96,key:cam.depth(x+.85,-1.0)+.2,draw:(g,cam)=>{for(let i=0;i<2;i++)drawPrism(g,cam,rect(x+.77,-.72,.46,.26,.4),1.08+i*.14,1.2+i*.14,'ink',{edge:'#8a9da5'})}});
   }else{
    rickshaw(S,{x,y:-1.6,turn:face(1,0),driver:null});

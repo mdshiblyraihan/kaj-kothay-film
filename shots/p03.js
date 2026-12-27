@@ -98,12 +98,12 @@ shot({id:'3c',from:['p03s05'],to:['p03s06',1],draw(g,s){
 
 /* ---------- 3d: the gap ---------- */
 const P3D_CAM=()=>camera({k:50,yaw:-28*DEG,sx:960,sy:540});
-const P3D_LEFT=[[560,-240],[650,40],[640,190],[780,330],[840,520],[960,640],[980,810],[1120,930],[1190,1320]];
+const P3D_LEFT=[[670,-240],[760,40],[750,190],[880,330],[930,520],[1040,640],[1050,810],[1160,930],[1230,1320]];
 const P3D_RIGHT=[[1690,1320],[1600,1000],[1500,890],[1470,700],[1330,590],[1300,420],[1170,330],[1140,120],[1050,-240]];
 function p3_gap(){
  const base=P3D_CAM(),R=rng(351);
  const hole=[...P3D_LEFT,...P3D_RIGHT].map(([x,y])=>base.toWorld(x,y));
- const at=base.toWorld(1565,372);
+ const at=base.toWorld(1575,420);
  const rim=loose(P3_TOTAL-P3_JOBS,[[80,450],[760,450],[800,540],[905,655],[925,815],[1050,935],[1075,985],[700,985],[690,975],[80,975]],61,{seed:352,squash:1.2})
   .map(([sx,sy],i)=>{const[x,y]=base.toWorld(sx,sy),[tx,ty]=base.toWorld(1500,380);return{x,y,...look(i,71),red:true,dir:face(tx-x,ty-y)+R.range(-.45,.45),pose:i%6==1?'wait':'stand'}});
  const on=grid(P3_JOBS,PLAT.cols,-(PLAT.cols-1)*PLAT.cell/2,-(PLAT.rows-1)*PLAT.cell/2,PLAT.cell,PLAT.cell,{jitter:.14,seed:353})
@@ -131,7 +131,7 @@ shot({id:'3d',from:['p03s07'],to:['p03s08',1],draw(g,s){
  D.on.forEach((p,i)=>S.person({...p,on:plat,dir:p.dir+sway(s.t,i)}));
  D.rim.forEach((p,i)=>S.person({...p,dir:p.dir+sway(s.t,i+50)}));
  S.render(g);S.checkHeights();
- text(g,[['ফাঁকটা বিশাল',150,200]],96,208,{in:s.since('p03s07')+.3});
- text(g,[['সত্যিকারের',164,600,CORAL]],96,392,{in:s.since('p03s08',.55)});
+ text(g,[['ফাঁকটা বিশাল',116,200]],96,208,{in:s.since('p03s07')+.3});
+ text(g,[['সত্যিকারের',146,600,CORAL]],96,378,{in:s.since('p03s08',.55)});
  legend(g,'১ জন = ১ কোটি');credit(g);
 }});

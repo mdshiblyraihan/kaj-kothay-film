@@ -138,14 +138,14 @@ shot({id:'1g',from:['p01s08'],to:['p01s11',1],tail:false,draw(g,s){
 /* ---------- 1b: the same crowd, three days: today, tomorrow, the day after. One figure = 1,000 babies ---------- */
 const P1B={side:9,at:[-11,0,11],cols:20,rows:18};
 shot({id:'1b',from:['p01s02'],to:['p01s03',1],draw(g,s){
- const base=camera({k:56,yaw:-24*DEG,sx:960,sy:478,sun:[1.15,.6]});
+ const base=camera({k:52,yaw:-24*DEG,sx:905,sy:478,sun:[1.15,.6]});
  const c1=base.p(P1B.at[0],0),close=base.zoom(1.75,c1[0]+80,c1[1]-40);
  const cam=camMix(close,base,inout(prog(s.t,-.05,.85))).zoom(1+.025*s.u,960,540);
  const days=s.once('days',()=>P1B.at.map((cx,d)=>{const R=rng(61+d);
   return grid(360,P1B.cols,cx-P1B.side/2+.24,-P1B.side/2+.27,(P1B.side-.48)/(P1B.cols-1),(P1B.side-.54)/(P1B.rows-1),{jitter:.11,seed:70+d})
    .map((q,i)=>({x:q[0],y:q[1],...look(i+d*400,2),size:.68,dir:R.range(-.6,.6),fill:(q[0]-cx+P1B.side/2)/P1B.side*.75+R()*.25}))}));
  days.forEach((d,n)=>assertCount(d.length,360,'1b day '+n));
- const S=scene(cam).clearText({source:'জাতিসংঘ, World Population Prospects 2024',legend:'১ জন = ১,০০০ শিশু'}),at=[-9,s.since('p01s02',0),s.since('p01s03',0)];
+ const S=scene(cam).clearText({source:'জাতিসংঘ, World Population Prospects 2024',legend:'১ জন = ১,০০০ শিশু'}),at=[9,s.since('p01s02',0),s.since('p01s03',0)];
  S.decal((g,cam)=>{for(const cx of P1B.at)groundPoly(g,cam,rect(cx,0,P1B.side,P1B.side),{fill:PAPER,stroke:'#b3c2c9',width:3})});
  days.forEach((d,n)=>d.forEach((p,i)=>{if(at[n]>p.fill*.36)S.person({...p,dir:p.dir+sway(s.t,i,.2)})}));
  S.render(g,{shadow:.17});
@@ -173,7 +173,7 @@ shot({id:'1c',from:['p01s04'],to:['p01s04',1],draw(g,s){
  assertCount(people,robots?3:9,'1c people');assertCount(arms,robots?6:0,'1c arms');
  S.render(g);S.checkHeights();
  if(!robots)flat(g,cam,-9.6,4.1,0,g=>text(g,[['কারখানায়',190,200]],0,0,{in:s.since('p01s04',0)+.15}));
- else flat(g,cam,-7.4,3.6,0,g=>{text(g,[['কারখানায় ',120,200],['রোবট',230,600]],0,0,{in:s.since('p01s04',.36)+.1})});
+ else flat(g,cam,-7.4,3.3,0,g=>{text(g,[['কারখানায় ',116,200],['রোবট',196,600]],0,0,{in:s.since('p01s04',.36)+.1})});
  credit(g);
 }});
 
@@ -181,7 +181,7 @@ shot({id:'1c',from:['p01s04'],to:['p01s04',1],draw(g,s){
 function p1d_desks(){
  const d=[];
  for(let r=0;r<5;r++)for(let c=0;c<8;c++){const x=(c-3.5)*3.7+(r%2)*.5,y=(r-2)*3.3+.6;
-  if(Math.abs(x)<4.4&&Math.abs(y)<4.2)continue;if(x<-3.5&&y<-2.4)continue;d.push({x,y,i:r*8+c})}
+  if(Math.abs(x)<4.4&&Math.abs(y)<4.2)continue;if(x>4.5&&y>5)continue;if(x<-3.5&&y<-2.4)continue;d.push({x,y,i:r*8+c})}
  return d;
 }
 shot({id:'1d',from:['p01s05'],to:['p01s05',1],draw(g,s){
@@ -246,7 +246,7 @@ shot({id:'1f',from:['p01s07'],to:['p01s07',1],draw(g,s){
  S.person({x,y:.25,dir,pose:'push',s:x+9,red:true,v:3,var:1});
  p1f_trolley(S,x+1.12,.25,dir);
  S.render(g);S.checkHeights();
- flat(g,cam,-6.4,3.35,0,g=>{
+ flat(g,cam,-7.3,3.35,0,g=>{
   text(g,[['জিনিসপত্র',130,200]],0,-42,{in:s.since('p01s07',.12)+.1});
   text(g,[['কিনবে ',200,600],['কে?',200,600,CORAL]],620,40,{in:s.since('p01s07',.62)});
  });
