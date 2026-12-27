@@ -9,7 +9,7 @@ const key=(g,str,x,y,size,at,opt={},col=INK)=>text(g,[[str,size,600,col]],x,y,{i
 /* ---------- 7a: the whole frame is the hall; the words lie in a clearing along its rows ---------- */
 const FA={dx:.90,dy:1.32,yaw:-10*DEG};
 /* screen clearing for the words, measured along the hall's own axes */
-const FA_TEXT={cx:640,cy:590,w:1120,h:480};
+const FA_TEXT={cx:600,cy:590,w:1200,h:560};
 function faLayout(){
  for(let k=36;k>24;k-=.25){
   const cam=camera({k,yaw:FA.yaw,sx:960,sy:585});
@@ -59,7 +59,7 @@ shot({id:'7a',from:['p07s01'],to:['p07s05',1],draw(g,s){
  const shown=robots?L.all.filter(p=>L.stay.has(p)):L.all;
  assertCount(shown.length,robots?300:1000,'7a workers');
  let cam=camera({k:L.k,yaw:FA.yaw,sx:960,sy:585});
- if(close)cam=cam.zoom(1.42+.1*inout(prog(s.t,0,s.cue('p07s02'))),FA_TEXT.cx+80,FA_TEXT.cy);
+ if(close)cam=cam.zoom(1.34+.1*inout(prog(s.t,0,s.cue('p07s02'))),110,FA_TEXT.cy);
  const S=scene(cam);
  S.decal((g,c)=>{faFloor(g,c,L);
   // the seven hundred places that are now empty
@@ -72,7 +72,7 @@ shot({id:'7a',from:['p07s01'],to:['p07s05',1],draw(g,s){
  if(robots){let n=0;for(const p of L.all)if(!L.stay.has(p)&&((p.r%3+3)%3==0)&&((p.col%3+3)%3==0)&&on(p.x,p.y))arm(S,p.x,p.y+.15,s.t,hash(n++*3.1)*TAU,1.25,{turn:(hash(n)-.5)*.5})}
  S.render(g,{shadow:.17});S.checkHeights();
  // the words, lying in the clearing along the rows
- flat(g,cam,L.tx-L.hw+.5,L.ty-L.hh,0,g=>{
+ flat(g,cam,L.tx-L.hw+100/L.k,L.ty-L.hh+34/(L.k*cam.SE),0,g=>{
   if(close){
    text(g,[['এখানেই সবচেয়ে',104,200]],0,170,{in:s.since('p07s01')+.3});
    text(g,[['গভীর ',170,600],['প্রশ্নটা',170,600,CORAL]],0,356,{in:s.since('p07s01',.3)});
@@ -332,7 +332,7 @@ shot({id:'7f',from:['p07s15'],to:['p07s17',1],draw(g,s){
   const M=34;
   for(let k=0;k<M;k++){const a=pt(k/M),b=pt((k+1)/M),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
    S.item({x:mx,y:my,key:cam.depth(mx,my),
-    draw:(g,c)=>{limb(g,[c.p(...a),c.p(...b)],c.k*.24,INK);limb(g,[c.p(a[0],a[1],a[2]+.05),c.p(b[0],b[1],b[2]+.05)],c.k*.07,'#8a9da5')},
+    draw:(g,c)=>{limb(g,[c.p(...a),c.p(...b)],c.k*.22,INK)},
     shadow:(g,c)=>limb(g,[c.sh(...a),c.sh(...b)],c.k*.18,'#000')})}
   S.decal((g,c)=>{g.fillStyle=INK;const q=c.p(A[0],A[1],WH.h);g.beginPath();g.ellipse(q[0],q[1],c.k*.5,c.k*.4,0,0,TAU);g.fill()});
   labels.push({a:A0,ux,uy,len:first,w:o.w,i});
