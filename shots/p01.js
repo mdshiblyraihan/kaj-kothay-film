@@ -66,11 +66,11 @@ function ring_layout(){
  let row=0;
  for(let sy=-10;sy<H+80;sy+=33,row++)for(let sx=-40+(row%2)*20;sx<W+60;sx+=40){
   const x=sx+R.range(-12,12),y=sy+R.range(-9,9),d=q(x,y)/wob(x,y);
-  if(d<1+R.range(-.04,.22))continue;if(d>1.3&&R()<.1)continue;if(y>990&&x>1500)continue;
+  if(d<1+R.range(-.04,.22)||(x>150&&x<1780&&y>365&&y<775))continue;if(d>1.3&&R()<.1)continue;if(y>990&&x>1500)continue;
   people.push({sx:x,sy:y,d,turn:R.range(-.45,.45),v:R.int(16),col:[0,0,1,1,2,3,4][R.int(7)],var:R.int(12),size:R()<.07?.7:1,late:R(),pose:R()<.16?'wait':R()<.08?'phone':'stand'});
  }
  // a few have stepped forward on their own
- for(const[x,y]of[[215,455],[1715,700],[560,838],[1310,250],[1668,318]])people.push({sx:x,sy:y,d:.9,turn:R.range(-.2,.2),v:R.int(16),col:R.int(3),var:R.int(12),size:1,late:R(),pose:'stand'});
+ for(const[x,y]of[[250,318],[1700,800],[560,838],[1310,250],[1668,318]])people.push({sx:x,sy:y,d:.9,turn:R.range(-.2,.2),v:R.int(16),col:R.int(3),var:R.int(12),size:1,late:R(),pose:'stand'});
  return people;
 }
 shot({id:'1e',from:['p01s06'],to:['p01s06',1],draw(g,s){
@@ -139,8 +139,8 @@ shot({id:'1g',from:['p01s08'],to:['p01s11',1],tail:false,draw(g,s){
 /* ---------- 1b: the same crowd, three days: today, tomorrow, the day after. One figure = 1,000 babies ---------- */
 const P1B={side:9,at:[-11,0,11],cols:20,rows:18};
 shot({id:'1b',from:['p01s02'],to:['p01s03',1],draw(g,s){
- const base=camera({k:52,yaw:-24*DEG,sx:905,sy:478,sun:[1.15,.6]});
- const c1=base.p(P1B.at[0],0),close=base.zoom(1.75,c1[0]+80,c1[1]-40);
+ const base=camera({k:49,yaw:-24*DEG,sx:880,sy:482,sun:[1.15,.6]});
+ const c1=base.p(P1B.at[0],0),close=base.zoom(1.6,c1[0],c1[1]).pan(900-c1[0],500-c1[1]);
  const cam=camMix(close,base,inout(prog(s.t,-.05,.85))).zoom(1+.025*s.u,960,540);
  const days=s.once('days',()=>P1B.at.map((cx,d)=>{const R=rng(61+d);
   return grid(360,P1B.cols,cx-P1B.side/2+.24,-P1B.side/2+.27,(P1B.side-.48)/(P1B.cols-1),(P1B.side-.54)/(P1B.rows-1),{jitter:.11,seed:70+d})
@@ -160,8 +160,8 @@ shot({id:'1b',from:['p01s02'],to:['p01s03',1],draw(g,s){
 const P1C={xs:[...Array(9)].map((_,i)=>(i-4)*2.5),people:[1,4,7]};
 shot({id:'1c',from:['p01s04'],to:['p01s04',1],draw(g,s){
  const robots=s.since('p01s04',.36)>=0;
- const cam=robots?camera({k:96,yaw:-15*DEG,sx:965,sy:545}).zoom(1+.04*prog(s.t,s.cue('p01s04',.36),s.dur),1000,700)
-                 :camera({k:94,yaw:14*DEG,sx:960,sy:520}).zoom(1+.03*s.u,960,540);
+ const cam=robots?camera({k:87,yaw:-15*DEG,sx:965,sy:545}).zoom(1+.04*prog(s.t,s.cue('p01s04',.36),s.dur),1000,700)
+                 :camera({k:89,yaw:14*DEG,sx:960,sy:520}).zoom(1+.03*s.u,960,540);
  const S=scene(cam);
  const belt=S.box({x:0,y:0,w:25,d:.95,h:.8,mat:'pale',top:(g,c,z)=>{groundPoly(g,c,rect(0,0,25,.6),{fill:'#3f5864',z});
    for(let i=0;i<34;i++){const x=-12.5+((i*.75+s.t*.7)%25.5);groundPoly(g,c,[[x,-.29],[x,.29]],{stroke:'#637983',width:2,z,close:false})}}});

@@ -90,7 +90,7 @@ shot({id:'3c',from:['p03s05'],to:['p03s06',1],draw(g,s){
  // every word lies beside its own road
  const lay=(w,X,Y,angle,align)=>flat(g,cam,X,Y,angle,g=>text(g,[[w.word,82,600]],0,0,{align,in:s.since('p03s06',w.at)}));
  lay(P3_WAYS[0],3.0,3.7,0,'left');
- lay(P3_WAYS[1],-3.6,3.9,0,'right');
+ lay(P3_WAYS[1],-5.2,3.9,0,'right');
  lay(P3_WAYS[2],-3.0,-3.0,-90*DEG,'left');
  lay(P3_WAYS[3],-3.0,3.6,-90*DEG,'right');
  legend(g,'১ জন = ১ কোটি');credit(g);

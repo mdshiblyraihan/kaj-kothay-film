@@ -20,7 +20,7 @@ shot({id:'2a',from:['p02s01'],to:['p02s03',1],draw(g,s){
  field.forEach((p,i)=>{const red=p.out&&turn>p.late*.8;S.person({...p,red,dir:p.dir+sway(s.t,i,.13)})});
  S.render(g,{shadow:.17});
  if(!second){
-  const along=draw=>flat(g,cam,-23,-12.2,0,draw);
+  const along=draw=>flat(g,cam,-23,-13.3,0,draw);
   if(turn<-3.2){
    along(g=>{text(g,[['প্রথমে একটা ',96,200],['ভালো খবর',150,600]],0,0,{in:s.since('p02s01',0)+.3})});
   }else{
