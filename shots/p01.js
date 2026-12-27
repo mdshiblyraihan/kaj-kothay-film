@@ -66,7 +66,7 @@ function ring_layout(){
  let row=0;
  for(let sy=-10;sy<H+80;sy+=33,row++)for(let sx=-40+(row%2)*20;sx<W+60;sx+=40){
   const x=sx+R.range(-12,12),y=sy+R.range(-9,9),d=q(x,y)/wob(x,y);
-  if(d<1+R.range(-.04,.22)||(x>150&&x<1780&&y>365&&y<775))continue;if(d>1.3&&R()<.1)continue;if(y>990&&x>1500)continue;
+  if(d<1+R.range(-.04,.22)||(x>150&&x<1780&&y>365&&y<775))continue;if(d>1.3&&R()<.1)continue;if(y>925&&x>1400)continue;
   people.push({sx:x,sy:y,d,turn:R.range(-.45,.45),v:R.int(16),col:[0,0,1,1,2,3,4][R.int(7)],var:R.int(12),size:R()<.07?.7:1,late:R(),pose:R()<.16?'wait':R()<.08?'phone':'stand'});
  }
  // a few have stepped forward on their own
