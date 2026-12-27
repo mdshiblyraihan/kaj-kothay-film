@@ -145,7 +145,7 @@ function phone_crowd(){
 }
 shot({id:'9c',from:['p09s05'],to:['p09s06',1],draw(g,s){
  const crowd=s.once('c',phone_crowd);
- const cam=camera({k:61,yaw:19*DEG,sx:930,sy:690}).zoom(.97+.05*inout(s.u),960,640);
+ const cam=camera({k:61,yaw:19*DEG,sx:930,sy:710}).zoom(.97+.05*inout(s.u),960,640);
  const S=scene(cam);
  const lit=span(s.t,s.cue('p09s05',.6),s.cue('p09s05',.6)+.35);
  const ph=S.box({pts:roundRect(-PW/2,-PD/2,PW/2,PD/2,1.3),h:PH,mat:'ink',top:(g,cam,z)=>{
@@ -156,14 +156,14 @@ shot({id:'9c',from:['p09s05'],to:['p09s06',1],draw(g,s){
  if(lit>0){
   const drive=out(s.since('p09s06',.25)/1.6);
   car(S,{x:-4.0+drive*.7-.7,y:.7,z:PH,on:ph,alpha:lit});
-  trophy(S,{x:.5,y:-.5,z:PH,on:ph,alpha:lit});
-  plane(S,{x:5.3-s.t*.22,y:-.2,z:PH,h:1.6,on:ph,alpha:lit});
+  trophy(S,{x:-.3,y:-.5,z:PH,on:ph,alpha:lit});
+  plane(S,{x:5.9-s.t*.18,y:-.2,z:PH,h:1.6,on:ph,alpha:lit});
  }
  crowd.forEach((p,i)=>S.person({...p,dir:p.dir+sway(s.t,i,.07)}));
  S.render(g);S.checkHeights();
  flat(g,cam,-PW/2+.3,-PD/2-2.0,0,g=>{
-  text(g,[['ফোনে',100,150]],4,-196,{in:s.since('p09s05',.1)+.05});
-  text(g,[['সবাই সফল',190,600]],0,0,{in:s.since('p09s06')});
+  text(g,[['ফোনে',100,150]],4,-184,{in:s.since('p09s05',.1)+.05});
+  text(g,[['সবাই ',190,600],['সফল',190,600,CORAL]],0,0,{in:s.since('p09s06')});
  });
  credit(g,{pill:true});
 }});
@@ -244,7 +244,7 @@ shot({id:'9e',from:['p09s10'],to:['p09s10',1],draw(g,s){
  who.forEach(w=>S.person({x:w.x,y:w.y,dir:w.dir,s:w.s,v:w.v,col:w.col}));
  S.render(g);S.checkHeights();
  text(g,[['নিজের পথ',108,150]],1822,800,{align:'right',in:s.since('p09s10')+.15});
- text(g,[['হার না',236,600]],1824,975,{align:'right',in:s.since('p09s10',.55)});
+ text(g,[['হার না',236,600,CORAL]],1824,975,{align:'right',in:s.since('p09s10',.55)});
  credit(g);
 }});
 

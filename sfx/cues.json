@@ -254,11 +254,11 @@
       {"s":"p10s13","at":0,"snd":"paper","db":-4,"pan":-0.35},
       {"s":"p10s14","at":0,"snd":"motor","db":-5,"pan":0.35},
       {"s":"p10s14","at":0.9,"snd":"relay","db":-5,"pan":0.35},
-      {"s":"p10s16","at":0.7,"snd":"crowd_steps","db":-8,"pan":0.25}
+      {"s":"p10s16","at":0,"off":-0.9,"snd":"crowd_steps","db":-8,"pan":0.25}
     ] },
     { "shot": "10f", "cues": [
-      {"s":"p10s18","at":0.05,"snd":"paper","db":-4,"pan":-0.3},
-      {"s":"p10s18","at":0.3,"snd":"paper","db":-6,"pan":0},
+      {"s":"p10s17","at":0.15,"snd":"paper","db":-4,"pan":-0.3},
+      {"s":"p10s17","at":0.55,"snd":"paper","db":-6,"pan":0},
       {"s":"p10s19","at":0.45,"snd":"pen","db":-4,"pan":0.3},
       {"s":"p10s19","at":0.65,"snd":"pen","db":-5,"pan":0.3},
       {"s":"p10s19","at":0.85,"snd":"pen","db":-5,"pan":0.3},
@@ -280,12 +280,12 @@
       {"s":"p11s08","at":0.5,"snd":"tap","db":-6,"pan":0}
     ] },
     { "shot": "11d", "cues": [
-      {"s":"p11s10","at":0,"snd":"stone","db":-7,"pan":0},
-      {"s":"p11s10","at":0.75,"snd":"chime","db":-5,"pan":0}
+      {"s":"p11s10","at":0.7,"snd":"stone","db":-7,"pan":0},
+      {"s":"p11s10","at":1.2,"snd":"chime","db":-5,"pan":0}
     ] },
     { "shot": "11e", "cues": [
-      {"s":"p11s11","at":0,"snd":"chair","db":-4,"pan":-0.3},
-      {"s":"p11s11","at":0.3,"snd":"chair","db":-7,"pan":0.3},
+      {"s":"p11s11","at":0.55,"snd":"chair","db":-4,"pan":-0.3},
+      {"s":"p11s11","at":0.95,"snd":"chair","db":-7,"pan":0.3},
       {"s":"p11s13","at":0.55,"snd":"chime","db":-8,"pan":0}
     ] }
   ],

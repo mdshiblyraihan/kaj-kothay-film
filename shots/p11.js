@@ -26,7 +26,7 @@ shot({id:'11a',from:['p11s01'],to:['p11s02',1],draw(g,s){
  const[X,Y]=cam.toWorld(1105,1018);
  flat(g,cam,X,Y,0,g=>{
   text(g,[['পথটা',118,200]],6,-262,{in:s.since('p11s01')+.15});
-  text(g,[['কঠিন',236,600]],0,0,{in:s.since('p11s02',.12)});
+  text(g,[['কঠিন',236,600,CORAL]],0,0,{in:s.since('p11s02',.12)});
  });
  credit(g);
 }});
@@ -67,7 +67,7 @@ function tubeWell(g,s){
  H.face([[-.35,.902,0],[.35,.902,0],[.35,.902,1.1],[-.35,.902,1.1]],'#3f5864',2,{normal:[0,1,0]});
  H.face([[.75,.902,.55],[1.2,.902,.55],[1.2,.902,1.05],[.75,.902,1.05]],'#637983',2,{normal:[0,1,0]});H.add();
  S.render(g);S.checkHeights();
- flat(g,cam,...cam.toWorld(104,905),0,g=>text(g,[['নিরাপদ পানি',172,600]],0,0,{in:s.since('p11s04',.05)}));
+ flat(g,cam,...cam.toWorld(104,815),0,g=>text(g,[['নিরাপদ ',172,600],['পানি',172,600,CORAL]],0,0,{in:s.since('p11s04',.05)}));
 }
 function clinic(g,s){
  const cam=camera({k:104,yaw:-19*DEG,sx:870,sy:520}).zoom(1+.06*inout(prog(s.t,s.cue('p11s05'),s.cue('p11s06'))),900,560);
@@ -191,8 +191,8 @@ shot({id:'11d',from:['p11s09'],to:['p11s10',1],draw(g,s){
  });
  S.render(g);S.checkHeights();
  flat(g,cam,-STAIR.W/2,STAIR.D/2,0,g=>{
-  text(g,[['আজ শুধু',112,200]],-52,-170,{align:'right',in:s.since('p11s10')});
-  text(g,[['পরের ধাপটা',172,600]],-48,-4,{align:'right',in:s.since('p11s10',.2)});
+  text(g,[['আজ শুধু',112,200]],-114,-170,{align:'right',in:s.since('p11s10')});
+  text(g,[['পরের ধাপটা',172,600]],-110,-4,{align:'right',in:s.since('p11s10',.2)});
  });
  credit(g);
 }});

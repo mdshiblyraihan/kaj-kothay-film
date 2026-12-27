@@ -45,12 +45,12 @@ const ICONS=[
  // word, cue, centre, draw
  ['খাবার',0,[262,455],g=>{g.fillRect(-11,-80,22,270);const grain=(x,y,a,rx,ry)=>{g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(0,-ry-22);g.bezierCurveTo(rx*1.3,-ry*.45,rx*1.3,ry*.6,0,ry);g.bezierCurveTo(-rx*1.3,ry*.6,-rx*1.3,-ry*.45,0,-ry-22);g.fill();g.restore()};
    grain(0,-130,0,34,60);for(const y of[-25,108]){grain(-76,y,-.72,30,66);grain(76,y,.72,30,66)}}],
- ['পানি',.22,[614,715],g=>{g.beginPath();g.moveTo(0,-175);g.bezierCurveTo(55,-80,128,-5,128,55);g.arc(0,55,128,0,Math.PI);g.bezierCurveTo(-128,-5,-55,-80,0,-175);g.fill()}],
+ ['পানি',.22,[614,695],g=>{g.beginPath();g.moveTo(0,-175);g.bezierCurveTo(55,-80,128,-5,128,55);g.arc(0,55,128,0,Math.PI);g.bezierCurveTo(-128,-5,-55,-80,0,-175);g.fill()}],
  ['বিদ্যুৎ',.44,[966,455],g=>{g.lineWidth=25;g.lineCap='round';g.lineJoin='round';const L=(a,b,c,d)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()};
    L(-112,192,-22,-196);L(112,192,22,-196);L(-22,-196,22,-196);            // the tapering legs
    L(-170,-112,170,-112);L(-145,-22,145,-22);                              // two crossarms
    L(-76,44,102,150);L(76,44,-102,150);L(-76,44,76,44)},19],
- ['চিকিৎসা',.62,[1318,715],g=>{g.beginPath();g.roundRect(-52,-158,104,316,16);g.roundRect(-158,-52,316,104,16);g.fill()}],
+ ['চিকিৎসা',.62,[1318,695],g=>{g.beginPath();g.roundRect(-52,-158,104,316,16);g.roundRect(-158,-52,316,104,16);g.fill()}],
  ['যন্ত্র',.82,[1668,455],g=>{const N=8,R=184,r=118,hw=27;g.beginPath();
    for(let i=0;i<N;i++){const a=i/N*TAU,c=Math.cos(a),s=Math.sin(a),P=(d,w)=>[c*d-s*w,s*d+c*w],b=Math.asin(hw/r);
     g.arc(0,0,r,a-TAU/N+b,a-b);for(const q of[P(R,-hw),P(R,hw),P(r*Math.cos(b),hw)])g.lineTo(...q)}
@@ -70,9 +70,9 @@ shot({id:'10b',from:['p10s04'],to:['p10s05',1],draw(g,s){
    S.person({...p,x,y,dir:moving?face(-p.q[0],-p.q[1]):sway(s.t,i+j*13,.35),s:moving?d:null})});
  });
  S.render(g,{shadow:.16});
- groups.forEach(G=>text(g,[[G.word,76,600]],G.c[0],G.c[1]+290,{align:'center',in:s.since('p10s05',G.f)+.05}));
+ groups.forEach(G=>text(g,[[G.word,76,600]],G.c[0],G.c[1]+258,{align:'center',in:s.since('p10s05',G.f)+.05}));
  g.restore();
- text(g,[['প্রয়োজনের ',92,200],['কাছে থাকুন',150,600]],960,176,{align:'center',in:s.since('p10s04')+.1});
+ text(g,[['প্রয়োজনের ',92,200],['কাছে থাকুন',150,600,CORAL]],960,182,{align:'center',in:s.since('p10s04')+.1});
  credit(g);
 }});
 
@@ -128,7 +128,7 @@ shot({id:'10c',from:['p10s06'],to:['p10s06',1],draw(g,s){
  {const[x,y]=along(-.9,1.9);put({x,y,v:12,col:1,pose:'wait',var:2,dir:face(.6,1),hair:'helmet'})}
  assertCount(n,13,'10c workers');
  S.render(g);S.checkHeights();
- const[X,Y]=base.pan(-150*inout(s.u),52*inout(s.u)).toWorld(128,440);
+ const[X,Y]=base.pan(-150*inout(s.u),52*inout(s.u)).toWorld(200,440);
  flat(g,cam,X,Y,LA,g=>{
   text(g,[['জ্বালানি খাতে ২০২৫-এ',72,200]],6,-182,{in:s.since('p10s06',.08)});
   const a=[['১৩ লাখ ',176,600]];
@@ -174,7 +174,7 @@ shot({id:'10d',from:['p10s07'],to:['p10s10',1],draw(g,s){
  const there=s.t>t1+.1;
  S.person({...w,v:1,col:0,pose:there?'point':'stand'});
  S.render(g);S.checkHeights();
- text(g,[['২',330,600]],96,300,{in:s.since('p10s07')+.12});
+ text(g,[['২',330,600]],96,314,{in:s.since('p10s07')+.12});
  flat(g,cam,-6.9,6.35,0,g=>{
   text(g,[['এআইকে',112,200]],6,-196,{in:s.since('p10s08')});
   text(g,[['যাচাই করুন',186,600]],0,0,{in:s.since('p10s09')});
@@ -259,9 +259,9 @@ shot({id:'10e',from:['p10s11'],to:['p10s16',1],draw(g,s){
  word('চালু মেশিন',-1.05,2.05,s.since('p10s14'));
  word('সমাধান',3.55,1.75,s.since('p10s15'));
  text(g,[['৩',290,600]],92,292,{in:s.since('p10s11')+.05});
- flat(g,cam,-2.6,-3.55,0,g=>{
+ flat(g,cam,-2.6,-3.05,0,g=>{
   text(g,[['মুখে না,',110,200]],6,-190,{in:s.since('p10s16')});
-  text(g,[['কাজ দেখান',180,600]],0,0,{in:s.since('p10s16',.22)});
+  text(g,[['কাজ দেখান',180,600,CORAL]],0,0,{in:s.since('p10s16',.22)});
  });
  credit(g);
 }});
@@ -325,7 +325,7 @@ shot({id:'10f',from:['p10s17'],to:['p10s20',1],draw(g,s){
  flat(g,cam,LX-LW/2+.42,LY-LD/2+.95,0,g=>text(g,[['যা বারবার চায়',62,600]],0,0,{in:s.since('p10s19')}));
  flat(g,cam,6.25,-3.2,0,g=>{
   text(g,[['আজই:',100,200]],6,-150,{in:s.since('p10s17')+.1});
-  text(g,[['৩০টা বিজ্ঞাপন',124,600]],0,0,{in:s.since('p10s17')+.45});
+  text(g,[['৩০টা ',124,600,CORAL],['বিজ্ঞাপন',124,600]],0,0,{in:s.since('p10s17')+.45});
  });
  credit(g);
 }});
