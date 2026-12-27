@@ -203,7 +203,7 @@ shot({id:'11d',from:['p11s09'],to:['p11s10',1],draw(g,s){
 }});
 
 /* ---------- 11e: the chair is no longer alone; end card ---------- */
-const RING=[[962,268],[1446,394],[1684,668],[1592,990],[322,990],[232,668]];
+const RING=[[962,268],[1446,394],[1684,668],[1500,980],[420,980],[232,668]];
 shot({id:'11e',from:['p11s11'],to:['p11s13',1,5],tail:true,draw(g,s){
  const sun=[lerp(.72,.6,inout(prog(s.t,0,s.dur))),lerp(.36,.3,inout(prog(s.t,0,s.dur)))];
  const cam=camera({k:54,sun});

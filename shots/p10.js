@@ -241,8 +241,9 @@ shot({id:'10e',from:['p10s11'],to:['p10s16',1],draw(g,s){
  S.person({x:-1.75,y:1.15,v:6,col:0,dir:s.since('p10s14')>0?.3:Math.PI,pose:s.since('p10s16')>0?'point':'stand'});
  // people come to see it run
  const go=s.cue('p10s16',.05);
- [[[-4.6,2.6],[-2.75,1.55]],[[-3.8,3.9],[-2.35,2.75]],[[-5.3,1.3],[-3.45,.95]],[[4.6,3.4],[2.75,1.95]],[[3.2,4.3],[2.0,2.85]],[[-6.4,2.9],[-4.3,1.9]]].forEach(([a,b],i)=>{
-  const w=walk([a,b],s.t,go+i*.09-1.0,go+i*.09+.8,{startFace:face(b[0]-a[0],b[1]-a[1]),face:face(.4-b[0],-b[1])});
+ // they come up from below the frame, so nobody walks over a label
+ [[-2.75,1.55,0],[-2.35,2.75,0],[-3.45,.95,0],[2.75,1.95,-.7],[2.0,2.85,-.7],[-4.3,1.9,.9]].forEach(([x,y,dx],i)=>{
+  const a=[x+dx,y+4.4],w=walk([a,[x,y]],s.t,go+i*.09-1.2,go+i*.09+.9,{startFace:face(x-a[0],y-a[1]),face:face(.4-x,-y)});
   S.person({...w,...look(i,41)});
  });
  S.render(g);S.checkHeights();
@@ -297,7 +298,7 @@ shot({id:'10f',from:['p10s17'],to:['p10s20',1],draw(g,s){
   if(s.t>1.6)assertCount(n,30,'10f ads');
  });
  // the list
- const slide=out((s.since('p10s19')+.45)/.55),LX=8.55+(1-slide)*9,LY=1.6,LW=6.3,LD=6.4;
+ const slide=out((s.since('p10s19')+.45)/.55),LX=8.55+(1-slide)*14,LY=1.6,LW=6.3,LD=6.4;
  const write=[shown,Math.round(9*count),Math.round(6*count)];
  S.decal((g,cam)=>{
   groundPoly(g,cam,rect(LX+.16,LY+.12,LW,LD),{fill:'#1c4052',alpha:.17});
