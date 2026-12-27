@@ -179,36 +179,43 @@ shot({id:'1c',from:['p01s04'],to:['p01s04',1],draw(g,s){
  credit(g);
 }});
 
-/* ---------- 1d: an office floor wired to one huge chip ---------- */
-function p1d_desks(){
- const d=[];
- for(let r=0;r<5;r++)for(let c=0;c<8;c++){const x=(c-3.5)*3.7+(r%2)*.5,y=(r-2)*3.3+.6;
-  if(Math.abs(x)<4.4&&Math.abs(y)<4.2)continue;if(x>4.5&&y>5)continue;if(x<-3.5&&y<-2.4)continue;d.push({x,y,i:r*8+c})}
- return d;
+/* ---------- 1d: eighteen desks, one clean trace each, into one chip ---------- */
+/* every trace is straight, or straight - 45 degrees - straight; ordered so that none can cross */
+function p1d_wires(){
+ const out=[],A=3.2;
+ const rows=[-4,-2.4,-.8,.8,2.4,4];                      // inner and outer columns take alternate rows
+ for(const s of[-1,1])rows.forEach((y,i)=>{
+  const x=s*(i%2?10.7:6.5),pin=(i-2.5)*.8,dy=y-pin,bx=s*(A+.55);
+  out.push({x,y,i:out.length,path:[[s*A,pin],[bx,pin],[bx+s*Math.abs(dy),y],[x-s*.98,y]]});
+ });
+ for(const x of[-2.4,0,2.4])out.push({x,y:-6.7,i:out.length,path:[[x*.8,-A],[x*.8,-3.8],[x,-3.8-Math.abs(x*.2)],[x,-6.05]]});
+ for(const x of[-2.4,0,2.4])out.push({x,y:6.7,i:out.length,path:[[x*.8,A],[x*.8,3.8],[x,3.8+Math.abs(x*.2)],[x,5.55]]});
+ return out;
 }
 shot({id:'1d',from:['p01s05'],to:['p01s05',1],draw(g,s){
- const cam=camera({k:72,el:60*DEG,sx:960,sy:560}).zoom(1+.07*inout(s.u),960,560);
- const desks=s.once('desks',p1d_desks),lit=s.since('p01s05',.45);
+ const cam=camera({k:72,el:60*DEG,sx:960,sy:560}).zoom(1+.05*inout(s.u),960,560);
+ const desks=s.once('desks',p1d_wires),lit=s.since('p01s05',.45);
  const S=scene(cam);
  S.decal((g,cam)=>desks.forEach((d,n)=>{
-  const hx=clamp(d.x,-2,2),hy=clamp(d.y,-2,2),side=Math.abs(d.x)/1.2>Math.abs(d.y);
-  const a=side?[Math.sign(d.x)*2.7,hy*.8]:[hx*.8,Math.sign(d.y)*2.7];
-  const path=side?[a,[(a[0]+d.x)/2,a[1]],[(a[0]+d.x)/2,d.y+.15],[d.x,d.y+.15]]:[a,[a[0],(a[1]+d.y)/2],[d.x,(a[1]+d.y)/2],[d.x,d.y]];
-  groundPoly(g,cam,path,{stroke:'#b3c2c9',width:4,close:false});
+  const path=d.path,dot=(q,r,col)=>{const[px,py]=cam.p(...q);g.fillStyle=col;g.beginPath();g.arc(px,py,r,0,TAU);g.fill()};
+  groundPoly(g,cam,path,{stroke:'#b3c2c9',width:5,close:false});dot(path[path.length-1],8,'#b3c2c9');
   const u=prog(lit,hash(n)*.25,hash(n)*.25+.55);
   if(u>0){const L=pathLength(path),q=[path[0]];let left=L*u;for(let i=1;i<path.length;i++){const l=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);
      if(left>=l){q.push(path[i]);left-=l}else{q.push(pathAt([path[i-1],path[i]],left).slice(0,2));break}}
-   groundPoly(g,cam,q,{stroke:INK,width:5,close:false});const[px,py]=cam.p(...q[q.length-1]);g.fillStyle=INK;g.beginPath();g.arc(px,py,7,0,TAU);g.fill()}
+   groundPoly(g,cam,q,{stroke:INK,width:5,close:false});dot(q[q.length-1],9,INK)}
  }));
- chip(S,{x:0,y:0,size:5.2,h:.5});
+ chip(S,{x:0,y:0,size:6.4,h:.5});
  desks.forEach((d,n)=>{
   const[x,y]=desk(S,{x:d.x,y:d.y+.1,w:1.5,d:.72,screen:true}).seat;
   chair(S,{x,y,scale:.66,turn:0,sitter:true});
   S.person({x,y,...look(d.i,33),pose:'sitchair',dir:sway(s.t,n,.08)});
  });
  S.render(g);S.checkHeights();
- flat(g,cam,0,0,0,g=>text(g,[['এআই',126,600,PAPER]],0,40,{align:'center',in:s.since('p01s05',.25)}),.58);
- text(g,[['অফিসে',176,200]],100,218,{in:s.since('p01s05',0)+.25});
+ // the word sits in the middle of the die, with room all round
+ const word=[['এআই',104,600,PAPER]];
+ const off=s.once('off',()=>{setFont(MEASURE,104,600);const m=MEASURE.measureText('এআই');return(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2});
+ flat(g,cam,0,0,0,g=>text(g,word,0,off,{align:'center',in:s.since('p01s05',.25)}),.57);
+ text(g,[['অফিসে',150,200]],96,196,{in:s.since('p01s05',0)+.25});
  credit(g);
 }});
 

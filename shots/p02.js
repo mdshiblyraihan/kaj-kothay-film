@@ -22,7 +22,7 @@ shot({id:'2a',from:['p02s01'],to:['p02s03',1],draw(g,s){
   if(second){const[px,py]=cam.p(p.x,p.y);if(py>985&&py<1200&&(px<660||px>1560))return}S.person({...p,red,dir:p.dir+sway(s.t,i,.13)})});
  S.render(g,{shadow:.17});
  if(!second){
-  const along=draw=>flat(g,cam,-23,-13.3,0,draw);
+  const along=draw=>flat(g,cam,-23,-14.8,0,draw);
   if(turn<-3.2){
    along(g=>{text(g,[['প্রথমে একটা ',96,200],['ভালো খবর',150,600]],0,0,{in:s.since('p02s01',0)+.3})});
   }else{
@@ -125,14 +125,14 @@ function p2_line(g,cam,pts,w,col=INK,close=false){g.strokeStyle=col;g.lineWidth=
 const P2_WORK=[   // x, the label on the empty paper
  {x:-7.6,job:'tea'},{x:-3.8,job:'sew',word:'নিয়োগপত্র',at:.3},{x:0,job:'veg',word:'ছুটি',at:.52},{x:3.8,job:'brick',word:'পেনশন',at:.7},{x:7.6,job:'rick'}];
 shot({id:'2d',from:['p02s07'],to:['p02s08',1],draw(g,s){
- const base=camera({k:88,yaw:28*DEG,sx:1090,sy:505});
+ const base=camera({k:84,yaw:28*DEG,sx:1090,sy:562});
  const push=inout(prog(s.t,s.cue('p02s08',-.0,-.4),s.cue('p02s08',.2)));
  const cam=base.zoom(1+.015*s.u+.025*push,1180,330);
  const S=scene(cam);
  S.decal((g,cam)=>{
   groundPoly(g,cam,rect(0,3.25,60,2.3),{fill:'#d5dfe3'});
   groundPoly(g,cam,[[-30,3.25],[30,3.25]],{stroke:PAPER,width:5,dash:[36,30],close:false});
-  for(const w of P2_WORK){const q=rect(w.x,.55,2.9,1.55);groundPoly(g,cam,q,{fill:PAPER});groundPoly(g,cam,q,{stroke:CORAL,width:5,dash:[18,11]})}
+  for(const w of P2_WORK){if(!w.word)continue;const q=rect(w.x,.55,3.3,1.7);groundPoly(g,cam,q,{fill:PAPER});groundPoly(g,cam,q,{stroke:CORAL,width:5,dash:[18,11]})}
  });
  const man=(o,i)=>S.person({...look(i,63),...o,dir:(o.dir||0)+sway(s.t,i,.07)});
  for(const w of P2_WORK){
@@ -172,10 +172,10 @@ shot({id:'2d',from:['p02s07'],to:['p02s08',1],draw(g,s){
  // one rickshaw passing on the road
  rickshaw(S,{x:-11+s.t*1.5,y:3.75,turn:face(1,0),s:s.t*1.5,driver:{v:5,col:1,wear:'lungi'}});
  S.render(g);S.checkHeights();
- for(const w of P2_WORK)if(w.word)flat(g,cam,w.x,1.08,0,g=>text(g,[[w.word,60,500]],0,0,{align:'center',in:s.since('p02s08',w.at)}));
- flat(g,cam,-9.6,6.05,0,g=>{
-  text(g,[['২০০ কোটির বেশি',136,600,CORAL]],0,0,{in:s.since('p02s07',.62)});
-  text(g,[['অনানুষ্ঠানিক কাজ',104,200]],4,140,{in:s.since('p02s07',.8)});
+ for(const w of P2_WORK)if(w.word)flat(g,cam,w.x,1.08,0,g=>text(g,[[w.word,50,500]],0,0,{align:'center',in:s.since('p02s08',w.at)}));
+ flat(g,cam,-8.55,5.5,0,g=>{
+  text(g,[['২০০ কোটির বেশি',116,600,CORAL]],0,0,{in:s.since('p02s07',.62)});
+  text(g,[['অনানুষ্ঠানিক কাজ',90,200]],4,118,{in:s.since('p02s07',.8)});
  });
  source(g,'আন্তর্জাতিক শ্রম সংস্থা (ILO), জানুয়ারি ২০২৬');credit(g);
 }});

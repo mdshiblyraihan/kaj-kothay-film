@@ -71,7 +71,7 @@ shot({id:'3c',from:['p03s05'],to:['p03s06',1],draw(g,s){
  const cam=camera({k:54,yaw:45*DEG,sx:960,sy:585}).zoom(1+.05*inout(s.u),960,585);
  const groups=s.once('g',p3_cross);
  assertCount(groups.reduce((a,q)=>a+q.length,0),P3_TOTAL-P3_JOBS,'3c the rest');
- const S=scene(cam).clearText({legend:'১ জন = ১ কোটি',strict:true}),h=P3_ROAD/2;
+ const S=scene(cam).clearText({strict:true}),h=P3_ROAD/2;
  S.decal((g,cam)=>{
   for(const r of[rect(0,0,60,P3_ROAD),rect(0,0,P3_ROAD,60)])groundPoly(g,cam,r,{fill:'#d5dfe3'});
   for(const{d:[dx,dy]}of P3_WAYS){
@@ -93,13 +93,13 @@ shot({id:'3c',from:['p03s05'],to:['p03s06',1],draw(g,s){
  lay(P3_WAYS[1],-5.2,3.9,0,'right');
  lay(P3_WAYS[2],-3.0,-3.0,-90*DEG,'left');
  lay(P3_WAYS[3],-3.0,3.6,-90*DEG,'right');
- legend(g,'১ জন = ১ কোটি');credit(g);
+ text(g,[['১ জন = ১ কোটি',30,500,SUB]],960,104,{align:'center'});credit(g);
 }});
 
 /* ---------- 3d: the gap ---------- */
 const P3D_CAM=()=>camera({k:50,yaw:-28*DEG,sx:960,sy:540});
-const P3D_LEFT=[[670,-240],[760,40],[750,190],[880,330],[930,520],[1040,640],[1050,810],[1160,930],[1230,1320]];
-const P3D_RIGHT=[[1690,1320],[1600,1000],[1500,890],[1470,700],[1330,590],[1300,420],[1170,330],[1140,120],[1050,-240]];
+const P3D_LEFT=[[760,-240],[850,40],[850,190],[935,330],[950,520],[1040,640],[1050,810],[1105,930],[1140,1320]];
+const P3D_RIGHT=[[1530,1320],[1500,1000],[1440,890],[1430,700],[1330,590],[1300,420],[1200,330],[1180,120],[1120,-240]];
 function p3_gap(){
  const base=P3D_CAM(),R=rng(351);
  const hole=[...P3D_LEFT,...P3D_RIGHT].map(([x,y])=>base.toWorld(x,y));
