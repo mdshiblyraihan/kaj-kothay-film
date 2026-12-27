@@ -15,7 +15,7 @@ function stair_cast(){
  for(let i=1;i<ROWS;i++)for(let j=0;j<per[i];j++){const u=(j+.5)/per[i];slots.push({i,x:-AW/2+.55+u*(AW-1.1)+R.range(-.14,.14),y:(STAIR.strip(i)[0]+STAIR.strip(i)[1])/2+R.range(-.34,.3)})}
  const on=ink.slice().sort((p,q)=>p.row-q.row||p.c-q.c).map((p,n)=>{const s=slots[n],h=Math.PI+((n*37)%11-5)*.11;
   return{x:s.x,y:s.y,strip:s.i,v:p.v,col:p.col,var:n,dir:(n%4==0?.5-(n%3)*.4:h)-30*DEG,
-   pose:n%9==4?'raise':n%11==3?'phone':'stand',s:n%5==2?.12+(n%3)*.3:null}});
+   pose:n%9==4?'raise':n%11==3?'phone':'stand'}});
  const wait=[[-3.9,1.3],[-2.95,2.05],[-2.2,1.15],[-1.45,2.5],[-.75,1.2],[-3.4,3.0],[.15,2.0],[-1.95,3.7],[.95,1.15],[-.35,3.35],[1.5,2.7],[-4.6,2.5]];
  const near=red.filter(p=>p.sx<1200).sort((p,q)=>(q.sx+q.sy*.8)-(p.sx+p.sy*.8)).slice(0,12);
  const waiting=near.map((p,n)=>({x:wait[n][0]-.2,y:AD/2+wait[n][1]-.1,v:[0,9,3,11,6,13,4,8,5,2,10,1][n],col:0,red:true,var:n,dir:Math.PI+R.range(-.5,.5)-30*DEG}));
@@ -40,7 +40,7 @@ shot({id:'4d',from:['p04s12'],to:['p04s13',1],draw(g,s){
    const[px,py]=cam.p(x,y+f*(hash(i+3)*1.6),up),r=(5+hash(i+7)*13)*(1-f);g.fillStyle=i%3?'#bccad0':PAPER;g.save();g.translate(px,py);g.rotate(f*6*(hash(i)-.5));g.fillRect(-r,-r*.6,r*2,r*1.2);g.restore()}}
  // the words lie along the edge of the steps
  flat(g,cam,-STAIR.W/2,STAIR.D/2,0,g=>{
-  text(g,[['হারিয়ে যাচ্ছে',112,200]],-52,-170,{align:'right',in:s.since('p04s13',0)+.05});
+  text(g,[['হারিয়ে যাচ্ছে',112,200]],-52,-170,{align:'right'});     // there from the first frame
   text(g,[['প্রথম ধাপটা',172,600,CORAL]],-48,-4,{align:'right',in:s.t-drop-.1});
  });
  source(g,'Stanford, আগস্ট ২০২৬ (যুক্তরাষ্ট্রের তথ্য)');credit(g);

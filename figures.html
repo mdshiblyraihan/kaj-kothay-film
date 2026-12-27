@@ -9,17 +9,41 @@
 <script src="lib/world.js"></script>
 <script src="lib/sets.js"></script>
 <script src="lib/type.js"></script>
+<script src="lib/crowd.js"></script>
+<script src="lib/objects.js"></script>
 <script>
 const C=document.getElementById('c'),G=C.getContext('2d');
 const DIRS=[0,.785,1.571,2.356,3.14,-2.356,-1.571,-.785];
 function start(){G.setTransform(1,0,0,1,0,0);G.fillStyle=GROUND;G.fillRect(0,0,W,H)}
 const label=(t,x,y)=>text(G,[[t,30,500,SUB]],x,y);
+function objectPage(){
+ start();const cam=camera({k:66}),S=scene(cam);
+ const at=(px,py)=>{const[x,y]=cam.toWorld(px,py);return{x,y}};
+ const d=desk(S,{...at(150,200),turn:-.5,screen:true});
+ S.person({x:d.seat[0],y:d.seat[1],dir:-.5,v:2,col:1,pose:'sitchair'});chair(S,{x:d.seat[0],y:d.seat[1],scale:.66,turn:-.5,sitter:true});
+ robotArm(S,{...at(430,230),turn:-1.2});
+ chip(S,{...at(700,190),size:1.6,traces:[[[at(700,190).x+.8,at(700,190).y],[at(820,190).x,at(820,190).y],[at(870,130).x,at(870,130).y]],[[at(700,190).x-.8,at(700,190).y],[at(590,190).x,at(590,190).y],[at(560,250).x,at(560,250).y]]],signal:1});
+ factory(S,{...at(1110,250),w:4.2,d:2.6,turn:-.35});
+ apartment(S,{...at(1500,330),floors:5,turn:-.45});apartment(S,{...at(1760,300),floors:3.5,turn:.3,w:2,bays:2});
+ pallet(S,{...at(170,480),count:11,turn:-.4});
+ sheet(S,{...at(400,480),w:2,d:2.4,turn:-.2,title:'নিয়োগপত্র'});sheet(S,{...at(580,480),w:1.8,d:2.2,dashed:true,title:'পেনশন'});
+ rickshaw(S,{...at(800,500),turn:-1.3,passenger:{v:4,col:3}});rickshaw(S,{...at(1010,500),turn:.3});
+ boat(S,{...at(1280,520),turn:-1.0});tree(S,{...at(1480,560),seed:3});tree(S,{...at(1580,610),seed:5,scale:.8});
+ pylon(S,{...at(1780,720),h:6,turn:.3});
+ door(S,{...at(160,850),turn:-.4,open:.45});barrier(S,{...at(450,850),turn:-.3});
+ const wall=S.box({...at(800,830),w:1.6,d:1,h:2.2,mat:'pale'});const w0=at(800,830);
+ const L=ladder(S,{x:w0.x,y:w0.y+1.05,h:2.2,run:.55});S.person({...L.at(.55),pose:'climb',ph:.2,v:0,col:1,hair:'helmet'});
+ const w1=at(1100,830);S.box({...w1,w:1,d:1.6,h:2.2,mat:'pale'});const L2=ladder(S,{x:w1.x+1.05,y:w1.y,h:2.2,run:.55,turn:-Math.PI/2});S.person({...L2.at(.7),pose:'climb',ph:.7,v:1,col:0});
+ cart(S,{...at(1420,860),dir:-1.2,load:4});
+ for(let i=0;i<5;i++)S.person({...at(560+i*330,1000),v:i*3,col:i%3,dir:i*.6-1});
+ S.render(G);label('object kit',24,50);return C.toDataURL('image/png');
+}
 function place(S,cam,px,py,P){
  const[x,y]=cam.toWorld(px,py);const p={x,y,...P};
  if(P.pose=='sitchair')chair(S,{x,y,scale:.66,turn:P.dir,sitter:true});
  if(P.pose=='bench')table(S,{x:x-Math.sin(P.dir)*.62,y:y+Math.cos(P.dir)*.62,rot:P.dir,h:.9,w:1,d:.5});
  if(P.pose=='push')cart(S,{x:x-Math.sin(P.dir)*1.08,y:y+Math.cos(P.dir)*1.08,dir:P.dir,load:5});
- if(P.pose=='climb'){ladder(S,{x:x-Math.sin(P.dir)*.45,y:y+Math.cos(P.dir)*.45,h:2.1,run:.05,turn:P.dir});p.z=.25}
+ if(P.pose=='climb'){const L=ladder(S,{x:x-Math.sin(P.dir)*.55,y:y+Math.cos(P.dir)*.55,h:2.1,run:.45,turn:P.dir+Math.PI});Object.assign(p,L.at(.25))}
  S.person(p);
 }
 function posePage(rows){
@@ -53,7 +77,7 @@ const PAGES_=[
  ()=>posePage([{name:'walk cycle, to the right',walk:true,dir:-Math.PI/2},{name:'walk cycle, toward us',walk:true,dir:0},{name:'walk cycle, away 3/4',walk:true,dir:2.4},{name:'carry sheet',pose:'carry'}]),
  ()=>posePage([{name:'push cart',pose:'push'},{name:'work at bench',pose:'bench'},{name:'climb ladder',pose:'climb'},{name:'point',pose:'point'}]),
  ()=>posePage([{name:'raise',pose:'raise'},{name:'phone',pose:'phone'},{name:'hands on hips',pose:'hips'},{name:'carry, walking',pose:'carry',walk:true,dir:-1.2}]),
- ()=>variantPage(false),()=>variantPage(true),sizePage];
+ ()=>variantPage(false),()=>variantPage(true),sizePage,objectPage];
 window.page=i=>PAGES_[i]();window.__pages=PAGES_.length;
 document.fonts.load("500 30px 'Anek Bangla'",'কা a').then(()=>{window.__done=true;window.page(+new URLSearchParams(location.search).get('p')||0)});
 </script>

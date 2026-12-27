@@ -40,7 +40,7 @@ shot({id:'8b',from:['p08s03'],to:['p08s04',1],draw(g,s){
   text(g,[['৮৭ লাখ কাজ',150,600]],0,180,{in:s.since('p08s03',.4)});
  });
  text(g,[['ফারাক ',90,200],['৫৩ লাখ',150,600,CORAL]],1824,230,{align:'right',in:s.since('p08s04')});
- legend(g,'১ জন = ১ লাখ'); source(g,'World Bank, মার্চ ২০২৬',{pill:true}); credit(g,{pill:true});
+ legend(g,'১ জন = ১ লাখ'); source(g,'World Bank, মার্চ ২০২৬'); credit(g);
 }});
 ```
 
@@ -66,13 +66,36 @@ All cast the same sun shadow and sort correctly.
 - `S.box({x,y,w,d,h,rot,z0,mat,top(g,cam,z),on})` or `{pts:[[x,y]...]}` any footprint; returns a handle for `on:`. mats: white, ink, mid, pale, coral. `S.cylinder({x,y,r,h})`.
 - `S.rope([[x,y,z],...],{sag,width,color})`. `S.item({x,y,draw(g,cam),shadow(g,cam),key})` for anything else: use `drawPrism(g,cam,pts,z0,z1,mat)` and `shadowPrism(g,cam,pts,z0,z1)` inside.
 - `S.decal((g,cam)=>groundPoly(g,cam,pts,{fill,stroke,width,dash}))` paint on the floor. `rect()`, `circlePts()`.
-- `chair(S,{x,y,scale,turn,sitter})` (sitting person: `scale:.66,sitter:true`, same x,y, turn = dir). `stairs(S,{first,outline})` + `STAIR.cam()` for 11d (see shots/p04.js). `ladder(S,{x,y,h,run,turn})`, `table(S,{x,y,w,d,h,rot})`, `cart(S,{x,y,dir,load})`. Cart is 1.08 m ahead of its pusher; bench .62 m.
+- `chair(S,{x,y,scale,turn,sitter})` (sitting person: `scale:.66,sitter:true`, same x,y, turn = dir). `stairs(S,{first,outline})` + `STAIR.cam()` for 11d (see shots/p04.js). `ladder` (below), `table(S,{x,y,w,d,h,rot})`, `cart(S,{x,y,dir,load})`. Cart is 1.08 m ahead of its pusher; bench .62 m.
 - Flat scenery without people (roofs, phone, wheel): decals, boxes, custom items.
+
+## Object kit (`lib/objects.js`) : use these before drawing your own
+All take `{x,y,turn=0,scale=1,on}` (metres; `on` = box handle), share the sun and shading, sort against people.
+```js
+desk(S,{x,y,turn,w,d,h,screen:true})      // turn = heading of the user; returns .seat [x,y] for that person (+ chair(..,sitter:true))
+robotArm(S,{x,y,turn,a1:.5,a2:1.9,grip,mat})   // animate a1/a2/grip from s.t ; returns .tip [x,y,z]
+chip(S,{x,y,size,h,traces:[[[x,y],...]],signal:s.t})
+factory(S,{x,y,w,d,h,teeth,rise,chimneys,turn})
+apartment(S,{x,y,w,d,floors:6.5,floorH,bays,turn})   // floors may be fractional while rising
+pallet(S,{x,y,count,cols,rows,box:[.46,.46,.34],base})   // exactly count cartons
+sheet(S,{x,y,z,w,d,turn,title:'ছুটি',size:34,lines,dashed})
+rickshaw(S,{x,y,turn:face(dx,dy),s:metres,driver:{v,col},passenger:{v,col}})
+boat(S,{x,y,turn,shelter,oar})   tree(S,{x,y,scale,seed})
+pylon(S,{x,y,h,turn})            // returns .wireAt (six [x,y,z]) for S.rope
+door(S,{x,y,w,h,open,panel,turn})   barrier(S,{x,y,len,turn})
+const L=ladder(S,{x,y,h,run,turn}); S.person({...L.at(.6),pose:'climb',ph})   // turn = faces out from the object
+```
+Own shapes: `const M=model(S,{x,y,turn}); M.box(x0,x1,y0,y1,z0,z1,'mid'); M.extrude(profile,'x',a,b,mat); M.cyl(x,y,r,z0,z1); M.bar(a,b,width); M.face(pts,fill,layer,{normal}); M.add();`
+`figures.html` page 8 (`gh workflow run stills.yml -f at=figures`) shows the kit.
+
+## Text areas
+No pill behind source/credit. Call `S.clearText({source:'...',legend:'...'})` before adding filler people; `strict:true` for counted crowds (lay them out clear).
+Needs from the engine: add a line in `docs/engine-requests.md`.
 
 ## Type (`lib/type.js`)
 `text(g, [[str,size,weight,colour,stretch]...], x, baseline, {align,gap,in,alpha})`: `in` = `s.since(...)`, whole-line fade and rise. Lead 100-250 weight, key 500-600 and 1.5-2.5x bigger; size >= 26 (asserted). Bangla digits (`BN(360)`). One coral word at most.
 `flat(g,cam,X,Y,angle,g=>text(...))` lays type on the floor (angle 0 along world X). Keep it off people: clear the crowd there.
-`source(g,'...')` bottom left, `credit(g)` bottom right in every shot (`{pill:true}` over a crowd), `legend(g,'১ জন = ১ কোটি')` top right.
+`source(g,'...')` bottom left, `credit(g)` bottom right in every shot, `legend(g,'১ জন = ১ কোটি')` top right.
 
 ## Speed
 Sprites are cached below 72 px-per-metre; up to ~4000 small people per frame is fine (about 1 s/frame). Keep `mask()` and layouts inside `s.once`.
