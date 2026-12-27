@@ -88,7 +88,7 @@ function clinic(g,s){
  [[-1.5,.75],[-1.15,1.6],[-1.5,2.45],[-1.05,3.3],[-1.55,4.1]].forEach(([x,y],i)=>S.person({x,y,v:[4,7,0,10,3][i],col:i%3,size:i==3?.68:1,pose:i%2?'wait':'stand',var:i,dir:face(-.15,-1)+sway(s.t,i,.14)}));
  tree(S,{x:-6.4,y:.2,scale:1.05,seed:2});tree(S,{x:4.9,y:-1.9,scale:1.2,seed:7});
  S.render(g);S.checkHeights();
- flat(g,cam,...cam.toWorld(1130,1030),0,g=>text(g,[['চিকিৎসা',196,600]],0,0,{in:s.since('p11s05',.05)}));
+ flat(g,cam,...cam.toWorld(1130,960),0,g=>text(g,[['চিকিৎসা',196,600]],0,0,{in:s.since('p11s05',.05)}));
 }
 function lathe(S,x,y,t,i){
  const M=model(S,{x,y});
@@ -118,7 +118,7 @@ function oldHall(g,s){
  Wl.add();
  // stock and drums on the floor
  [[5.9,-.95],[6.55,-1.3],[6.35,-.45]].forEach(([x,y])=>{S.cylinder({x,y,r:.34,h:.8,mat:'mid'});S.cylinder({x,y,r:.36,h:.08,z0:.8,mat:'ink'})});
- pallet(S,{x:-5.6,y:1.5,count:8,box:[.55,.55,.42]});
+
  const xs=[-3.9,0,3.9];
  xs.forEach((x,i)=>{
   lathe(S,x,0,s.t,i);
@@ -134,7 +134,7 @@ function oldHall(g,s){
  const w=walk([[4.3,2.05],[1.0,2.2]],s.t,s.cue('p11s06'),s.dur+.6,{});
  S.person({...w,v:5,col:1,pose:'carry',bag:'none'});
  S.render(g);S.checkHeights();
- flat(g,cam,...cam.toWorld(96,850),0,g=>text(g,[['পুরোনো যন্ত্র',170,600]],0,0,{in:s.since('p11s06',.05)}));
+ flat(g,cam,...cam.toWorld(96,785),0,g=>text(g,[['পুরোনো যন্ত্র',170,600]],0,0,{in:s.since('p11s06',.05)}));
 }
 shot({id:'11b',from:['p11s03'],to:['p11s06',1],draw(g,s){
  if(s.since('p11s06',-.08)>=0)oldHall(g,s);else if(s.since('p11s05',-.08)>=0)clinic(g,s);else tubeWell(g,s);
