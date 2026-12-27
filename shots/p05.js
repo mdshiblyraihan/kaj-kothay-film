@@ -376,7 +376,7 @@ shot({id:'5b5',from:['p05s07',.34],to:['p05s07',1],draw(g,s){
  S.decal((g,c)=>{groundPoly(g,c,rect(0,-2,15,14.5),{fill:'#dde6e9'});groundPoly(g,c,rect(0,0,11.5,2.6),{fill:'#cfdbe0'})});
  dataAt(S,0,0,s);
  S.render(g);S.checkHeights();
- wall(g,cam,base,96,330,g=>{
+ wall(g,cam,base,170,330,g=>{
   text(g,[['এত বড় বড়',96,200]],6,0,{in:s.since('p05s07',.36)});
   text(g,[['ডেটা',196,600,CORAL]],0,205,{in:s.since('p05s07',.4)});
   text(g,[['সেন্টার',196,600,CORAL]],0,420,{in:s.since('p05s07',.42)});

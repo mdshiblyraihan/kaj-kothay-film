@@ -174,7 +174,7 @@ shot({id:'6c',from:['p06s06'],to:['p06s06',1],draw(g,s){
    S.item({x:sx,y:r.y,shadow:(g,c)=>{cast(g,c,q[k-1]);cast(g,c,q[0])},draw:(g,c)=>{for(const b of q)paint(g,c,b,true)}})}}
  }
  S.render(g);S.checkHeights();
- const[tx,ty]=base.toWorld(235,830);
+ const[tx,ty]=base.toWorld(350,830);
  flat(g,cam,tx,ty,0,g=>{
   text(g,[['প্রতিদিন নতুন মেঝে, প্রায়',92,200]],4,-326,{in:s.since('p06s06',.14)});
   text(g,[['১.২৭ কোটি',236,600,CORAL]],-4,-92,{in:s.since('p06s06',.5)});
@@ -228,7 +228,7 @@ shot({id:'6d',from:['p06s07'],to:['p06s08',1],draw(g,s){
  S.decal((g,c)=>groundPoly(g,c,circlePts(0,-.2,5.6,80).map(([x,y])=>[x,-.2+(y+.2)*.5]),{fill:'#dde6e9'}));
  folk(S,s,[[-4.6,-.7],[-3.3,.5],[-2.6,-1.3],[-1.4,.1],[-.6,-1.1],[.4,.55],[1.1,-1.35],[1.9,.05],[2.8,-.9],[3.6,.6],[4.5,-.45],[-.2,-.15]].map(([x,y],i)=>[x,y,(hash(i*9)-.5)*1.2]));
  S.render(g);S.checkHeights();
- lie(g,cam,base,215,718,g=>{
+ lie(g,cam,base,215,686,g=>{
   text(g,[['মজার একটা ',106,200],['হিসাব',106,600]],6,0,{in:s.t+.4});
   text(g,[['১০ লাখ ',196,600,CORAL],['মানুষ',196,600]],0,196,{in:s.since('p06s08',.2)});
  },0);
