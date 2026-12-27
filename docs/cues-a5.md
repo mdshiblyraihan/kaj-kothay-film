@@ -18,7 +18,8 @@ shot | sentence | fraction | what happens | soft sound you would expect
 10h | p10s03 | 0 | giant ১ | note 1
 10b | p10s04 | 0.12-0.56 | five crowd signs close ranks, left to right | soft gathering steps
 10k | p10s05 | 0 / .22 / .44 / .62 / .82 | one panel fills the frame, each new word pushes another in from the right and the rest narrow | five ascending notes, each with a short slide
-10n | p10s06 | 0.09 | "২০২৫" | soft tap
+10n | p10s06 | 0.05-0.36 | 13 empty boxes arrive one by one | 13 faint ticks
+10n | p10s06 | 0.17 | "শুধু ২০২৫ সালে, জ্বালানি খাতে" | soft tap
 10n | p10s06 | 0.36 | "+১৩ লাখ", 13 boxes fill gold one by one from 0.38 | chime, then 13 light ticks
 10n | p10s06 | 0.5 | "নতুন কাজ" | soft tap
 10c | p10s06 | 0.6-0.85 | cut to the pylon line, wires strung, windows light | cable hum-free clicks, a small bell for the windows
@@ -27,9 +28,11 @@ shot | sentence | fraction | what happens | soft sound you would expect
 10d | p10s08-s10 | s08 0, s09 0, s09 .35 | three rows of sheets slide out of the chip | paper flicks
 10d | p10s10 | 0.35 | the wrong sheet turns gold | clear "found it" ping
 10j | p10s11 | 0 | giant ৩ | note 3
-10e | p10s12-s16 | as before | blueprint slides, motor starts (s14), check mark (s15), "কাজ দেখান" (s16 .22) | paper, motor start, ping
+10e | p10s12-s16 | s12 .2, s12 .55, s14, s15, s16 | "সার্টিফিকেটের পাশে", "প্রমাণ রাখুন", blueprint slides, motor starts, check mark, "মুখে না, কাজ দেখান" | soft taps, paper, motor start, ping
 10f | p10s17-s20 | as before | ads land, tallies are written, gold ring (s20 .5) | paper, pencil ticks, ring ping
-11a, 11b, 11c | p11s01-s07 | as before | unchanged actions | as before
+11a, 11c | p11s01-s02, s07 | as before | unchanged actions | as before
+11b | p11s03 | 0.25 | "চারপাশে তাকান" | soft tap
+11b | p11s04-s06 | as before | water, clinic, machines | as before
 11g | p11s08 | 0 | the word "কাজের ধরন" changes width | elastic soft tone
 11d | p11s09 | 0.12 / 0.66 | staircase with the first step missing; "আজই না" | soft tap
 11h | p11s10 | 0 | gold first step grows back | warm block slide
