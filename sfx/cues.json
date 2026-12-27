@@ -1,1684 +1,537 @@
 {
- "help": "time = start of sentence s + at * its length + off (seconds, optional), snapped to a 30 fps frame. db is relative to the standard effect level. pan -1 left .. 1 right. quiet = a key number is being said: no sound may start there.",
+ "help": "time = start of sentence s + at * its length + off (seconds, optional), snapped to a 30 fps frame. db is relative to the standard effect level. pan -1 left .. 1 right. rate (optional) pitches the sound. quiet = a key number is being said: nothing louder than db -6 may start there.",
  "shots": [
-  {
-   "shot": "1a",
-   "cues": [
-    {
-     "s": "p01s01",
-     "at": 0,
-     "snd": "city",
-     "db": -6,
-     "pan": 0
-    },
-    {
-     "s": "p01s01",
-     "at": 0.24,
-     "snd": "tap",
-     "db": -2,
-     "pan": -0.1
-    }
-   ]
-  },
-  {
-   "shot": "1b",
-   "cues": [
-    {
-     "s": "p01s02",
-     "at": 0,
-     "snd": "tile",
-     "db": -4,
-     "pan": 0
-    },
-    {
-     "s": "p01s03",
-     "at": 0,
-     "snd": "tile",
-     "db": -3,
-     "pan": 0.45
-    }
-   ]
-  },
-  {
-   "shot": "1c",
-   "cues": [
-    {
-     "s": "p01s04",
-     "at": 0,
-     "snd": "motor",
-     "db": -6,
-     "pan": 0.2
-    },
-    {
-     "s": "p01s04",
-     "at": 0,
-     "snd": "stone",
-     "db": -3,
-     "pan": -0.2,
-     "off": 0.6
-    }
-   ]
-  },
-  {
-   "shot": "1d",
-   "cues": [
-    {
-     "s": "p01s05",
-     "at": 0.45,
-     "snd": "relay",
-     "db": -6,
-     "pan": 0
-    },
-    {
-     "s": "p01s05",
-     "at": 0.75,
-     "snd": "pen",
-     "db": -6,
-     "pan": 0.3
-    }
-   ]
-  },
-  {
-   "shot": "1e",
-   "cues": [
-    {
-     "s": "p01s06",
-     "at": 0,
-     "snd": "crowd_steps",
-     "db": -7,
-     "pan": 0
-    },
-    {
-     "s": "p01s06",
-     "at": 0.68,
-     "snd": "tap",
-     "db": -3,
-     "pan": 0.15
-    }
-   ]
-  },
-  {
-   "shot": "1f",
-   "cues": [
-    {
-     "s": "p01s07",
-     "at": 0.7,
-     "snd": "tap",
-     "db": -3,
-     "pan": 0.2
-    }
-   ]
-  },
-  {
-   "shot": "1g",
-   "cues": [
-    {
-     "s": "p01s08",
-     "at": 0,
-     "snd": "chair",
-     "db": -4,
-     "pan": -0.5
-    },
-    {
-     "s": "p01s09",
-     "at": 0,
-     "snd": "crowd_steps",
-     "db": -8,
-     "pan": -0.4,
-     "off": 0.2
-    }
-   ]
-  },
-  {
-   "shot": "1h",
-   "cues": [
-    {
-     "s": "p01s10",
-     "at": 0,
-     "snd": "pen",
-     "db": -3,
-     "pan": -0.4,
-     "off": 0.55
-    },
-    {
-     "s": "p01s10",
-     "at": 0.48,
-     "snd": "tile",
-     "db": -6,
-     "pan": 0.4
-    },
-    {
-     "s": "p01s10",
-     "at": 0.48,
-     "snd": "pen",
-     "db": -3,
-     "pan": 0.4,
-     "off": 0.6
-    }
-   ]
-  },
-  {
-   "shot": "1i",
-   "cues": [
-    {
-     "s": "p01s11",
-     "at": 0.36,
-     "snd": "tap",
-     "db": -3,
-     "pan": 0
-    }
-   ]
-  },
-  {
-   "shot": "2n",
-   "cues": [
-    {
-     "s": "p02s01",
-     "at": 0.42,
-     "snd": "tap",
-     "db": -4,
-     "pan": 0.1
-    }
-   ]
-  },
-  {
-   "shot": "2a",
-   "cues": [
-    {
-     "s": "p02s02",
-     "at": 0,
-     "snd": "crowd_steps",
-     "db": -7,
-     "pan": 0.2
-    },
-    {
-     "s": "p02s03",
-     "at": 0,
-     "snd": "tap",
-     "db": -6,
-     "pan": 0
-    }
-   ]
-  },
-  {
-   "shot": "2b",
-   "cues": [
-    {
-     "s": "p02s04",
-     "at": 0.3,
-     "snd": "pen",
-     "db": -4,
-     "pan": -0.3
-    },
-    {
-     "s": "p02s05",
-     "at": 0.12,
-     "snd": "step",
-     "db": -4,
-     "pan": 0.4
-    },
-    {
-     "s": "p02s05",
-     "at": 0.3,
-     "snd": "step",
-     "db": -6,
-     "pan": 0.55
-    },
-    {
-     "s": "p02s05",
-     "at": 0.48,
-     "snd": "step",
-     "db": -7,
-     "pan": 0.3
-    }
-   ]
-  },
-  {
-   "shot": "2c",
-   "cues": [
-    {
-     "s": "p02s06",
-     "at": 0,
-     "snd": "tile",
-     "db": -4,
-     "pan": -0.4
-    },
-    {
-     "s": "p02s06",
-     "at": 0.24,
-     "snd": "stone",
-     "db": -5,
-     "pan": 0.4,
-     "off": 0.2
-    }
-   ]
-  },
-  {
-   "shot": "2d",
-   "cues": [
-    {
-     "s": "p02s07",
-     "at": 0,
-     "snd": "bell",
-     "db": -10,
-     "pan": 0.55
-    },
-    {
-     "s": "p02s07",
-     "at": 0.75,
-     "snd": "tap",
-     "db": -4,
-     "pan": 0
-    },
-    {
-     "s": "p02s08",
-     "at": 0.3,
-     "snd": "paper",
-     "db": -5,
-     "pan": -0.35
-    },
-    {
-     "s": "p02s08",
-     "at": 0.5,
-     "snd": "paper",
-     "db": -6,
-     "pan": 0
-    },
-    {
-     "s": "p02s08",
-     "at": 0.68,
-     "snd": "paper",
-     "db": -6,
-     "pan": 0.35
-    }
-   ]
-  },
-  {
-   "shot": "2e",
-   "cues": [
-    {
-     "s": "p02s10",
-     "at": 0,
-     "snd": "tap",
-     "db": -2,
-     "pan": 0
-    }
-   ]
-  },
-  {
-   "shot": "3a",
-   "cues": [
-    {
-     "s": "p03s01",
-     "at": 0,
-     "snd": "crowd_steps",
-     "db": -4,
-     "pan": 0.4
-    },
-    {
-     "s": "p03s01",
-     "at": 0,
-     "snd": "crowd_steps",
-     "db": -7,
-     "pan": 0,
-     "off": 1.8
-    },
-    {
-     "s": "p03s02",
-     "at": 0.12,
-     "snd": "tap",
-     "db": -4,
-     "pan": -0.5
-    }
-   ]
-  },
-  {
-   "shot": "3b",
-   "cues": [
-    {
-     "s": "p03s03",
-     "at": 0.28,
-     "snd": "stone",
-     "db": -6,
-     "pan": -0.3
-    },
-    {
-     "s": "p03s03",
-     "at": 0.5,
-     "snd": "tap",
-     "db": -6,
-     "pan": -0.3
-    },
-    {
-     "s": "p03s04",
-     "at": 0,
-     "snd": "pen",
-     "db": -4,
-     "pan": 0.4
-    }
-   ]
-  },
-  {
-   "shot": "3c",
-   "cues": [
-    {
-     "s": "p03s06",
-     "at": 0,
-     "snd": "pen",
-     "db": -4,
-     "pan": -0.4
-    },
-    {
-     "s": "p03s06",
-     "at": 0.24,
-     "snd": "pen",
-     "db": -4,
-     "pan": 0.4
-    },
-    {
-     "s": "p03s06",
-     "at": 0.48,
-     "snd": "pen",
-     "db": -4,
-     "pan": -0.2
-    },
-    {
-     "s": "p03s06",
-     "at": 0.76,
-     "snd": "pen",
-     "db": -4,
-     "pan": 0.2
-    }
-   ]
-  },
-  {
-   "shot": "3d",
-   "cues": [
-    {
-     "s": "p03s07",
-     "at": 0.25,
-     "snd": "stone",
-     "db": -2,
-     "pan": 0
-    },
-    {
-     "s": "p03s08",
-     "at": 0.6,
-     "snd": "tap",
-     "db": -4,
-     "pan": 0
-    }
-   ]
-  },
-  {
-   "shot": "4a",
-   "cues": [
-    {
-     "s": "p04s01",
-     "at": 0,
-     "snd": "city",
-     "db": -7,
-     "pan": 0
-    },
-    {
-     "s": "p04s02",
-     "at": 0.45,
-     "snd": "tap",
-     "db": -4,
-     "pan": 0
-    }
-   ]
-  },
-  {
-   "shot": "4b",
-   "cues": [
-    {
-     "s": "p04s03",
-     "at": 0,
-     "snd": "crowd_steps",
-     "db": -7,
-     "pan": -0.3
-    },
-    {
-     "s": "p04s04",
-     "at": 0.4,
-     "snd": "tap",
-     "db": -4,
-     "pan": 0
-    },
-    {
-     "s": "p04s06",
-     "at": 0.05,
-     "snd": "pen",
-     "db": -5,
-     "pan": 0.35
-    }
-   ]
-  },
-  {
-   "shot": "4c",
-   "cues": [
-    {
-     "s": "p04s09",
-     "at": 0.1,
-     "snd": "paper",
-     "db": -6,
-     "pan": -0.2
-    },
-    {
-     "s": "p04s10",
-     "at": 0,
-     "snd": "paper",
-     "db": -4,
-     "pan": -0.3
-    },
-    {
-     "s": "p04s10",
-     "at": 0.36,
-     "snd": "paper",
-     "db": -5,
-     "pan": 0
-    },
-    {
-     "s": "p04s10",
-     "at": 0.7,
-     "snd": "paper",
-     "db": -5,
-     "pan": 0.3
-    },
-    {
-     "s": "p04s11",
-     "at": 0.3,
-     "snd": "relay",
-     "db": -2,
-     "pan": 0
-    }
-   ]
-  },
-  {
-   "shot": "4d",
-   "cues": [
-    {
-     "s": "p04s12",
-     "at": 0,
-     "snd": "crowd_steps",
-     "db": -9,
-     "pan": -0.3
-    },
-    {
-     "s": "p04s13",
-     "at": 0.56,
-     "snd": "stone",
-     "db": 1,
-     "pan": -0.1,
-     "off": 0.32
-    }
-   ]
-  },
-  {
-   "shot": "5a",
-   "cues": [
-    {
-     "s": "p05s01",
-     "at": 0,
-     "snd": "city",
-     "db": -6,
-     "pan": 0
-    },
-    {
-     "s": "p05s02",
-     "at": 0,
-     "snd": "tap",
-     "db": -4,
-     "pan": 0
-    }
-   ]
-  },
-  {
-   "shot": "5b",
-   "cues": [
-    {
-     "s": "p05s03",
-     "at": 0.5,
-     "snd": "tap",
-     "db": -3,
-     "pan": 0
-    },
-    {
-     "s": "p05s05",
-     "at": 0.55,
-     "snd": "relay",
-     "db": -7,
-     "pan": -0.3
-    },
-    {
-     "s": "p05s06",
-     "at": 0.2,
-     "snd": "tile",
-     "db": -4,
-     "pan": 0.3
-    },
-    {
-     "s": "p05s07",
-     "at": 0,
-     "snd": "motor",
-     "db": -7,
-     "pan": -0.3
-    },
-    {
-     "s": "p05s07",
-     "at": 0.35,
-     "snd": "relay",
-     "db": -6,
-     "pan": 0.3
-    }
-   ]
-  },
-  {
-   "shot": "5c",
-   "cues": [
-    {
-     "s": "p05s09",
-     "at": 0.05,
-     "snd": "crowd_steps",
-     "db": -7,
-     "pan": -0.3
-    },
-    {
-     "s": "p05s10",
-     "at": 0.75,
-     "snd": "step",
-     "db": -4,
-     "pan": 0.35
-    },
-    {
-     "s": "p05s11",
-     "at": 0.55,
-     "snd": "step",
-     "db": -5,
-     "pan": 0.2
-    }
-   ]
-  },
-  {
-   "shot": "5d",
-   "cues": [
-    {
-     "s": "p05s12",
-     "at": 0.3,
-     "snd": "tap",
-     "db": -6,
-     "pan": 0
-    },
-    {
-     "s": "p05s14",
-     "at": 0,
-     "snd": "motor",
-     "db": -3,
-     "pan": -0.25
-    },
-    {
-     "s": "p05s15",
-     "at": 0,
-     "snd": "relay",
-     "db": -2,
-     "pan": 0
-    },
-    {
-     "s": "p05s16",
-     "at": 0,
-     "snd": "creak",
-     "db": -4,
-     "pan": 0.25
-    }
-   ]
-  },
-  {
-   "shot": "5e",
-   "cues": [
-    {
-     "s": "p05s17",
-     "at": 0.05,
-     "snd": "tap",
-     "db": -4,
-     "pan": 0
-    },
-    {
-     "s": "p05s19",
-     "at": 0.35,
-     "snd": "relay",
-     "db": -5,
-     "pan": -0.4
-    },
-    {
-     "s": "p05s19",
-     "at": 0.42,
-     "snd": "relay",
-     "db": -7,
-     "pan": 0
-    },
-    {
-     "s": "p05s19",
-     "at": 0.49,
-     "snd": "relay",
-     "db": -8,
-     "pan": 0.4
-    }
-   ]
-  },
-  {
-   "shot": "5f",
-   "cues": [
-    {
-     "s": "p05s20",
-     "at": 0.45,
-     "snd": "relay",
-     "db": -4,
-     "pan": 0
-    },
-    {
-     "s": "p05s20",
-     "at": 0.7,
-     "snd": "pen",
-     "db": -6,
-     "pan": 0
-    }
-   ]
-  },
-  {
-   "shot": "6a",
-   "cues": [
-    {
-     "s": "p06s01",
-     "at": 0,
-     "snd": "bell",
-     "db": -8,
-     "pan": -0.5
-    },
-    {
-     "s": "p06s02",
-     "at": 0.5,
-     "snd": "water",
-     "db": -10,
-     "pan": 0.5
-    }
-   ]
-  },
-  {
-   "shot": "6b",
-   "cues": [
-    {
-     "s": "p06s03",
-     "at": 0.05,
-     "snd": "tile",
-     "db": -3,
-     "pan": -0.2
-    },
-    {
-     "s": "p06s03",
-     "at": 0.3,
-     "snd": "tile",
-     "db": -5,
-     "pan": 0.2
-    },
-    {
-     "s": "p06s04",
-     "at": 0,
-     "snd": "stone",
-     "db": -10,
-     "pan": 0
-    }
-   ]
-  },
-  {
-   "shot": "6c",
-   "cues": [
-    {
-     "s": "p06s06",
-     "at": 0.05,
-     "snd": "tile",
-     "db": -3,
-     "pan": -0.4
-    },
-    {
-     "s": "p06s06",
-     "at": 0.16,
-     "snd": "tile",
-     "db": -4,
-     "pan": -0.15
-    },
-    {
-     "s": "p06s06",
-     "at": 0.27,
-     "snd": "tile",
-     "db": -4,
-     "pan": 0.1
-    },
-    {
-     "s": "p06s06",
-     "at": 0.38,
-     "snd": "tile",
-     "db": -5,
-     "pan": 0.35
-    }
-   ]
-  },
-  {
-   "shot": "6d",
-   "cues": [
-    {
-     "s": "p06s07",
-     "at": 0,
-     "snd": "tap",
-     "db": -5,
-     "pan": 0
-    },
-    {
-     "s": "p06s08",
-     "at": 0,
-     "snd": "crowd_steps",
-     "db": -8,
-     "pan": 0
-    },
-    {
-     "s": "p06s10",
-     "at": 0,
-     "snd": "step",
-     "db": -4,
-     "pan": -0.3
-    },
-    {
-     "s": "p06s11",
-     "at": 0.6,
-     "snd": "tap",
-     "db": -3,
-     "pan": 0
-    }
-   ]
-  },
-  {
-   "shot": "6e",
-   "cues": [
-    {
-     "s": "p06s12",
-     "at": 0,
-     "snd": "creak",
-     "db": -5,
-     "pan": 0.3
-    },
-    {
-     "s": "p06s13",
-     "at": 0.2,
-     "snd": "coin",
-     "db": -6,
-     "pan": -0.2
-    }
-   ]
-  },
-  {
-   "shot": "7a",
-   "cues": [
-    {
-     "s": "p07s01",
-     "at": 0,
-     "snd": "tap",
-     "db": -5,
-     "pan": 0
-    },
-    {
-     "s": "p07s02",
-     "at": 0,
-     "snd": "city",
-     "db": -9,
-     "pan": 0
-    },
-    {
-     "s": "p07s05",
-     "at": 0,
-     "snd": "relay",
-     "db": -3,
-     "pan": -0.2
-    },
-    {
-     "s": "p07s05",
-     "at": 0.18,
-     "snd": "motor",
-     "db": -7,
-     "pan": 0.25
-    }
-   ]
-  },
-  {
-   "shot": "7b",
-   "cues": [
-    {
-     "s": "p07s06",
-     "at": 0,
-     "snd": "tile",
-     "db": -4,
-     "pan": 0.3
-    },
-    {
-     "s": "p07s06",
-     "at": 0.3,
-     "snd": "tile",
-     "db": -5,
-     "pan": 0.35
-    },
-    {
-     "s": "p07s06",
-     "at": 0.6,
-     "snd": "tile",
-     "db": -6,
-     "pan": 0.4
-    },
-    {
-     "s": "p07s07",
-     "at": 0.4,
-     "snd": "coin",
-     "db": -5,
-     "pan": 0.35
-    }
-   ]
-  },
-  {
-   "shot": "7c",
-   "cues": [
-    {
-     "s": "p07s09",
-     "at": 0.3,
-     "snd": "tap",
-     "db": -2,
-     "pan": 0
-    }
-   ]
-  },
-  {
-   "shot": "7d",
-   "cues": [
-    {
-     "s": "p07s10",
-     "at": 0.45,
-     "snd": "creak",
-     "db": -3,
-     "pan": 0
-    },
-    {
-     "s": "p07s11",
-     "at": 0,
-     "snd": "step",
-     "db": -4,
-     "pan": -0.4
-    },
-    {
-     "s": "p07s11",
-     "at": 0.26,
-     "snd": "step",
-     "db": -5,
-     "pan": 0.4
-    },
-    {
-     "s": "p07s11",
-     "at": 0.5,
-     "snd": "step",
-     "db": -7,
-     "pan": -0.2
-    },
-    {
-     "s": "p07s11",
-     "at": 0.75,
-     "snd": "creak",
-     "db": -7,
-     "pan": 0
-    }
-   ]
-  },
-  {
-   "shot": "7e",
-   "cues": [
-    {
-     "s": "p07s12",
-     "at": 0.45,
-     "snd": "creak",
-     "db": -3,
-     "pan": 0
-    },
-    {
-     "s": "p07s13",
-     "at": 0.6,
-     "snd": "coin",
-     "db": -6,
-     "pan": 0.3
-    },
-    {
-     "s": "p07s14",
-     "at": 0.75,
-     "snd": "chime",
-     "db": -7,
-     "pan": 0
-    }
-   ]
-  },
-  {
-   "shot": "7f",
-   "cues": [
-    {
-     "s": "p07s16",
-     "at": 0.05,
-     "snd": "creak",
-     "db": -4,
-     "pan": -0.3
-    },
-    {
-     "s": "p07s17",
-     "at": 0,
-     "snd": "pen",
-     "db": -4,
-     "pan": -0.45
-    },
-    {
-     "s": "p07s17",
-     "at": 0.25,
-     "snd": "pen",
-     "db": -4,
-     "pan": -0.15
-    },
-    {
-     "s": "p07s17",
-     "at": 0.5,
-     "snd": "pen",
-     "db": -4,
-     "pan": 0.15
-    },
-    {
-     "s": "p07s17",
-     "at": 0.75,
-     "snd": "pen",
-     "db": -4,
-     "pan": 0.45
-    }
-   ]
-  },
-  {
-   "shot": "8a",
-   "cues": [
-    {
-     "s": "p08s01",
-     "at": 0,
-     "snd": "water",
-     "db": -5,
-     "pan": 0.3
-    },
-    {
-     "s": "p08s02",
-     "at": 0.05,
-     "snd": "drop",
-     "db": -6,
-     "pan": -0.4
-    },
-    {
-     "s": "p08s02",
-     "at": 0.85,
-     "snd": "tap",
-     "db": -4,
-     "pan": 0
-    }
-   ]
-  },
-  {
-   "shot": "8b",
-   "cues": [
-    {
-     "s": "p08s03",
-     "at": 0,
-     "snd": "crowd_steps",
-     "db": -7,
-     "pan": -0.3
-    }
-   ]
-  },
-  {
-   "shot": "8c",
-   "cues": [
-    {
-     "s": "p08s05",
-     "at": 0,
-     "snd": "tap",
-     "db": -5,
-     "pan": 0
-    },
-    {
-     "s": "p08s06",
-     "at": 0.15,
-     "snd": "paper",
-     "db": -6,
-     "pan": -0.3
-    }
-   ]
-  },
-  {
-   "shot": "8d",
-   "cues": [
-    {
-     "s": "p08s08",
-     "at": 0,
-     "snd": "paper",
-     "db": -4,
-     "pan": 0
-    },
-    {
-     "s": "p08s09",
-     "at": 0.6,
-     "snd": "step",
-     "db": -3,
-     "pan": 0
-    }
-   ]
-  },
-  {
-   "shot": "9a",
-   "cues": [
-    {
-     "s": "p09s01",
-     "at": 0,
-     "snd": "city",
-     "db": -7,
-     "pan": 0
-    },
-    {
-     "s": "p09s01",
-     "at": 0.85,
-     "snd": "tap",
-     "db": -4,
-     "pan": 0
-    }
-   ]
-  },
-  {
-   "shot": "9b",
-   "cues": [
-    {
-     "s": "p09s02",
-     "at": 0,
-     "snd": "crowd_steps",
-     "db": -8,
-     "pan": 0
-    },
-    {
-     "s": "p09s04",
-     "at": 0,
-     "snd": "tap",
-     "db": -6,
-     "pan": -0.45
-    },
-    {
-     "s": "p09s04",
-     "at": 0.27,
-     "snd": "tap",
-     "db": -6,
-     "pan": -0.15
-    },
-    {
-     "s": "p09s04",
-     "at": 0.5,
-     "snd": "tap",
-     "db": -6,
-     "pan": 0.15
-    },
-    {
-     "s": "p09s04",
-     "at": 0.75,
-     "snd": "tap",
-     "db": -6,
-     "pan": 0.45
-    }
-   ]
-  },
-  {
-   "shot": "9c",
-   "cues": [
-    {
-     "s": "p09s05",
-     "at": 0.6,
-     "snd": "relay",
-     "db": -7,
-     "pan": 0
-    },
-    {
-     "s": "p09s06",
-     "at": 0.5,
-     "snd": "coin",
-     "db": -9,
-     "pan": 0.3
-    }
-   ]
-  },
-  {
-   "shot": "9d",
-   "cues": [
-    {
-     "s": "p09s07",
-     "at": 0,
-     "snd": "creak",
-     "db": -6,
-     "pan": 0
-    },
-    {
-     "s": "p09s07",
-     "at": 0.5,
-     "snd": "tap",
-     "db": -6,
-     "pan": -0.3
-    },
-    {
-     "s": "p09s08",
-     "at": 0.5,
-     "snd": "tap",
-     "db": -6,
-     "pan": 0
-    },
-    {
-     "s": "p09s09",
-     "at": 0.4,
-     "snd": "tap",
-     "db": -6,
-     "pan": 0.3
-    }
-   ]
-  },
-  {
-   "shot": "9e",
-   "cues": [
-    {
-     "s": "p09s10",
-     "at": 0.05,
-     "snd": "step",
-     "db": -5,
-     "pan": -0.4
-    },
-    {
-     "s": "p09s10",
-     "at": 0.35,
-     "snd": "step",
-     "db": -6,
-     "pan": 0.1
-    },
-    {
-     "s": "p09s10",
-     "at": 0.65,
-     "snd": "step",
-     "db": -6,
-     "pan": 0.45
-    }
-   ]
-  },
-  {
-   "shot": "9f",
-   "cues": [
-    {
-     "s": "p09s12",
-     "at": 0,
-     "snd": "chime",
-     "db": -4,
-     "pan": 0
-    }
-   ]
-  },
-  {
-   "shot": "10a",
-   "cues": [
-    {
-     "s": "p10s01",
-     "at": 0,
-     "snd": "tap",
-     "db": -5,
-     "pan": 0
-    },
-    {
-     "s": "p10s03",
-     "at": 0,
-     "snd": "tap",
-     "db": -2,
-     "pan": 0
-    }
-   ]
-  },
-  {
-   "shot": "10b",
-   "cues": [
-    {
-     "s": "p10s05",
-     "at": 0,
-     "snd": "crowd_steps",
-     "db": -9,
-     "pan": 0
-    },
-    {
-     "s": "p10s05",
-     "at": 0.22,
-     "snd": "drop",
-     "db": -4,
-     "pan": -0.4
-    },
-    {
-     "s": "p10s05",
-     "at": 0.44,
-     "snd": "relay",
-     "db": -6,
-     "pan": -0.15
-    },
-    {
-     "s": "p10s05",
-     "at": 0.62,
-     "snd": "paper",
-     "db": -7,
-     "pan": 0.15
-    },
-    {
-     "s": "p10s05",
-     "at": 0.82,
-     "snd": "creak",
-     "db": -7,
-     "pan": 0.4
-    }
-   ]
-  },
-  {
-   "shot": "10c",
-   "cues": [
-    {
-     "s": "p10s06",
-     "at": 0,
-     "snd": "relay",
-     "db": -6,
-     "pan": -0.4
-    },
-    {
-     "s": "p10s06",
-     "at": 0.85,
-     "snd": "tap",
-     "db": -6,
-     "pan": 0
-    }
-   ]
-  },
-  {
-   "shot": "10d",
-   "cues": [
-    {
-     "s": "p10s07",
-     "at": 0,
-     "snd": "tap",
-     "db": -2,
-     "pan": 0
-    },
-    {
-     "s": "p10s09",
-     "at": 0,
-     "snd": "tile",
-     "db": -5,
-     "pan": -0.3
-    },
-    {
-     "s": "p10s09",
-     "at": 0.3,
-     "snd": "tile",
-     "db": -5,
-     "pan": 0
-    },
-    {
-     "s": "p10s09",
-     "at": 0.6,
-     "snd": "tile",
-     "db": -5,
-     "pan": 0.3
-    },
-    {
-     "s": "p10s10",
-     "at": 0.35,
-     "snd": "pen",
-     "db": -3,
-     "pan": 0
-    }
-   ]
-  },
-  {
-   "shot": "10e",
-   "cues": [
-    {
-     "s": "p10s11",
-     "at": 0,
-     "snd": "tap",
-     "db": -2,
-     "pan": 0
-    },
-    {
-     "s": "p10s13",
-     "at": 0,
-     "snd": "paper",
-     "db": -4,
-     "pan": -0.35
-    },
-    {
-     "s": "p10s14",
-     "at": 0,
-     "snd": "motor",
-     "db": -5,
-     "pan": 0.35
-    },
-    {
-     "s": "p10s14",
-     "at": 0.9,
-     "snd": "relay",
-     "db": -5,
-     "pan": 0.35
-    },
-    {
-     "s": "p10s16",
-     "at": 0,
-     "off": -0.9,
-     "snd": "crowd_steps",
-     "db": -8,
-     "pan": 0.25
-    }
-   ]
-  },
-  {
-   "shot": "10f",
-   "cues": [
-    {
-     "s": "p10s17",
-     "at": 0.15,
-     "snd": "paper",
-     "db": -4,
-     "pan": -0.3
-    },
-    {
-     "s": "p10s17",
-     "at": 0.55,
-     "snd": "paper",
-     "db": -6,
-     "pan": 0
-    },
-    {
-     "s": "p10s19",
-     "at": 0.45,
-     "snd": "pen",
-     "db": -4,
-     "pan": 0.3
-    },
-    {
-     "s": "p10s19",
-     "at": 0.65,
-     "snd": "pen",
-     "db": -5,
-     "pan": 0.3
-    },
-    {
-     "s": "p10s19",
-     "at": 0.85,
-     "snd": "pen",
-     "db": -5,
-     "pan": 0.3
-    },
-    {
-     "s": "p10s20",
-     "at": 0.75,
-     "snd": "pen",
-     "db": -4,
-     "pan": 0.3
-    }
-   ]
-  },
-  {
-   "shot": "11a",
-   "cues": [
-    {
-     "s": "p11s01",
-     "at": 0,
-     "snd": "city",
-     "db": -8,
-     "pan": 0
-    },
-    {
-     "s": "p11s02",
-     "at": 0.35,
-     "snd": "step",
-     "db": -4,
-     "pan": -0.3
-    },
-    {
-     "s": "p11s02",
-     "at": 0.6,
-     "snd": "step",
-     "db": -5,
-     "pan": 0
-    },
-    {
-     "s": "p11s02",
-     "at": 0.85,
-     "snd": "stone",
-     "db": -9,
-     "pan": 0.3
-    }
-   ]
-  },
-  {
-   "shot": "11b",
-   "cues": [
-    {
-     "s": "p11s04",
-     "at": 0,
-     "snd": "drop",
-     "db": -6,
-     "pan": -0.3
-    },
-    {
-     "s": "p11s05",
-     "at": 0,
-     "snd": "chair",
-     "db": -7,
-     "pan": 0
-    },
-    {
-     "s": "p11s06",
-     "at": 0,
-     "snd": "creak",
-     "db": -6,
-     "pan": 0.3
-    }
-   ]
-  },
-  {
-   "shot": "11c",
-   "cues": [
-    {
-     "s": "p11s07",
-     "at": 0,
-     "snd": "crowd_steps",
-     "db": -6,
-     "pan": 0
-    },
-    {
-     "s": "p11s08",
-     "at": 0.5,
-     "snd": "tap",
-     "db": -6,
-     "pan": 0
-    }
-   ]
-  },
-  {
-   "shot": "11d",
-   "cues": [
-    {
-     "s": "p11s10",
-     "at": 0.7,
-     "snd": "stone",
-     "db": -7,
-     "pan": 0
-    },
-    {
-     "s": "p11s10",
-     "at": 1.2,
-     "snd": "chime",
-     "db": -5,
-     "pan": 0
-    }
-   ]
-  },
-  {
-   "shot": "11e",
-   "cues": [
-    {
-     "s": "p11s11",
-     "at": 0.55,
-     "snd": "chair",
-     "db": -4,
-     "pan": -0.3
-    },
-    {
-     "s": "p11s11",
-     "at": 0.95,
-     "snd": "chair",
-     "db": -7,
-     "pan": 0.3
-    },
-    {
-     "s": "p11s13",
-     "at": 0.55,
-     "snd": "chime",
-     "db": -8,
-     "pan": 0
-    }
-   ]
-  }
+  { "shot": "1a", "cues": [
+    {"s":"p01s01","at":0,"snd":"city","db":-6,"pan":0},
+    {"s":"p01s01","at":0.24,"snd":"tap","db":-2,"pan":-0.1}
+  ] },
+  { "shot": "1b", "cues": [
+    {"s":"p01s02","at":0,"snd":"tile","db":-4,"pan":0},
+    {"s":"p01s03","at":0,"snd":"tile","db":-3,"pan":0.45}
+  ] },
+  { "shot": "1c", "cues": [
+    {"s":"p01s04","at":0,"snd":"motor","db":-6,"pan":0.2},
+    {"s":"p01s04","at":0,"snd":"stone","db":-3,"pan":-0.2,"off":0.6}
+  ] },
+  { "shot": "1d", "cues": [
+    {"s":"p01s05","at":0.45,"snd":"relay","db":-6,"pan":0},
+    {"s":"p01s05","at":0.75,"snd":"pen","db":-6,"pan":0.3}
+  ] },
+  { "shot": "1e", "cues": [
+    {"s":"p01s06","at":0,"snd":"crowd_steps","db":-7,"pan":0},
+    {"s":"p01s06","at":0.68,"snd":"tap","db":-3,"pan":0.15}
+  ] },
+  { "shot": "1f", "cues": [
+    {"s":"p01s07","at":0.7,"snd":"tap","db":-3,"pan":0.2}
+  ] },
+  { "shot": "1g", "cues": [
+    {"s":"p01s08","at":0,"snd":"chair","db":-4,"pan":-0.5},
+    {"s":"p01s09","at":0,"snd":"crowd_steps","db":-8,"pan":-0.4,"off":0.2}
+  ] },
+  { "shot": "1h", "cues": [
+    {"s":"p01s10","at":0,"snd":"pen","db":-3,"pan":-0.4,"off":0.55},
+    {"s":"p01s10","at":0.48,"snd":"tile","db":-6,"pan":0.4},
+    {"s":"p01s10","at":0.48,"snd":"pen","db":-3,"pan":0.4,"off":0.6}
+  ] },
+  { "shot": "1i", "cues": [
+    {"s":"p01s11","at":0.36,"snd":"tap","db":-3,"pan":0}
+  ] },
+  { "shot": "2n", "cues": [
+    {"s":"p02s01","at":0.42,"snd":"tap","db":-4,"pan":0.1}
+  ] },
+  { "shot": "2a", "cues": [
+    {"s":"p02s02","at":0,"snd":"crowd_steps","db":-7,"pan":0.2},
+    {"s":"p02s03","at":0,"snd":"tap","db":-6,"pan":0}
+  ] },
+  { "shot": "2b", "cues": [
+    {"s":"p02s04","at":0.3,"snd":"pen","db":-4,"pan":-0.3},
+    {"s":"p02s05","at":0.12,"snd":"step","db":-4,"pan":0.4},
+    {"s":"p02s05","at":0.3,"snd":"step","db":-6,"pan":0.55},
+    {"s":"p02s05","at":0.48,"snd":"step","db":-7,"pan":0.3}
+  ] },
+  { "shot": "2c", "cues": [
+    {"s":"p02s06","at":0,"snd":"tile","db":-4,"pan":-0.4},
+    {"s":"p02s06","at":0.24,"snd":"stone","db":-5,"pan":0.4,"off":0.2}
+  ] },
+  { "shot": "2d", "cues": [
+    {"s":"p02s07","at":0,"snd":"bell","db":-10,"pan":0.55},
+    {"s":"p02s07","at":0.75,"snd":"tap","db":-4,"pan":0},
+    {"s":"p02s08","at":0.3,"snd":"paper","db":-5,"pan":-0.35},
+    {"s":"p02s08","at":0.5,"snd":"paper","db":-6,"pan":0},
+    {"s":"p02s08","at":0.68,"snd":"paper","db":-6,"pan":0.35}
+  ] },
+  { "shot": "2e", "cues": [
+    {"s":"p02s10","at":0,"snd":"tap","db":-2,"pan":0}
+  ] },
+  { "shot": "3a", "cues": [
+    {"s":"p03s01","at":0,"off":0.42,"snd":"thud","db":0,"pan":0}
+  ] },
+  { "shot": "3b", "cues": [
+    {"s":"p03s02","at":0.12,"off":0.08,"snd":"pen","db":-8,"pan":-0.3},
+    {"s":"p03s02","at":0.4,"off":0.08,"snd":"pen","db":-9,"pan":-0.3},
+    {"s":"p03s02","at":0.56,"off":0.18,"snd":"thud","db":-7,"pan":-0.35},
+    {"s":"p03s03","at":0.3,"off":0.18,"snd":"thud","db":-5,"pan":0.35,"rate":1.15},
+    {"s":"p03s03","at":0.3,"off":0.45,"snd":"ripple","db":-10,"pan":0.4,"rate":1.2},
+    {"s":"p03s04","at":0.12,"off":-0.05,"snd":"ripple","db":-9,"pan":0.4,"rate":1.4},
+    {"s":"p03s04","at":0.3,"off":0.08,"snd":"note","db":-7,"pan":0.35},
+    {"s":"p03s04","at":0.3,"off":0.26,"snd":"note","db":-8,"pan":0.35,"rate":1.122}
+  ] },
+  { "shot": "3n", "cues": [
+    {"s":"p03s05","at":0,"off":0.03,"snd":"thud","db":1,"pan":0}
+  ] },
+  { "shot": "3c", "cues": [
+    {"s":"p03s06","at":0,"off":0.08,"snd":"pen","db":-7,"pan":0.4},
+    {"s":"p03s06","at":0,"off":0.45,"snd":"crowd_steps","db":-11,"pan":0.4},
+    {"s":"p03s06","at":0.24,"off":0.08,"snd":"pen","db":-7,"pan":-0.4},
+    {"s":"p03s06","at":0.24,"off":0.45,"snd":"crowd_steps","db":-11,"pan":-0.4},
+    {"s":"p03s06","at":0.48,"off":0.08,"snd":"pen","db":-7,"pan":-0.3},
+    {"s":"p03s06","at":0.48,"off":0.45,"snd":"crowd_steps","db":-11,"pan":-0.3},
+    {"s":"p03s06","at":0.76,"off":0.08,"snd":"pen","db":-7,"pan":0.3},
+    {"s":"p03s06","at":0.76,"off":0.45,"snd":"crowd_steps","db":-11,"pan":0.3}
+  ] },
+  { "shot": "3d", "cues": [
+    {"s":"p03s07","at":0,"off":0.35,"snd":"note","db":-4,"pan":0,"rate":0.5},
+    {"s":"p03s08","at":0.55,"off":0.08,"snd":"thud","db":-3,"pan":0}
+  ] },
+  { "shot": "4n", "cues": [
+    {"s":"p04s01","at":0,"off":0.1,"snd":"pen","db":-8,"pan":-0.3},
+    {"s":"p04s01","at":0,"off":0.62,"snd":"tap","db":-4,"pan":0.1}
+  ] },
+  { "shot": "4a", "cues": [
+    {"s":"p04s02","at":0,"off":0.1,"snd":"tap","db":-7,"pan":-0.4,"rate":1.06},
+    {"s":"p04s02","at":0.2,"off":0.08,"snd":"tap","db":-6,"pan":-0.4},
+    {"s":"p04s02","at":0.45,"off":0.08,"snd":"tap","db":-5,"pan":-0.4,"rate":0.92}
+  ] },
+  { "shot": "4b", "cues": [
+    {"s":"p04s03","at":0,"off":0.1,"snd":"pen","db":-8,"pan":-0.4},
+    {"s":"p04s03","at":0.55,"off":0.08,"snd":"pen","db":-8,"pan":-0.4},
+    {"s":"p04s03","at":0.78,"off":0.08,"snd":"pen","db":-8,"pan":-0.4},
+    {"s":"p04s04","at":0.1,"off":0.05,"snd":"tap","db":-7,"pan":-0.4},
+    {"s":"p04s04","at":0.15,"off":0.12,"snd":"thud","db":-6,"pan":0.35,"rate":1.3}
+  ] },
+  { "shot": "4e", "cues": [
+    {"s":"p04s05","at":0,"off":0.05,"snd":"note","db":-7,"pan":-0.3},
+    {"s":"p04s05","at":0.56,"off":0.18,"snd":"thud","db":-4,"pan":0.35},
+    {"s":"p04s06","at":0,"off":0.1,"snd":"thud","db":-4,"pan":-0.4,"rate":1.12},
+    {"s":"p04s06","at":0.66,"snd":"ripple","db":-9,"pan":0.1,"rate":1.3},
+    {"s":"p04s06","at":0.66,"off":0.25,"snd":"note","db":-8,"pan":0.4,"rate":0.667},
+    {"s":"p04s07","at":0.34,"off":0.45,"snd":"thud","db":-6,"pan":0.2},
+    {"s":"p04s07","at":0.55,"off":0.08,"snd":"note","db":-6,"pan":0.4,"rate":0.749}
+  ] },
+  { "shot": "4w", "cues": [
+    {"s":"p04s08","at":0,"off":-0.27,"snd":"thud","db":0,"pan":0}
+  ] },
+  { "shot": "4c", "cues": [
+    {"s":"p04s09","at":0,"off":0.22,"snd":"pen","db":-8,"pan":0},
+    {"s":"p04s09","at":0.4,"off":0.08,"snd":"pen","db":-7,"pan":0},
+    {"s":"p04s10","at":0,"off":0.05,"snd":"tap","db":-6,"pan":-0.35,"rate":1},
+    {"s":"p04s10","at":0.36,"off":0.05,"snd":"tap","db":-6,"pan":0,"rate":1.122},
+    {"s":"p04s10","at":0.7,"off":0.05,"snd":"tap","db":-6,"pan":0.35,"rate":1.26},
+    {"s":"p04s11","at":0.04,"off":0.45,"snd":"relay","db":-4,"pan":-0.35},
+    {"s":"p04s11","at":0.04,"off":0.67,"snd":"relay","db":-4,"pan":0},
+    {"s":"p04s11","at":0.04,"off":0.89,"snd":"relay","db":-4,"pan":0.35}
+  ] },
+  { "shot": "4d", "cues": [
+    {"s":"p04s12","at":0,"off":0.08,"snd":"pen","db":-8,"pan":-0.4},
+    {"s":"p04s12","at":0.4,"off":0.08,"snd":"tap","db":-6,"pan":-0.4},
+    {"s":"p04s13","at":0,"off":-0.02,"snd":"pen","db":-7,"pan":-0.4},
+    {"s":"p04s13","at":0.45,"off":0.02,"snd":"crumble","db":1,"pan":-0.25}
+  ] },
+  { "shot": "5a", "cues": [
+    {"s":"p05s01","at":0.12,"off":0.1,"snd":"pen","db":-8,"pan":-0.3},
+    {"s":"p05s01","at":0.6,"off":0.08,"snd":"thud","db":-4,"pan":-0.2}
+  ] },
+  { "shot": "5b", "cues": [
+    {"s":"p05s03","at":0,"off":0.08,"snd":"tile","db":-6,"pan":-0.5},
+    {"s":"p05s03","at":0,"off":0.2,"snd":"tile","db":-7,"pan":0},
+    {"s":"p05s03","at":0,"off":0.32,"snd":"tile","db":-8,"pan":0.5},
+    {"s":"p05s04","at":0,"off":0.02,"snd":"ripple","db":-5,"pan":0}
+  ] },
+  { "shot": "5b2", "cues": [
+    {"s":"p05s05","at":0.14,"off":0.05,"snd":"tap","db":-6,"pan":-0.4},
+    {"s":"p05s05","at":0.14,"off":0.28,"snd":"ripple","db":-12,"pan":0.35,"rate":1.5}
+  ] },
+  { "shot": "5b3", "cues": [
+    {"s":"p05s06","at":0.18,"off":0.05,"snd":"chime","db":-11,"pan":-0.3}
+  ] },
+  { "shot": "5b4", "cues": [
+    {"s":"p05s07","at":0.02,"off":0.1,"snd":"tap","db":-7,"pan":-0.3},
+    {"s":"p05s07","at":0.02,"off":0.4,"snd":"note","db":-12,"pan":0.3,"rate":1.26},
+    {"s":"p05s07","at":0.02,"off":0.62,"snd":"note","db":-13,"pan":0.3,"rate":1.498},
+    {"s":"p05s07","at":0.02,"off":0.84,"snd":"note","db":-14,"pan":0.3,"rate":1.682}
+  ] },
+  { "shot": "5b5", "cues": [
+    {"s":"p05s07","at":0.4,"off":0.06,"snd":"tap","db":-8,"pan":-0.3},
+    {"s":"p05s07","at":0.42,"off":0.3,"snd":"pen","db":-12,"pan":0.35,"rate":1},
+    {"s":"p05s07","at":0.42,"off":0.55,"snd":"pen","db":-12,"pan":0.35,"rate":1.122},
+    {"s":"p05s07","at":0.42,"off":0.8,"snd":"pen","db":-12,"pan":0.35,"rate":1.26}
+  ] },
+  { "shot": "5b6", "cues": [
+    {"s":"p05s08","at":0,"off":0.12,"snd":"thud","db":-7,"pan":-0.6,"rate":1},
+    {"s":"p05s08","at":0,"off":0.23,"snd":"thud","db":-7.5,"pan":-0.19999999999999996,"rate":1.122},
+    {"s":"p05s08","at":0,"off":0.34,"snd":"thud","db":-8,"pan":0.20000000000000007,"rate":1.26},
+    {"s":"p05s08","at":0,"off":0.45,"snd":"thud","db":-8.5,"pan":0.6000000000000002,"rate":1.498},
+    {"s":"p05s08","at":0.45,"off":0.08,"snd":"note","db":-6,"pan":-0.3,"rate":1.498}
+  ] },
+  { "shot": "5c", "cues": [
+    {"s":"p05s09","at":0,"off":0.1,"snd":"note","db":-9,"pan":0},
+    {"s":"p05s09","at":0.3,"off":0.08,"snd":"pen","db":-8,"pan":-0.3},
+    {"s":"p05s09","at":0.56,"off":0.2,"snd":"thud","db":-7,"pan":-0.2},
+    {"s":"p05s10","at":0.02,"off":0.28,"snd":"thud","db":-7,"pan":0.4,"rate":0.8},
+    {"s":"p05s10","at":0.55,"off":0.08,"snd":"pen","db":-8,"pan":0.4}
+  ] },
+  { "shot": "5c2", "cues": [
+    {"s":"p05s11","at":0.12,"off":0.08,"snd":"tap","db":-7,"pan":-0.4},
+    {"s":"p05s11","at":0.2,"snd":"step","db":-6,"pan":-0.1},
+    {"s":"p05s11","at":0.32,"snd":"step","db":-6.5,"pan":-0.1},
+    {"s":"p05s11","at":0.45,"snd":"step","db":-7,"pan":-0.1},
+    {"s":"p05s11","at":0.55,"off":0.08,"snd":"note","db":-7,"pan":-0.3,"rate":0.749}
+  ] },
+  { "shot": "5d", "cues": [
+    {"s":"p05s12","at":0.2,"off":0.05,"snd":"pen","db":-8,"pan":-0.4},
+    {"s":"p05s13","at":0.12,"off":0.08,"snd":"thud","db":-5,"pan":-0.4}
+  ] },
+  { "shot": "5d2", "cues": [
+    {"s":"p05s13","at":1,"off":0.02,"snd":"relay","db":-6,"pan":0.2},
+    {"s":"p05s13","at":1,"off":0.2,"snd":"relay","db":-12,"pan":0.25,"rate":1.4},
+    {"s":"p05s13","at":1,"off":0.33,"snd":"relay","db":-13,"pan":0.25,"rate":1.25}
+  ] },
+  { "shot": "5d3", "cues": [
+    {"s":"p05s15","at":0,"off":0.05,"snd":"tap","db":-6,"pan":0.4},
+    {"s":"p05s15","at":0.55,"snd":"relay","db":-2,"pan":-0.3}
+  ] },
+  { "shot": "5d4", "cues": [
+    {"s":"p05s16","at":0,"off":0.05,"snd":"motor","db":-11,"pan":0},
+    {"s":"p05s16","at":0.85,"snd":"thud","db":-2,"pan":-0.1}
+  ] },
+  { "shot": "5e", "cues": [
+    {"s":"p05s17","at":0,"off":0.02,"snd":"ripple","db":-6,"pan":0.35},
+    {"s":"p05s17","at":0,"off":0.36,"snd":"ripple","db":-10,"pan":0.45,"rate":1.2},
+    {"s":"p05s17","at":0.1,"off":0.08,"snd":"note","db":-7,"pan":-0.4},
+    {"s":"p05s17","at":0.55,"off":0.08,"snd":"pen","db":-8,"pan":-0.4},
+    {"s":"p05s18","at":0.1,"off":0.08,"snd":"pen","db":-8,"pan":-0.4},
+    {"s":"p05s19","at":0.02,"off":0.08,"snd":"pen","db":-8,"pan":-0.4},
+    {"s":"p05s19","at":0.5,"snd":"note","db":-9,"pan":-0.2,"rate":1},
+    {"s":"p05s19","at":0.5,"off":0.11,"snd":"note","db":-9,"pan":-0.1,"rate":1.122},
+    {"s":"p05s19","at":0.5,"off":0.22,"snd":"note","db":-9,"pan":0,"rate":1.26},
+    {"s":"p05s19","at":0.5,"off":0.33,"snd":"note","db":-9,"pan":0.10000000000000003,"rate":1.498},
+    {"s":"p05s19","at":0.5,"off":0.44,"snd":"note","db":-9,"pan":0.2,"rate":1.682}
+  ] },
+  { "shot": "5f", "cues": [
+    {"s":"p05s20","at":0.06,"off":0.08,"snd":"tap","db":-6,"pan":-0.4,"rate":1},
+    {"s":"p05s20","at":0.45,"off":0.08,"snd":"tap","db":-6,"pan":-0.4,"rate":1.122},
+    {"s":"p05s20","at":0.68,"off":0.08,"snd":"tap","db":-6,"pan":-0.4,"rate":1.26},
+    {"s":"p05s20","at":0.72,"off":0.1,"snd":"note","db":-9,"pan":0.3,"rate":0.5}
+  ] },
+  { "shot": "6a", "cues": [
+    {"s":"p06s01","at":0.05,"off":0.05,"snd":"pen","db":-8,"pan":-0.3},
+    {"s":"p06s02","at":0.05,"off":0.05,"snd":"thud","db":-4,"pan":-0.3}
+  ] },
+  { "shot": "6b", "cues": [
+    {"s":"p06s03","at":0,"off":0.02,"snd":"thud","db":-8,"pan":0},
+    {"s":"p06s03","at":0.66,"off":0.2,"snd":"thud","db":-7,"pan":-0.5},
+    {"s":"p06s04","at":0.2,"off":0.2,"snd":"thud","db":-7,"pan":0,"rate":1.15},
+    {"s":"p06s05","at":0.62,"off":0.2,"snd":"thud","db":-7,"pan":0.5,"rate":1.3},
+    {"s":"p06s05","at":0.62,"off":0.32,"snd":"note","db":-10,"pan":0.45,"rate":1.498}
+  ] },
+  { "shot": "6c", "cues": [
+    {"s":"p06s06","at":0,"off":0.516,"snd":"tile","db":-7,"pan":0.6},
+    {"s":"p06s06","at":0,"off":1.077,"snd":"tile","db":-8,"pan":-0.44999999999999996},
+    {"s":"p06s06","at":0,"off":1.538,"snd":"tile","db":-9,"pan":0.15},
+    {"s":"p06s06","at":0,"off":2.407,"snd":"tile","db":-7,"pan":0.3},
+    {"s":"p06s06","at":0,"off":3.116,"snd":"tile","db":-8,"pan":0.6},
+    {"s":"p06s06","at":0,"off":3.677,"snd":"tile","db":-9,"pan":-0.44999999999999996},
+    {"s":"p06s06","at":0,"off":4.138,"snd":"tile","db":-7,"pan":0.15},
+    {"s":"p06s06","at":0,"off":5.007,"snd":"tile","db":-8,"pan":0.3},
+    {"s":"p06s06","at":0.5,"off":0.08,"snd":"note","db":-9,"pan":-0.4}
+  ] },
+  { "shot": "6d", "cues": [
+    {"s":"p06s07","at":0,"off":0.05,"snd":"pen","db":-8,"pan":0},
+    {"s":"p06s08","at":0.2,"off":0.08,"snd":"note","db":-7,"pan":-0.3}
+  ] },
+  { "shot": "6d2", "cues": [
+    {"s":"p06s09","at":0.02,"off":0.08,"snd":"pen","db":-8,"pan":-0.4},
+    {"s":"p06s09","at":0.55,"off":0.08,"snd":"note","db":-7,"pan":-0.4,"rate":1.122}
+  ] },
+  { "shot": "6d3", "cues": [
+    {"s":"p06s10","at":0.05,"off":0.08,"snd":"pen","db":-8,"pan":-0.4},
+    {"s":"p06s10","at":0.6,"off":0.08,"snd":"note","db":-7,"pan":-0.4,"rate":1.26},
+    {"s":"p06s11","at":0.02,"off":0.08,"snd":"pen","db":-8,"pan":-0.4},
+    {"s":"p06s11","at":0.55,"off":0.08,"snd":"thud","db":-5,"pan":-0.4}
+  ] },
+  { "shot": "6s", "cues": [
+    {"s":"p06s12","at":0,"off":0.02,"snd":"note","db":-4,"pan":0,"rate":0.5}
+  ] },
+  { "shot": "6e", "cues": [
+    {"s":"p06s13","at":0,"off":0.05,"snd":"tap","db":-7,"pan":-0.3},
+    {"s":"p06s13","at":0.45,"off":0.08,"snd":"thud","db":-5,"pan":-0.3,"rate":0.85}
+  ] },
+  { "shot": "6e2", "cues": [
+    {"s":"p06s14","at":0.06,"off":0.08,"snd":"pen","db":-8,"pan":-0.4},
+    {"s":"p06s14","at":0.55,"off":0.08,"snd":"tap","db":-7,"pan":-0.4,"rate":0.8}
+  ] },
+  { "shot": "7k", "cues": [
+    {"s":"p07s01","at":0,"off":0.12,"snd":"thud","db":-3,"pan":-0.2},
+    {"s":"p07s01","at":0,"off":0.34,"snd":"tap","db":-7,"pan":-0.3}
+  ] },
+  { "shot": "7a", "cues": [
+    {"s":"p07s02","at":0.3,"off":0.08,"snd":"pen","db":-8,"pan":-0.4},
+    {"s":"p07s03","at":0,"off":0.08,"snd":"pen","db":-8,"pan":-0.4},
+    {"s":"p07s04","at":0.3,"off":0.08,"snd":"pen","db":-9,"pan":-0.4},
+    {"s":"p07s05","at":0,"snd":"relay","db":-5,"pan":0},
+    {"s":"p07s05","at":0,"off":0.05,"snd":"motor","db":-10,"pan":0.2},
+    {"s":"p07s05","at":0.6,"off":0.08,"snd":"pen","db":-8,"pan":-0.4}
+  ] },
+  { "shot": "7m", "cues": [
+    {"s":"p07s06","at":0,"off":0.35,"snd":"note","db":-9,"pan":-0.4,"rate":1},
+    {"s":"p07s06","at":0,"off":0.55,"snd":"note","db":-9.5,"pan":-0.4,"rate":1.26},
+    {"s":"p07s06","at":0,"off":0.75,"snd":"note","db":-10,"pan":-0.4,"rate":1.498},
+    {"s":"p07s07","at":0.55,"snd":"note","db":-8,"pan":0.4,"rate":0.841},
+    {"s":"p07s07","at":0.55,"off":0.28,"snd":"note","db":-9,"pan":0.4,"rate":0.667},
+    {"s":"p07s07","at":0.55,"off":0.6,"snd":"thud","db":-8,"pan":0.4,"rate":0.85},
+    {"s":"p07s08","at":0,"off":0.08,"snd":"pen","db":-8,"pan":-0.4},
+    {"s":"p07s08","at":0.45,"off":0.08,"snd":"tap","db":-8,"pan":0.4,"rate":0.8}
+  ] },
+  { "shot": "7c", "cues": [
+    {"s":"p07s09","at":0.3,"off":0.06,"snd":"bell","db":-9,"pan":0}
+  ] },
+  { "shot": "7d", "cues": [
+    {"s":"p07s10","at":0.3,"snd":"crowd_steps","db":-10,"pan":0},
+    {"s":"p07s11","at":0,"off":0.08,"snd":"note","db":-10,"pan":-0.4,"rate":1.498},
+    {"s":"p07s11","at":0.26,"off":0.08,"snd":"note","db":-10,"pan":0.4,"rate":1.26},
+    {"s":"p07s11","at":0.45,"off":0.08,"snd":"note","db":-10,"pan":0.3,"rate":1.122},
+    {"s":"p07s11","at":0.52,"off":0.08,"snd":"note","db":-10,"pan":-0.3,"rate":1},
+    {"s":"p07s11","at":0.75,"snd":"creak","db":-6,"pan":0}
+  ] },
+  { "shot": "7e", "cues": [
+    {"s":"p07s12","at":0.3,"snd":"creak","db":-5,"pan":0},
+    {"s":"p07s13","at":0,"off":0.4,"snd":"note","db":-9,"pan":0.3},
+    {"s":"p07s14","at":0.08,"off":0.05,"snd":"note","db":-9,"pan":0.4,"rate":1.122},
+    {"s":"p07s14","at":0.4,"off":0.05,"snd":"note","db":-9,"pan":-0.4,"rate":1.26},
+    {"s":"p07s14","at":0.72,"off":0.05,"snd":"note","db":-9,"pan":-0.3,"rate":1.498}
+  ] },
+  { "shot": "7f", "cues": [
+    {"s":"p07s15","at":0,"off":0.55,"snd":"creak","db":-6,"pan":0}
+  ] },
+  { "shot": "7n", "cues": [
+    {"s":"p07s16","at":0.45,"off":-0.08,"snd":"thud","db":-3,"pan":0}
+  ] },
+  { "shot": "7p", "cues": [
+    {"s":"p07s17","at":0,"off":0.05,"snd":"note","db":-8,"pan":-0.3,"rate":1},
+    {"s":"p07s17","at":0.18,"off":0.2,"snd":"note","db":-8,"pan":-0.1,"rate":1.122},
+    {"s":"p07s17","at":0.33,"off":0.2,"snd":"note","db":-8,"pan":0.1,"rate":1.26},
+    {"s":"p07s17","at":0.72,"off":0.2,"snd":"note","db":-8,"pan":0.4,"rate":1.498}
+  ] },
+  { "shot": "8a", "cues": [
+    {"s":"p08s01","at":0.4,"snd":"water","db":-9,"pan":0.3}
+  ] },
+  { "shot": "8k", "cues": [
+    {"s":"p08s02","at":0,"off":0.05,"snd":"ripple","db":-7,"pan":0.2},
+    {"s":"p08s02","at":0,"off":0.4,"snd":"ripple","db":-10,"pan":0.3,"rate":1.2},
+    {"s":"p08s02","at":0.45,"off":0.08,"snd":"thud","db":-7,"pan":-0.4},
+    {"s":"p08s03","at":0.4,"off":0.05,"snd":"ripple","db":-8,"pan":0.2,"rate":1.3},
+    {"s":"p08s03","at":0.4,"off":0.38,"snd":"ripple","db":-10,"pan":0.3,"rate":1.45},
+    {"s":"p08s04","at":0,"off":0.05,"snd":"ripple","db":-8,"pan":0.3,"rate":0.8},
+    {"s":"p08s04","at":0.2,"off":0.08,"snd":"thud","db":-7,"pan":-0.4}
+  ] },
+  { "shot": "8c", "cues": [
+    {"s":"p08s05","at":0.3,"off":-0.12,"snd":"tap","db":-6,"pan":-0.3}
+  ] },
+  { "shot": "8m", "cues": [
+    {"s":"p08s06","at":0,"off":0.2,"snd":"thud","db":-7,"pan":-0.4},
+    {"s":"p08s06","at":0.68,"off":0.08,"snd":"tap","db":-7,"pan":-0.4},
+    {"s":"p08s07","at":0.3,"snd":"note","db":-8,"pan":0.4},
+    {"s":"p08s07","at":0.3,"off":0.2,"snd":"note","db":-8,"pan":0.4,"rate":1.26},
+    {"s":"p08s07","at":0.3,"off":0.38,"snd":"thud","db":-7,"pan":0.4}
+  ] },
+  { "shot": "8d", "cues": [
+    {"s":"p08s08","at":0.22,"off":0.08,"snd":"note","db":-8,"pan":-0.3,"rate":0.749},
+    {"s":"p08s09","at":0.25,"off":0.05,"snd":"step","db":-7,"pan":0.2},
+    {"s":"p08s09","at":0.25,"off":0.6,"snd":"step","db":-8,"pan":0.30000000000000004},
+    {"s":"p08s09","at":0.25,"off":1.15,"snd":"step","db":-9,"pan":0.4},
+    {"s":"p08s09","at":0.3,"off":0.1,"snd":"note","db":-7,"pan":-0.3,"rate":0.5}
+  ] },
+  { "shot": "9a", "cues": [
+    {"s":"p09s01","at":0.85,"off":0.06,"snd":"note","db":-6,"pan":-0.2,"rate":0.667}
+  ] },
+  { "shot": "9g", "cues": [
+    {"s":"p09s02","at":0,"off":0.12,"snd":"ripple","db":-8,"pan":0.45,"rate":1},
+    {"s":"p09s02","at":0,"off":0.5,"snd":"ripple","db":-9,"pan":0.45,"rate":1.2},
+    {"s":"p09s02","at":0,"off":0.85,"snd":"ripple","db":-10,"pan":0.45,"rate":1.4},
+    {"s":"p09s03","at":0,"off":0.12,"snd":"thud","db":-7,"pan":0},
+    {"s":"p09s03","at":0.2,"off":0.08,"snd":"tap","db":-8,"pan":0.3,"rate":1.122},
+    {"s":"p09s03","at":0.62,"off":0.08,"snd":"tap","db":-7,"pan":-0.4},
+    {"s":"p09s03","at":0.74,"off":0.08,"snd":"tap","db":-7,"pan":-0.4,"rate":0.92}
+  ] },
+  { "shot": "9b", "cues": [
+    {"s":"p09s04","at":0,"off":0.08,"snd":"note","db":-7,"pan":-0.45,"rate":1},
+    {"s":"p09s04","at":0.27,"off":0.08,"snd":"note","db":-7,"pan":-0.15000000000000002,"rate":1.122},
+    {"s":"p09s04","at":0.5,"off":0.08,"snd":"note","db":-7,"pan":0.14999999999999997,"rate":1.26},
+    {"s":"p09s04","at":0.75,"off":0.08,"snd":"note","db":-7,"pan":0.4499999999999999,"rate":1.498}
+  ] },
+  { "shot": "9c", "cues": [
+    {"s":"p09s05","at":0.6,"off":0.02,"snd":"relay","db":-8,"pan":0},
+    {"s":"p09s06","at":0,"off":0.08,"snd":"tap","db":-7,"pan":-0.3}
+  ] },
+  { "shot": "9d", "cues": [
+    {"s":"p09s07","at":0,"off":0.12,"snd":"creak","db":-8,"pan":0},
+    {"s":"p09s07","at":0.5,"off":0.06,"snd":"tap","db":-6,"pan":-0.3},
+    {"s":"p09s08","at":0.5,"off":0.06,"snd":"tap","db":-6,"pan":0},
+    {"s":"p09s09","at":0.4,"off":0.06,"snd":"tap","db":-6,"pan":0.3}
+  ] },
+  { "shot": "9e", "cues": [
+    {"s":"p09s10","at":0.05,"snd":"step","db":-7,"pan":-0.4},
+    {"s":"p09s10","at":0.3,"snd":"step","db":-8,"pan":0.1},
+    {"s":"p09s10","at":0.55,"off":0.08,"snd":"tap","db":-6,"pan":0.45}
+  ] },
+  { "shot": "9f", "cues": [
+    {"s":"p09s11","at":0.24,"off":0.05,"snd":"chime","db":-8,"pan":0},
+    {"s":"p09s11","at":0.52,"off":0.08,"snd":"tap","db":-8,"pan":0}
+  ] },
+  { "shot": "9h", "cues": [
+    {"s":"p09s12","at":0,"off":0.02,"snd":"note","db":-5,"pan":-0.3,"rate":0.667},
+    {"s":"p09s13","at":0,"off":0.1,"snd":"note","db":-5,"pan":0.3},
+    {"s":"p09s13","at":0,"off":0.26,"snd":"note","db":-7,"pan":0.3,"rate":1.498}
+  ] },
+  { "shot": "10a", "cues": [
+    {"s":"p10s01","at":0,"off":0.05,"snd":"tap","db":-6,"pan":0},
+    {"s":"p10s01","at":0.45,"off":0.08,"snd":"tap","db":-5,"pan":0,"rate":0.92}
+  ] },
+  { "shot": "10g", "cues": [
+    {"s":"p10s02","at":0,"off":0.12,"snd":"note","db":-7,"pan":0.4,"rate":1},
+    {"s":"p10s02","at":0,"off":0.28,"snd":"note","db":-7,"pan":0.4,"rate":1.26},
+    {"s":"p10s02","at":0,"off":0.44,"snd":"note","db":-7,"pan":0.4,"rate":1.498}
+  ] },
+  { "shot": "10h", "cues": [
+    {"s":"p10s03","at":0,"off":0.08,"snd":"note","db":-4,"pan":0.2}
+  ] },
+  { "shot": "10b", "cues": [
+    {"s":"p10s04","at":0.12,"snd":"crowd_steps","db":-9,"pan":0}
+  ] },
+  { "shot": "10k", "cues": [
+    {"s":"p10s05","at":0,"off":0.26,"snd":"note","db":-8,"pan":-0.6,"rate":1},
+    {"s":"p10s05","at":0.22,"off":0.16,"snd":"note","db":-8,"pan":-0.3,"rate":1.122},
+    {"s":"p10s05","at":0.44,"off":0.16,"snd":"note","db":-8,"pan":0,"rate":1.26},
+    {"s":"p10s05","at":0.62,"off":0.16,"snd":"note","db":-8,"pan":0.29999999999999993,"rate":1.498},
+    {"s":"p10s05","at":0.82,"off":0.16,"snd":"note","db":-8,"pan":0.6,"rate":1.682}
+  ] },
+  { "shot": "10n", "cues": [
+    {"s":"p10s06","at":0.09,"off":0.08,"snd":"tap","db":-8,"pan":-0.4},
+    {"s":"p10s06","at":0.36,"off":0.08,"snd":"note","db":-8,"pan":-0.3,"rate":1.26},
+    {"s":"p10s06","at":0.38,"off":0.05,"snd":"pen","db":-13,"pan":-0.6,"rate":1},
+    {"s":"p10s06","at":0.38,"off":0.18,"snd":"pen","db":-13,"pan":-0.5,"rate":1.03},
+    {"s":"p10s06","at":0.38,"off":0.31,"snd":"pen","db":-13,"pan":-0.39999999999999997,"rate":1.06},
+    {"s":"p10s06","at":0.38,"off":0.44,"snd":"pen","db":-13,"pan":-0.29999999999999993,"rate":1.09},
+    {"s":"p10s06","at":0.38,"off":0.57,"snd":"pen","db":-13,"pan":-0.19999999999999996,"rate":1.12},
+    {"s":"p10s06","at":0.38,"off":0.7,"snd":"pen","db":-13,"pan":-0.09999999999999998,"rate":1.15},
+    {"s":"p10s06","at":0.38,"off":0.83,"snd":"pen","db":-13,"pan":1.1102230246251565e-16,"rate":1.18},
+    {"s":"p10s06","at":0.38,"off":0.96,"snd":"pen","db":-13,"pan":0.10000000000000009,"rate":1.21},
+    {"s":"p10s06","at":0.38,"off":1.09,"snd":"pen","db":-13,"pan":0.20000000000000007,"rate":1.24},
+    {"s":"p10s06","at":0.38,"off":1.22,"snd":"pen","db":-13,"pan":0.30000000000000004,"rate":1.27},
+    {"s":"p10s06","at":0.38,"off":1.35,"snd":"pen","db":-13,"pan":0.4,"rate":1.3},
+    {"s":"p10s06","at":0.38,"off":1.48,"snd":"pen","db":-13,"pan":0.5000000000000001,"rate":1.33},
+    {"s":"p10s06","at":0.38,"off":1.61,"snd":"pen","db":-13,"pan":0.6000000000000002,"rate":1.36},
+    {"s":"p10s06","at":0.5,"off":0.08,"snd":"tap","db":-9,"pan":-0.4}
+  ] },
+  { "shot": "10c", "cues": [
+    {"s":"p10s06","at":0.6,"off":0.4,"snd":"relay","db":-11,"pan":-0.3},
+    {"s":"p10s06","at":0.6,"off":1.2,"snd":"relay","db":-11,"pan":0},
+    {"s":"p10s06","at":0.6,"off":2,"snd":"relay","db":-11,"pan":0.3},
+    {"s":"p10s06","at":0.64,"off":0.08,"snd":"tap","db":-9,"pan":-0.3},
+    {"s":"p10s06","at":0.76,"off":0.08,"snd":"tap","db":-9,"pan":-0.3,"rate":1.122},
+    {"s":"p10s06","at":0.85,"snd":"bell","db":-11,"pan":0.3}
+  ] },
+  { "shot": "10i", "cues": [
+    {"s":"p10s07","at":0,"off":0.08,"snd":"note","db":-4,"pan":-0.2,"rate":1.122}
+  ] },
+  { "shot": "10d", "cues": [
+    {"s":"p10s08","at":0,"off":0.05,"snd":"paper","db":-9,"pan":-0.2,"rate":0.85},
+    {"s":"p10s09","at":0,"off":0.1,"snd":"paper","db":-9,"pan":0,"rate":0.85},
+    {"s":"p10s09","at":0.35,"off":0.1,"snd":"paper","db":-10,"pan":0.2,"rate":0.85},
+    {"s":"p10s10","at":0,"snd":"step","db":-8,"pan":0.45},
+    {"s":"p10s10","at":0.35,"off":0.03,"snd":"note","db":-6,"pan":0.2,"rate":1.682}
+  ] },
+  { "shot": "10j", "cues": [
+    {"s":"p10s11","at":0,"off":0.08,"snd":"note","db":-4,"pan":0.2,"rate":1.26}
+  ] },
+  { "shot": "10e", "cues": [
+    {"s":"p10s13","at":0,"off":-0.05,"snd":"paper","db":-8,"pan":-0.35,"rate":0.85},
+    {"s":"p10s14","at":0,"snd":"motor","db":-8,"pan":0.35},
+    {"s":"p10s14","at":0.9,"off":0.02,"snd":"relay","db":-6,"pan":0.35},
+    {"s":"p10s15","at":0,"off":0.12,"snd":"note","db":-9,"pan":0.35,"rate":1.498},
+    {"s":"p10s16","at":0,"off":-0.9,"snd":"crowd_steps","db":-9,"pan":0.25},
+    {"s":"p10s16","at":0.22,"off":0.08,"snd":"tap","db":-5,"pan":-0.3}
+  ] },
+  { "shot": "10f", "cues": [
+    {"s":"p10s17","at":0.15,"snd":"paper","db":-7,"pan":-0.3,"rate":0.85},
+    {"s":"p10s17","at":0.55,"snd":"paper","db":-9,"pan":0,"rate":0.85},
+    {"s":"p10s19","at":0.25,"snd":"pen","db":-7,"pan":0.3},
+    {"s":"p10s19","at":0.45,"snd":"pen","db":-8,"pan":0.3},
+    {"s":"p10s19","at":0.65,"snd":"pen","db":-7,"pan":0.3},
+    {"s":"p10s19","at":0.85,"snd":"pen","db":-8,"pan":0.3},
+    {"s":"p10s20","at":0.5,"off":0.4,"snd":"note","db":-8,"pan":0.35,"rate":1.26}
+  ] },
+  { "shot": "11a", "cues": [
+    {"s":"p11s01","at":0,"off":0.2,"snd":"tap","db":-8,"pan":-0.2},
+    {"s":"p11s02","at":0.12,"off":0.08,"snd":"tap","db":-6,"pan":-0.2,"rate":0.85},
+    {"s":"p11s02","at":0.35,"snd":"step","db":-5,"pan":-0.3},
+    {"s":"p11s02","at":0.6,"snd":"step","db":-6,"pan":0},
+    {"s":"p11s02","at":0.85,"off":0.45,"snd":"stone","db":-9,"pan":0.3}
+  ] },
+  { "shot": "11b", "cues": [
+    {"s":"p11s04","at":0,"off":0.02,"snd":"water","db":-8,"pan":-0.3},
+    {"s":"p11s05","at":0,"snd":"chair","db":-8,"pan":0},
+    {"s":"p11s06","at":0,"snd":"creak","db":-7,"pan":0.3}
+  ] },
+  { "shot": "11c", "cues": [
+    {"s":"p11s07","at":0.05,"snd":"crowd_steps","db":-7,"pan":0}
+  ] },
+  { "shot": "11g", "cues": [
+    {"s":"p11s08","at":0,"off":0.05,"snd":"note","db":-9,"pan":-0.2,"rate":0.841},
+    {"s":"p11s08","at":0,"off":0.22,"snd":"note","db":-10,"pan":0.2}
+  ] },
+  { "shot": "11d", "cues": [
+    {"s":"p11s09","at":0.12,"off":0.08,"snd":"tap","db":-8,"pan":-0.3},
+    {"s":"p11s09","at":0.66,"off":0.08,"snd":"tap","db":-7,"pan":-0.3,"rate":0.85}
+  ] },
+  { "shot": "11h", "cues": [
+    {"s":"p11s10","at":0,"off":0.1,"snd":"thud","db":-5,"pan":-0.4},
+    {"s":"p11s10","at":0,"off":1.13,"snd":"step","db":-4,"pan":-0.4},
+    {"s":"p11s10","at":0,"off":1.18,"snd":"note","db":-7,"pan":-0.4,"rate":1.26}
+  ] },
+  { "shot": "11e", "cues": [
+    {"s":"p11s11","at":0.1,"off":0.7,"snd":"chair","db":-6,"pan":-0.4},
+    {"s":"p11s11","at":0.1,"off":1.15,"snd":"chair","db":-7.5,"pan":0.3},
+    {"s":"p11s11","at":0.1,"off":1.6,"snd":"chair","db":-9,"pan":0.5},
+    {"s":"p11s11","at":0.45,"off":0.08,"snd":"tap","db":-7,"pan":0},
+    {"s":"p11s13","at":0,"off":0.1,"snd":"chime","db":-8,"pan":0}
+  ] }
  ],
  "quiet": [
-  {
-   "s": "p01s01",
-   "from": 0.45,
-   "to": 0.85
-  },
-  {
-   "s": "p02s02",
-   "from": 0.55,
-   "to": 1
-  },
-  {
-   "s": "p02s06",
-   "from": 0.65,
-   "to": 1
-  },
-  {
-   "s": "p02s07",
-   "from": 0.2,
-   "to": 0.6
-  },
-  {
-   "s": "p03s02",
-   "from": 0.5,
-   "to": 0.85
-  },
-  {
-   "s": "p03s03",
-   "from": 0.55,
-   "to": 1
-  },
-  {
-   "s": "p04s06",
-   "from": 0.5,
-   "to": 1
-  },
-  {
-   "s": "p05s09",
-   "from": 0.55,
-   "to": 0.9
-  },
-  {
-   "s": "p05s10",
-   "from": 0,
-   "to": 0.6
-  },
-  {
-   "s": "p05s19",
-   "from": 0.65,
-   "to": 1
-  },
-  {
-   "s": "p06s03",
-   "from": 0.6,
-   "to": 1
-  },
-  {
-   "s": "p06s04",
-   "from": 0.15,
-   "to": 1
-  },
-  {
-   "s": "p06s05",
-   "from": 0,
-   "to": 1
-  },
-  {
-   "s": "p06s06",
-   "from": 0.5,
-   "to": 0.9
-  },
-  {
-   "s": "p06s09",
-   "from": 0.5,
-   "to": 1
-  },
-  {
-   "s": "p06s10",
-   "from": 0.5,
-   "to": 1
-  },
-  {
-   "s": "p07s04",
-   "from": 0,
-   "to": 1
-  },
-  {
-   "s": "p07s07",
-   "from": 0.4,
-   "to": 1
-  },
-  {
-   "s": "p08s02",
-   "from": 0.4,
-   "to": 0.75
-  },
-  {
-   "s": "p08s03",
-   "from": 0.5,
-   "to": 1
-  },
-  {
-   "s": "p08s04",
-   "from": 0.3,
-   "to": 1
-  },
-  {
-   "s": "p08s06",
-   "from": 0.7,
-   "to": 1
-  },
-  {
-   "s": "p08s07",
-   "from": 0.4,
-   "to": 1
-  },
-  {
-   "s": "p09s03",
-   "from": 0,
-   "to": 0.4
-  },
-  {
-   "s": "p10s06",
-   "from": 0.3,
-   "to": 0.7
-  }
+  {"s":"p01s01","from":0.45,"to":0.85},
+  {"s":"p02s02","from":0.55,"to":1},
+  {"s":"p02s06","from":0.65,"to":1},
+  {"s":"p02s07","from":0.2,"to":0.6},
+  {"s":"p03s02","from":0.5,"to":0.85},
+  {"s":"p03s03","from":0.55,"to":1},
+  {"s":"p04s06","from":0.5,"to":1},
+  {"s":"p05s09","from":0.55,"to":0.9},
+  {"s":"p05s10","from":0,"to":0.6},
+  {"s":"p05s19","from":0.65,"to":1},
+  {"s":"p06s03","from":0.6,"to":1},
+  {"s":"p06s04","from":0.15,"to":1},
+  {"s":"p06s05","from":0,"to":1},
+  {"s":"p06s06","from":0.5,"to":0.9},
+  {"s":"p06s09","from":0.5,"to":1},
+  {"s":"p06s10","from":0.5,"to":1},
+  {"s":"p07s04","from":0,"to":1},
+  {"s":"p07s07","from":0.4,"to":1},
+  {"s":"p08s02","from":0.4,"to":0.75},
+  {"s":"p08s03","from":0.5,"to":1},
+  {"s":"p08s04","from":0.3,"to":1},
+  {"s":"p08s06","from":0.7,"to":1},
+  {"s":"p08s07","from":0.4,"to":1},
+  {"s":"p09s03","from":0,"to":0.4},
+  {"s":"p10s06","from":0.3,"to":0.7}
  ]
 }

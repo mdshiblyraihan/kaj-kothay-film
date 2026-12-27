@@ -62,7 +62,12 @@ for (const shot of cueFile.shots) for (const c of shot.cues) {
   if (!lib[c.snd]) throw new Error('unknown sound ' + c.snd);
   const k = used[c.snd] = (used[c.snd] || 0) + 1;
   const t = Math.round(when(c) * FPS) / FPS;
-  const src = lib[c.snd][(k - 1) % lib[c.snd].length];
+  let src = lib[c.snd][(k - 1) % lib[c.snd].length];
+  if (c.rate && c.rate !== 1) src = src.map(x => { // higher or lower pitch: resample
+    const y = new Float32Array(Math.floor((x.length - 1) / c.rate));
+    for (let i = 0; i < y.length; i++) { const p = i * c.rate, j = p | 0; y[i] = x[j] + (x[j + 1] - x[j]) * (p - j); }
+    return y;
+  });
   const g = db2a(EFFECT_PEAK + 6 + (c.db || 0) + ((k * 7) % 5 - 2) * 0.5); // small repeatable level variation
   const pan = (c.pan || 0) * 0.7;
   const gl = g * Math.min(1, 1 - pan), gr = g * Math.min(1, 1 + pan), at = Math.round(t * RATE);
@@ -91,12 +96,13 @@ plan.sections.forEach((sec, i) => {
   const s0 = Math.round(Math.max(0, a) * RATE), s1 = Math.min(N, Math.round(b * RATE));
   const seg = [new Float32Array(s1 - s0), new Float32Array(s1 - s0)];
   const [first, last] = sec.bars, loop = (last - first) * bar, src0 = tr.firstBar + first * bar;
-  const X = 0.08; // loop cross-fade
+  const X = 0.12; // loop cross-fade
   for (let n = s0; n < s1; n++) {
     const rel = n / RATE - from;
     const turn = Math.max(0, Math.floor(rel / loop)), pos = rel - turn * loop;
+    // the last X seconds of a turn fade into what leads up to the loop start, so the join itself is continuous
     let g0 = 1, p1 = null, g1 = 0;
-    if (turn > 0 && pos < X) { const u = pos / X; g0 = Math.sin(u * Math.PI / 2); g1 = Math.cos(u * Math.PI / 2); p1 = src0 + loop + pos; }
+    if (pos > loop - X && from + (turn + 1) * loop < to) { const u = (pos - loop + X) / X; g0 = Math.cos(u * Math.PI / 2); g1 = Math.sin(u * Math.PI / 2); p1 = src0 + pos - loop; }
     const p0 = Math.round((src0 + pos) * RATE);
     for (let c = 0; c < 2; c++) {
       let v = (tr.pcm[c][p0] || 0) * g0;

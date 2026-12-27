@@ -180,6 +180,25 @@ function sample(x, at, file, amp, rate = 1, cut = 4000, length = 0.6) {
   }
 }
 
+// The card family: a block arrives (thud), a number lands (note, pitched by the cue's rate),
+// tiles or small things follow one another (ripple), a step breaks up (crumble).
+Object.assign(SOUNDS, {
+  thud: [0.5, 0.22, (x, r, p) => {
+    sample(x, 0, 'wood_hit_07.ogg', 0.8, 0.45 * p, 1200);
+    mode(x, 0, 96 * p, 0.07, 0.55, 0.006); mode(x, 0, 192 * p, 0.035, 0.2, 0.006);
+  }],
+  note: [1.0, 0.35, x => {
+    mode(x, 0, 587.33, 0.24, 0.6, 0.006); mode(x, 0, 1174.66, 0.09, 0.1, 0.006); mode(x, 0, 2290, 0.03, 0.04);
+  }],
+  ripple: [0.7, 0.2, (x, r, p) => {
+    for (let i = 0; i < 7; i++) sample(x, i * 0.058 + (i ? r() * 0.015 : 0), 'wood_hit_08.ogg', 0.55 * (1 - i / 10), (1.25 + r() * 0.2) * p, 3000, 0.07);
+  }],
+  crumble: [1.5, 0.3, (x, r, p) => {
+    sample(x, 0, 'wood_hit_07.ogg', 0.9, 0.55 * p, 1600);
+    for (let i = 0; i < 18; i++) sample(x, 0.05 + i * 0.055 + r() * 0.04, 'wood_hit_08.ogg', 0.45 * (1 - i / 22) * (0.5 + r() * 0.5), 0.6 + r() * 0.8, 1500, 0.09);
+  }],
+});
+
 // recorded versions; same [length, room, painter] shape as SOUNDS, which they replace
 const RECORDED = {
   tap: [0.35, 0.2, (x, r, p) => {

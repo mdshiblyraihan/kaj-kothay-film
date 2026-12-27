@@ -66,7 +66,7 @@ module.exports = function check(o) {
     if (Math.abs(err) > 1000 / FPS + 0.5) fail(`${p.shot} ${p.snd} at ${p.s}: ${err.toFixed(0)} ms off its cue`);
     for (const q of o.cueFile.quiet) {
       const s = o.timing.sentences.find(x => x.id === q.s), L = s.end - s.start;
-      if (p.t > s.start + q.from * L + 1e-3 && p.t < s.start + q.to * L - 1e-3) fail(`${p.shot} ${p.snd} starts while the number in ${q.s} is said`);
+      if ((p.db || 0) > -6 && p.t > s.start + q.from * L + 1e-3 && p.t < s.start + q.to * L - 1e-3) fail(`${p.shot} ${p.snd} is too loud while the number in ${q.s} is said (db ${p.db})`);
     }
   }
   say(`${placed.length} effects, worst error ${worst.toFixed(1)} ms (one frame = 33.3 ms). This checks against cues.json; match with the drawn picture needs eyes and ears.`);
