@@ -173,7 +173,7 @@ shot({id:'2d',from:['p02s07'],to:['p02s08',1],draw(g,s){
  rickshaw(S,{x:-11+s.t*1.5,y:3.75,turn:face(1,0),s:s.t*1.5,driver:{v:5,col:1,wear:'lungi'}});
  S.render(g);S.checkHeights();
  for(const w of P2_WORK)if(w.word)flat(g,cam,w.x,1.08,0,g=>text(g,[[w.word,50,500]],0,0,{align:'center',in:s.since('p02s08',w.at)}));
- flat(g,cam,-8.55,5.5,0,g=>{
+ flat(g,cam,-8.55,5.95,0,g=>{
   text(g,[['২০০ কোটির বেশি',116,600,CORAL]],0,0,{in:s.since('p02s07',.62)});
   text(g,[['অনানুষ্ঠানিক কাজ',90,200]],4,118,{in:s.since('p02s07',.8)});
  });

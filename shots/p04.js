@@ -120,7 +120,7 @@ function p4_ghost(S,x,y,a){
 }
 function p4_columns(g,s){
  const gap=inout(prog(s.t,s.cue('p04s06',.45),s.cue('p04s06',.95)));
- const cam=camera({k:61,yaw:-7*DEG,el:54*DEG,sx:1185,sy:452}).zoom(1+.015*prog(s.t,s.cue('p04s05'),s.cue('p04s06',1))+.04*gap,1560,600);
+ const cam=camera({k:61,yaw:-7*DEG,el:54*DEG,sx:1228,sy:452}).zoom(1+.015*prog(s.t,s.cue('p04s05'),s.cue('p04s06',1))+.04*gap,1560,600);
  const S=scene(cam).clearText({source:P4_SRC,strict:true});
  const young=(i,seed,y0)=>{const[x,y]=p4_slot(i,y0,5,.86,.84);return{x,y,...look(i,seed),dir:(hash(i+seed)-.5)*.8+sway(s.t,i+seed)}};
  let a=0,b=0;const lost=s.since('p04s06',.62);

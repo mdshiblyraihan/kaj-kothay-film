@@ -185,11 +185,11 @@ function p1d_wires(){
  const out=[],A=3.2;
  const rows=[-4,-2.4,-.8,.8,2.4,4];                      // inner and outer columns take alternate rows
  for(const s of[-1,1])rows.forEach((y,i)=>{
-  const x=s*(i%2?10.7:6.5),pin=(i-2.5)*.8,dy=y-pin,bx=s*(A+.55);
+  const x=s*(i%2?10.7:6.5),pin=(i-2.5)*.8,dy=y-pin,bx=s*(A+.3);
   out.push({x,y,i:out.length,path:[[s*A,pin],[bx,pin],[bx+s*Math.abs(dy),y],[x-s*.98,y]]});
  });
  for(const x of[-2.4,0,2.4])out.push({x,y:-6.7,i:out.length,path:[[x*.8,-A],[x*.8,-3.8],[x,-3.8-Math.abs(x*.2)],[x,-6.05]]});
- for(const x of[-2.4,0,2.4])out.push({x,y:6.7,i:out.length,path:[[x*.8,A],[x*.8,3.8],[x,3.8+Math.abs(x*.2)],[x,5.55]]});
+ for(const x of[-2.4,0,2.4])out.push({x,y:6.7,i:out.length,path:[[x*.8,A],[x*.8,3.8],[x,3.8+Math.abs(x*.2)],[x,5.3]]});
  return out;
 }
 shot({id:'1d',from:['p01s05'],to:['p01s05',1],draw(g,s){
