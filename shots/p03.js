@@ -6,7 +6,7 @@ shot({id:'3a',from:['p03s01'],to:['p03s02',1],draw(g,s){
  const cam=camera({k:66,el:55*DEG,sun:[1.25,.62]}).zoom(1+.035*inout(s.u),960,720);
  const people=s.once('people',()=>{
   const base=camera({k:66,el:55*DEG});
-  const pts=loose(P3_TOTAL,[90,505,1840,975],86,{seed:21,squash:1.25,keep:(x,y)=>!(x<660&&y>955)&&!(x>1500&&y>965)});
+  const pts=loose(P3_TOTAL,[90,505,1840,975],76,{seed:21,squash:1.25,keep:(x,y)=>!(x<660&&y>955)&&!(x>1500&&y>965)});
   return pts.map((q,i)=>{const[x,y]=base.toWorld(...q);return{x,y,sx:q[0],...look(i,3)}});
  });
  assertCount(people.length,P3_TOTAL,'3a');
