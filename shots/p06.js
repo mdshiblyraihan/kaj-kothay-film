@@ -2,7 +2,7 @@
 /* Part 6 "no more buildings?": 6a .. 6e. Uses the object kit and the solid kit of p05.js (P5K). */
 (()=>{
 const{box,prismX,prismY,prismZ,cylX,cylY,cylZ,paint,cast,far,plane,fillR,dot,line3,obj,flatQuad,hits,lie,wall}=P5K;
-const WATER='#b2d4d1';
+const WATER='#0c5a5f',FLOOR='#0c5a5f';
 
 /* a block of flats: the kit apartment with a rooftop stair room */
 function flats(S,{x,y,w=6,d=5,floors=5,fh=1.55,bays=4,mat='white'}){
@@ -51,9 +51,9 @@ shot({id:'6a',from:['p06s01'],to:['p06s02',1],draw(g,s){
  const S=scene(cam);
  S.decal((g,c)=>{
   groundPoly(g,c,[[-80,bankN],[80,bankN],[80,bankS],[-80,bankS]],{fill:WATER});
-  for(const[y,col]of[[bankN,'#eff5f4'],[bankS,'#eff5f4']])groundPoly(g,c,[[-80,y],[80,y]],{stroke:col,width:9,close:false});
-  for(const y of city.streets)if(y<bankN-1||y>bankS+1)groundPoly(g,c,[[-80,y],[80,y]],{stroke:'#d3e6e4',width:3.4*c.k*.77,close:false});
-  const R=rng(9);for(let i=0;i<110;i++){const x=R.range(-60,60),y=R.range(bankN+1,bankS-1),p=c.p(x+((s.t*.55)%3),y);g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=2.2;g.lineCap='round';g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[0]+R.range(14,40),p[1]-R.range(2,9));g.stroke()}
+  for(const[y,col]of[[bankN,'#3fa39e'],[bankS,'#3fa39e']])groundPoly(g,c,[[-80,y],[80,y]],{stroke:col,width:6,close:false});
+  for(const y of city.streets)if(y<bankN-1||y>bankS+1)groundPoly(g,c,[[-80,y],[80,y]],{stroke:'#0a4a50',width:3.4*c.k*.77,close:false});
+  const R=rng(9);for(let i=0;i<110;i++){const x=R.range(-60,60),y=R.range(bankN+1,bankS-1),p=c.p(x+((s.t*.55)%3),y);g.strokeStyle='rgba(169,198,197,.4)';g.lineWidth=2.2;g.lineCap='round';g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[0]+R.range(14,40),p[1]-R.range(2,9));g.stroke()}
  });
  const corner=[[1500,975],[1960,975],[1960,1100],[1500,1100]];
  for(const b of city.B){if(b.mosque){mosque(S,b.x,b.y);continue}
@@ -62,6 +62,7 @@ shot({id:'6a',from:['p06s01'],to:['p06s02',1],draw(g,s){
  for(const[x,y,k]of city.trees)tree(S,{x,y,scale:1.5,seed:k});
  /* boats stay on the water, well clear of the words */
  const bt=(px,py,dir,sp,sh)=>{const[x,y]=base.toWorld(px,py),bx=x+dir*s.t*sp;boat(S,{x:bx,y,turn:dir>0?-Math.PI/2:Math.PI/2,scale:1.45,shelter:sh});
+  S.decal((g,c)=>{for(const w of[-1,1])groundPoly(g,c,[[bx-dir*1.6,y+w*.55],[bx-dir*4.6,y+w*1.35]],{stroke:'#a9c6c5',width:3,close:false})});
   if(!sh)S.person({x:bx-dir*1.5,y,z:.5,dir:face(dir,0),pose:'push',...look(px,61)})};
  bt(330,830,-1,.5,true);bt(250,1010,1,.6,false);bt(520,985,-1,.45,false);
  /* rickshaws and buses on the two streets beside the river */
@@ -78,54 +79,6 @@ shot({id:'6a',from:['p06s01'],to:['p06s02',1],draw(g,s){
   text(g,[['আর হবে ',232,600],['না?',232,600,CORAL]],0,0,{in:s.since('p06s02',.05)});
  });
  credit(g);
-}});
-
-/* ============================ 6b: the city grows outward and up, three times ============================ */
-shot({id:'6b',from:['p06s03'],to:['p06s05',1],draw(g,s){
- const base=camera({k:25,yaw:-6*DEG,el:56*DEG,sx:960,sy:540});
- const zoom=lerp(1.42,1,inout(prog(s.t,s.cue('p06s04',-.1),s.cue('p06s05',.45))));
- const cam=base.zoom(zoom,60,900);
- /* band edges in world x; the widths follow the people added: 1.74, then 1.92, then 1.34 crore (and more) */
- const X0=-37,W3=74,EDGE=[X0,X0+W3*1.74/5,X0+W3*3.66/5,X0+W3];
- const FY=650,SL=Math.tan(6*DEG)*base.SE,front=base.toWorld(960,FY)[1];
- /* buildings drawn per band, in proportion to the people added: 1.74, 1.92, 1.34 crore */
- const COUNT=[26,29,20],ADD=[1.74,1.92,1.34],ROWS=5;
- assert(COUNT.every((n,i)=>Math.abs(n/ADD[i]-15)<.2),'6b: buildings in proportion');
- const data=s.once('city',()=>{
-  const R=rng(71),B=[];
-  for(let band=0;band<3;band++){const a=EDGE[band]+.9,bw=EDGE[band+1]-EDGE[band]-1.8;
-   for(let j=0;j<ROWS;j++){const n=Math.floor(COUNT[band]/ROWS)+((j*2+1)%ROWS<COUNT[band]%ROWS?1:0),px=bw/n;
-    for(let i=0;i<n;i++){const x=a+(i+.5)*px+R.range(-.45,.45),y=front-3-j*5.2+R.range(-.6,.6);
-     B.push({x,y,band,late:(x-EDGE[band])/(bw+1.8),w:R.range(2.6,3.5),d:R.range(2.4,3.1),f:[R.pick([1,2,3,4,6]),R.int(3),R.int(3)],mat:R.pick(['white','white','white','pale','mid']),tank:R()<.6,fh:R.pick([.58,.66,.74])})}}}
-  assertCount(B.length,75,'6b buildings');
-  return B.sort((p,q)=>p.y-q.y);
- });
- const t2=s.since('p06s04',-.05),t3=s.since('p06s05',.02);
- const S=scene(cam);
- S.decal((g,c)=>{
-  const R=rng(5);
-  /* paddy land the city will cover */
-  for(let j=0;j<7;j++)for(let i=0;i<14;i++){const x=X0+2.8+i*5.6,y=front-2.4-j*4.6;groundPoly(g,c,rect(x,y,5.2,4.2),{fill:R()<.5?'#ddecea':'#e1eeec'});
-   for(let k=-1;k<=1;k++)groundPoly(g,c,[[x-2.4,y+k*1.1],[x+2.4,y+k*1.1]],{stroke:'#c7dfdd',width:2,close:false})}
-  [0,1,2].forEach(i=>{if(i==1&&t2<0||i==2&&t3<0)return;
-   groundPoly(g,c,[[EDGE[i]+.3,front],[EDGE[i+1]-.3,front]],{stroke:i==2?CORAL:INK,width:7,close:false,dash:i==2?[24,16]:null});
-   if(i)groundPoly(g,c,[[EDGE[i],front],[EDGE[i],front-36]],{stroke:'#47a8a3',width:3,dash:[12,10],close:false})});
- });
- for(const b of data){
-  const born=b.band==0?1:b.band==1?out((t2-b.late*.7)/.6):out((t3-b.late*.8)/.6);
-  if(born<=0)continue;
-  const up=out((t2-b.late*.5)/1.0),up3=out((t3-b.late*.5)/1.0);
-  const fl=b.band==0?b.f[0]+b.f[1]*up+b.f[2]*up3:b.band==1?(b.f[0]+b.f[2]*up3)*born:b.f[0]*born;
-  apartment(S,{x:b.x,y:b.y,w:b.w,d:b.d,floors:Math.max(.15,fl),floorH:b.fh,bays:3,mat:b.mat,tank:b.tank});
- }
- S.render(g);
- /* three columns on one baseline grid along the ground, equal gaps */
- const col=(X,year,num,at,color=INK,yearAt=at)=>flat(g,cam,base.toWorld(X,FY+(960-X)*SL)[0],front,0,g=>{
-  text(g,[[year,58,200]],4,88,{in:yearAt});text(g,[[num,110,600,color]],0,222,{in:at-.08})});
- col(100,'বৃহত্তর ঢাকার মানুষ, ২০০০','১.৭৪ কোটি',s.since('p06s03',.55),INK,s.since('p06s03',.12));
- col(720,'এখন','৩.৬৬ কোটি',s.since('p06s04',.1));
- col(1390,'২০৫০ সালে ছাড়াবে','৫ কোটি',s.since('p06s05',.25),CORAL);
- source(g,'জাতিসংঘ, UN DESA ২০২৫');credit(g);
 }});
 
 /* ============================ 6c: new floor, every day ============================ */
@@ -150,12 +103,13 @@ shot({id:'6c',from:['p06s06'],to:['p06s06',1],draw(g,s){
   return{...r,n,f:f*PER,placed};
  });
  S.decal((g,c)=>{
-  groundPoly(g,c,[[-60,-40],[60,-40],[60,40],[-60,40]],{fill:'#bcdad7'});
-  for(let i=-30;i<30;i++)groundPoly(g,c,[[i*TL,-40],[i*TL,40]],{stroke:'#a0cbc8',width:2,dash:[10,12],close:false});
-  for(const r of state)groundPoly(g,c,[[-60,r.y+TL/2],[60,r.y+TL/2]],{stroke:'#a0cbc8',width:2,dash:[10,12],close:false});
+  groundPoly(g,c,[[-60,-40],[60,-40],[60,40],[-60,40]],{fill:GROUND});
+  for(let i=-30;i<30;i++)groundPoly(g,c,[[i*TL,-40],[i*TL,40]],{stroke:'#10585d',width:2,dash:[10,12],close:false});
+  for(const r of state)groundPoly(g,c,[[-60,r.y+TL/2],[60,r.y+TL/2]],{stroke:'#10585d',width:2,dash:[10,12],close:false});
   for(const r of state)for(let i=-30;i<=r.placed;i++){const x=i*TL;
    const p=c.p(x,r.y);if(p[0]<-90||p[0]>2010||p[1]<-70||p[1]>1150)continue;
-   groundPoly(g,c,rect(x,r.y,TL-.05,TL-.05),{fill:hash(i*5.1+r.j)<.5?'#f1f6f5':'#edf4f3'});}
+   const age=i==r.placed?clamp((r.f>=GO+DOWN?r.f-GO-DOWN:r.f+PER-GO-DOWN)/1.4):1;
+   groundPoly(g,c,rect(x,r.y,TL-.07,TL-.07),{fill:mix('#f3f7f6',hash(i*5.1+r.j)<.5?'#0c5a5f':'#0e6064',age)});}
  });
  /* one layer in each row: brings a tile to the edge, sets it, goes back for the next */
  for(const r of state){
@@ -231,7 +185,7 @@ shot({id:'6d',from:['p06s07'],to:['p06s08',1],draw(g,s){
  const base=camera({k:134,yaw:9*DEG,el:46*DEG,sx:960,sy:362});
  const cam=base.zoom(.97+.05*inout(s.u),960,362);
  const S=scene(cam);
- S.decal((g,c)=>groundPoly(g,c,circlePts(0,-.2,5.6,80).map(([x,y])=>[x,-.2+(y+.2)*.45]),{fill:'#deecea'}));
+ S.decal((g,c)=>groundPoly(g,c,circlePts(0,-.2,5.6,80).map(([x,y])=>[x,-.2+(y+.2)*.45]),{fill:FLOOR}));
  folk(S,s,[[-4.6,-.7],[-3.3,.5],[-2.6,-1.3],[-1.4,.1],[-.6,-1.1],[.4,.55],[1.1,-1.35],[1.9,.05],[2.8,-.9],[3.6,.6],[4.5,-.45],[-.2,-.15]].map(([x,y],i)=>[x,y,(hash(i*9)-.5)*1.2]));
  S.render(g);S.checkHeights();
  lie(g,cam,base,215,632,g=>{
@@ -358,11 +312,11 @@ function yard(S,x,y){
  const fr=box(mx-.9,mx+.7,my-.55,my+.55,.35,.55,'ink'),wh=[-.7,.5].map(a=>cylY(my+.55,my+.75,mx+a,.35,.35,'ink',16));
  S.item({x:mx,y:my,shadow:(g,c)=>{cast(g,c,drum);cast(g,c,fr)},draw:(g,c)=>{paint(g,c,fr,false);for(const q of wh)paint(g,c,q,false);paint(g,c,drum,false);paint(g,c,lip,false)}});
 }
-shot({id:'6e',from:['p06s12'],to:['p06s13',1],draw(g,s){
+shot({id:'6e',from:['p06s13'],to:['p06s13',1],draw(g,s){
  const base=camera({k:26,yaw:-24*DEG,el:30*DEG,sx:1445,sy:715,sun:[1.0,.6]});
  const cam=base.zoom(.985+.04*inout(s.u),1420,700);
  const S=scene(cam);
- S.decal((g,c)=>groundPoly(g,c,rect(1,1,30,19),{fill:'#deecea'}));
+ S.decal((g,c)=>groundPoly(g,c,rect(1,1,30,19),{fill:FLOOR}));
  tower(S,0,0,6);
  crane(S,9.8,-1.5,{h:21,L:16,back:5.5});
  yard(S,-6.5,8);
@@ -371,8 +325,7 @@ shot({id:'6e',from:['p06s12'],to:['p06s13',1],draw(g,s){
  crowd.forEach((p,i)=>{const[px,py]=base.p(p.x,p.y);if(py>1045||px>1540&&py>975)return;S.person({...p,dir:p.dir+sway(s.t,i)})});   // none behind the credit
  S.render(g);S.checkHeights();
  wall(g,cam,base,150,715,g=>{
-  text(g,[['তবে সাবধান',62,500,SUB]],10,-505,{in:s.since('p06s12',.05)});
-  text(g,[['প্রয়োজন আছে,',132,200]],6,-345,{in:s.since('p06s13',.02)});
+  text(g,[['প্রয়োজন আছে,',132,200]],6,-345,{in:s.t+.3});
   text(g,[['টাকা নেই',288,600,CORAL]],0,0,{in:s.since('p06s13',.45)});
  });
  credit(g);

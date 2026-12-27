@@ -3,6 +3,7 @@
    A solid is a convex shape: {f:[{p:[[x,y,z]..], m}], v:[all corners]}. Convex means its visible faces never
    overlap each other, so only whole solids have to be ordered (far to near). */
 const P5K=(()=>{
+const FLOOR='#0c5a5f';
 const MT=Object.assign({},MAT,{
  glass:{top:'#0c6c6c',front:'#06393e',side:'#022428'},
  steel:{top:'#e2eeec',front:'#79bcb8',side:'#148d88'},
@@ -72,7 +73,7 @@ function flatQuad(cam,X,Y,angle,x0,y0,x1,y1){
 }
 const hits=(poly,pts)=>pts.some(p=>inPoly(p[0],p[1],poly))||poly.some(p=>inPoly(p[0],p[1],hull(pts.slice())));
 /* soft smoke puffs rising from a point */
-function smoke(g,cam,x,y,z,t,{n=5,r=.35,rise=2.4,drift=1.1,col='#3fa39e',speed=.45,a=.5}={}){
+function smoke(g,cam,x,y,z,t,{n=5,r=.35,rise=2.4,drift=1.1,col='#a9c6c5',speed=.45,a=.62}={}){
  for(let i=0;i<n;i++){const u=((t*speed+i/n)%1+1)%1,[px,py]=cam.p(x+drift*u,y,z+rise*u);
   g.save();g.globalAlpha=a*Math.min(1,u*5)*(1-u);const R=r*cam.k*(.5+u*1.2);dot(g,px,py,R,col);dot(g,px+R*.7,py+R*.15,R*.66,col);g.restore()}
 }
@@ -121,11 +122,11 @@ function truck(S,{x,y,nose=1,key}){
 function lie(g,cam,base,px,py,draw,angle=0){const[x,y]=base.toWorld(px,py);flat(g,cam,x,y,angle,draw)}
 /* words standing upright along the same axis, like lettering on a wall that runs beside the object */
 function wall(g,cam,base,px,py,draw){const[x,y]=base.toWorld(px,py),[ax,ay]=cam.p(x,y);g.save();g.transform(cam.c,cam.s*cam.SE,0,1,ax,ay);draw(g);g.restore()}
-return{lie,wall,MT,solid,loft,box,prismX,prismY,prismZ,cylX,cylY,cylZ,circ,rrect,paint,cast,far,plane,fillR,dot,line3,obj,flatQuad,hits,smoke,factory,truck};
+return{FLOOR,lie,wall,MT,solid,loft,box,prismX,prismY,prismZ,cylX,cylY,cylZ,circ,rrect,paint,cast,far,plane,fillR,dot,line3,obj,flatQuad,hits,smoke,factory,truck};
 })();
 
 (()=>{
-const{box,prismX,prismY,prismZ,cylX,cylY,cylZ,circ,rrect,paint,cast,far,plane,fillR,dot,line3,obj,flatQuad,hits,smoke,factory,truck,solid,lie,wall}=P5K;
+const{box,prismX,prismY,prismZ,cylX,cylY,cylZ,circ,rrect,paint,cast,far,plane,fillR,dot,line3,obj,flatQuad,hits,smoke,factory,truck,solid,lie,wall,FLOOR}=P5K;
 
 /* ============================ 5a: an endless field of factories ============================ */
 shot({id:'5a',from:['p05s01'],to:['p05s02',1],draw(g,s){
@@ -159,35 +160,6 @@ shot({id:'5a',from:['p05s01'],to:['p05s02',1],draw(g,s){
   text(g,[['কারখানা কি',150,200]],0,-270,{in:s.since('p05s01',.12)});
   text(g,[['সব হয়ে ',258,600],['গেছে?',258,600,CORAL]],-6,0,{in:s.since('p05s01',.6)});
  });
- credit(g);
-}});
-
-/* ============================ 5b: the year 2000, then what did not exist ============================ */
-shot({id:'5b',from:['p05s03'],to:['p05s04',1],draw(g,s){
- const cam=camera({k:30,el:56*DEG,yaw:-17*DEG,sy:560}).zoom(1.07-.06*inout(s.u),960,560);
- const list=s.once('ring',()=>{
-  const c=camera({k:30,el:56*DEG,yaw:-17*DEG,sy:560}),R=rng(17),o=[];
-  const clear=[[250,170],[1670,170],[1670,900],[250,900]];
-  for(let r=-6;r<=6;r++)for(let i=-4;i<=4;i++){
-   const x=i*11.6+(r&1)*4.4+R.range(-.6,.6),y=r*9.4+R.range(-.4,.4),f={x,y,w:R.pick([8,8.8,9.4]),d:R.pick([5.6,6.2,6.6]),h:R.pick([2.2,2.6,3]),teeth:R.pick([3,4,4]),ch:R.range(4.4,6.6),chimney:R()<.8,gl:-1};
-   const sc=c.p(x,y);if(sc[0]<-200||sc[0]>2120||sc[1]<-130||sc[1]>1250)continue;
-   const pts=[];for(const a of[-1,0,1])for(const b of[-1,0,1])for(const z of[0,4])pts.push(c.p(x+a*f.w/2,y+b*f.d/2,z));
-   if(f.chimney)pts.push(c.p(x+f.w*.32,y-f.d/2-.55,f.ch));
-   if(hits(clear,pts)||hits([[1360,890],[1960,890],[1960,1110],[1360,1110]],pts))continue;
-   o.push({...f,late:R()});
-  }
-  return o;
- });
- const S=scene(cam),tops=[];
- list.forEach((f,i)=>{const gr=f.late<.55?1:out(s.since('p05s04',0,(f.late-.55)*1.9)/.8);if(gr<=0)return;
-  const h=factory(S,{...f,grow:gr});if(gr>=1&&f.chimney&&i%2==0)tops.push([h.top,i])});
- // the empty plots wait as outlines before the factories stand
- S.decal((g,c)=>{for(const f of list)groundPoly(g,c,rect(f.x,f.y,f.w,f.d),{fill:'#dfedeb',stroke:'#b9d8d5',width:2})});
- S.render(g);
- for(const[t,i]of tops)smoke(g,cam,t[0],t[1],t[2],s.t+i*.29,{r:.4});
- const[wx,wy]=camera({k:30,el:56*DEG,yaw:-17*DEG,sy:560}).toWorld(960,690);
- flat(g,cam,wx,wy,0,g=>text(g,[['২০০০',500,600,CORAL]],0,0,{align:'center',in:s.t+.3}));
- flat(g,cam,wx,wy,0,g=>text(g,[['ভাবুন সেই সাল',92,200]],0,128,{align:'center',in:s.since('p05s03',.45)}));
  credit(g);
 }});
 
@@ -318,7 +290,7 @@ function dataAt(S,ox,oy,s,{people=true,racks=8}={}){
    for(const dx of[-.7,.7]){plane(g,c,[x+dx,y,1.51],[1,0,0],[0,1,0],g=>{dot(g,0,0,.62,'#0a5358');g.save();g.rotate(s.t*7+i+dx);g.fillStyle='#4faba6';for(let k=0;k<4;k++){g.rotate(TAU/4);g.beginPath();g.ellipse(.29,0,.29,.13,.3,0,TAU);g.fill()}g.restore();dot(g,0,0,.11,'#e6f0ef')})}
    plane(g,c,[x-1.5,y+1.101,0],[1,0,0],[0,0,1],g=>{for(let k=0;k<14;k++)fillR(g,.18+k*.195,.2,.08,1.05,'#148d88')})}});}
  if(people){
-  const w1=walk([[ox-7,oy],[ox-.8,oy]],s.t,-.6,3.6,{face:face(.3,-1)});S.person({...w1,...look(2,19)});
+  const w1=walk([[ox-6,oy+4.3],[ox-1.2,oy+4.3]],s.t,-.6,3.6,{face:face(.3,-1)});S.person({...w1,...look(2,19)});
   S.person({x:ox+2.6,y:oy-.6,dir:Math.PI+.2+sway(s.t,3),pose:'point',...look(7,19),hair:'helmet'});
   S.person({x:ox+4.4,y:oy+.3,dir:face(-1,-.2)+sway(s.t,4),pose:'carry',...look(9,19)});
  }
@@ -334,7 +306,7 @@ function groundLabel(g,cam,wx,wy,lead,key,s,at,o={}){
 shot({id:'5b2',from:['p05s05'],to:['p05s05',1],draw(g,s){
  const cam=camera({x:0,y:0,sx:1400,sy:905,k:108,yaw:-20*DEG}).zoom(.985+.035*out(s.u),1400,600);
  const S=scene(cam);
- S.decal((g,c)=>groundPoly(g,c,circlePts(0,.4,4.6),{fill:'#deecea'}));
+ S.decal((g,c)=>groundPoly(g,c,circlePts(0,.4,4.6),{fill:FLOOR}));
  phoneAt(S,0,0,s,{people:false});
  [[3.5,.7,face(-1,-.2),5],[-3.4,-.4,face(1,-.2),2]].forEach(([x,y,dir,i])=>S.person({x,y,pose:'phone',dir:dir+sway(s.t,i),...look(i,11)}));
  S.render(g);S.checkHeights();
@@ -352,7 +324,7 @@ shot({id:'5b3',from:['p05s06'],to:['p05s06',1],draw(g,s){
  const[ax,ay]=base.toWorld(1190,530);
  solarHouse(S,ax,ay,{w:10,d:7.8,h:2.6,rows:3,cols:5,ladderOn:true,front:1.9});
  const o=(px,py,opt)=>{const[x,y]=base.toWorld(px,py);solarHouse(S,x,y,opt)};
- o(330,200,{w:7,d:5.4,h:2.2,lit:0});o(870,70,{w:7.4,d:5.6,h:2.8,lit:.34});o(1830,150,{w:6.6,d:5,h:2.4,lit:0});o(1900,890,{w:6.6,d:5.2,h:2.3,lit:0});o(1340,1120,{w:7.6,d:5.4,h:2.5,lit:.25});o(110,465,{w:6,d:4.8,h:2.0,lit:0});
+ o(330,200,{w:7,d:5.4,h:2.2,lit:0});o(870,70,{w:7.4,d:5.6,h:2.8,lit:.34});o(1830,150,{w:6.6,d:5,h:2.4,lit:0});o(1900,890,{w:6.6,d:5.2,h:2.3,lit:0});o(1190,1130,{w:7.6,d:5.4,h:2.5,lit:.25});o(110,465,{w:6,d:4.8,h:2.0,lit:0});
  const H=2.6;
  S.person({x:ax-3.2,y:ay+2.95,z:H,dir:face(1,.1)+sway(s.t,1),pose:'carry',...look(4,23),hair:'helmet'});
  S.person({x:ax+3.6,y:ay+2.9,z:H,dir:face(-1,.1)+sway(s.t,2),pose:'point',...look(8,23),hair:'helmet'});
@@ -369,7 +341,7 @@ shot({id:'5b4',from:['p05s07'],to:['p05s07',.34],draw(g,s){
  const base=camera({sx:1060,sy:695,k:82,yaw:-30*DEG,el:40*DEG});
  const cam=base.zoom(.98+.04*out(s.u),1060,700);
  const S=scene(cam);
- S.decal((g,c)=>{groundPoly(g,c,rect(-.8,.6,17,7.4),{fill:'#deecea'});for(const x of[-6.9,6.9])groundPoly(g,c,[[x,-2.6],[x,3.8]],{stroke:PAPER,width:9,close:false})});
+ S.decal((g,c)=>{groundPoly(g,c,rect(-.8,.6,17,7.4),{fill:FLOOR});for(const x of[-6.9,6.9])groundPoly(g,c,[[x,-2.6],[x,3.8]],{stroke:PAPER,width:9,close:false})});
  evAt(S,0,0,s);
  S.render(g);S.checkHeights();
  wall(g,cam,base,150,530,g=>text(g,[['ব্যাটারির ',170,600,CORAL],['গাড়ি',170,600]],0,0,{in:s.since('p05s07',.02)}));
@@ -379,7 +351,7 @@ shot({id:'5b5',from:['p05s07',.34],to:['p05s07',1],draw(g,s){
  const base=camera({sx:1110,sy:560,k:66,yaw:36*DEG,el:50*DEG});
  const cam=base.zoom(1.0+.09*inout(s.u),1100,520);
  const S=scene(cam);
- S.decal((g,c)=>{groundPoly(g,c,rect(0,-2,15,14.5),{fill:'#deecea'});groundPoly(g,c,rect(0,0,11.5,2.6),{fill:'#cde3e0'})});
+ S.decal((g,c)=>{groundPoly(g,c,rect(0,-2,15,14.5),{fill:FLOOR});groundPoly(g,c,rect(0,0,11.5,2.6),{fill:'#0a4c52'})});
  dataAt(S,0,0,s);
  S.render(g);S.checkHeights();
  wall(g,cam,base,170,330,g=>{
@@ -389,59 +361,6 @@ shot({id:'5b5',from:['p05s07',.34],to:['p05s07',1],draw(g,s){
  });
  credit(g);
 }});
-shot({id:'5b6',from:['p05s08'],to:['p05s08',1],draw(g,s){
- const base=camera({sx:960,sy:540,k:38,yaw:-12*DEG,el:50*DEG});
- const cam=base.zoom(1.06-.06*inout(s.u),960,540);
- const S=scene(cam),at=(px,py)=>base.toWorld(px,py);
- const p=at(330,460),q=at(1330,250),r=at(560,890),d=at(1560,770);
- S.decal((g,c)=>{for(const[w,rx,ry]of[[p,6,4.6],[q,8,5.4],[r,9.5,5],[d,8,7]])groundPoly(g,c,circlePts(w[0],w[1],rx,60).map(([x,y])=>[x,w[1]+(y-w[1])*ry/rx]),{fill:'#deecea'})});
- phoneAt(S,p[0],p[1],s,{people:false});
- solarHouse(S,q[0],q[1],{w:10,d:7,h:2.6,rows:4,cols:5});
- evAt(S,r[0],r[1],s,{people:false});
- dataAt(S,d[0],d[1]+1.5,s,{people:false,racks:6});
- const R=rng(8);
- for(let i=0;i<20;i++){const w=[p,q,r,d][i%4],x=w[0]+R.range(-4,4),y=w[1]+[3.0,4.6,3.6,4.6][i%4]+R.range(-.2,.7);S.person({x,y,dir:face(w[0]-x,w[1]-y)+sway(s.t,i),...look(i,29)})}
- S.render(g);
- lie(g,cam,base,880,545,g=>{
-  text(g,[['প্রয়োজন বদলেছে,',76,200]],0,-150,{align:'center',in:s.since('p05s08',.02)});
-  text(g,[['নতুন শিল্প',170,600,CORAL]],0,26,{align:'center',in:s.since('p05s08',.45)});
- });
- credit(g);
-}});
-
-/* ============================ 5c: 17 crore new, 9.2 crore may go. one person = 10 lakh ============================ */
-const C5={NEW:170,GONE:92,ROWS:10};
-shot({id:'5c',from:['p05s09'],to:['p05s10',1],draw(g,s){
- const base=camera({k:44,yaw:-10*DEG,el:54*DEG,sx:960,sy:520});
- const cam=base.zoom(1+.035*inout(s.u),960,520);
- const dx=1.02,dy=1.24;
- const lay=s.once('lay',()=>{
-  const mk=(n,px,py,seed)=>{const[x0,y0]=base.toWorld(px,py),cols=Math.ceil(n/C5.ROWS),o=[];
-   for(let i=0;i<n;i++){const c=Math.floor(i/C5.ROWS),r=i%C5.ROWS;o.push({c,r,x:x0+c*dx+(hash(i+seed)-.5)*.16,y:y0+r*dy+(hash(i*3+seed)-.5)*.16,...look(i,seed)})}
-   return{o,x0,y0,cols}};
-  return{a:mk(C5.NEW,150,345,3),b:mk(C5.GONE,1180,238,7)};
- });
- assertCount(lay.a.o.length,170,'5c new jobs');assertCount(lay.b.o.length,92,'5c jobs lost');
- assert(C5.NEW*10==1700&&C5.GONE*10==920,'5c legend: one person = 10 lakh');
- const S=scene(cam);
- // the marked places wait on the ground, then the people walk onto them in a single block
- S.decal((g,c)=>{for(const p of lay.a.o)groundPoly(g,c,circlePts(p.x,p.y,.2,14),{fill:'#c2ddda'});});
- const t0=.05,t1=s.cue('p05s09',.72);
- lay.a.o.forEach((p,i)=>{const off=6,w=walk([[p.x-off,p.y],[p.x,p.y]],s.t,t0,t1,{face:(hash(i)-.5)*.9});
-  S.person({...p,...w,dir:w.s!=null?w.dir:w.dir+sway(s.t,i)})});
- lay.b.o.forEach((p,i)=>{const red=s.since('p05s10',.04,p.c*.09+hash(i)*.12)>0;   // the loss sweeps across today's jobs
-  S.person({...p,red,col:4,dir:(hash(i+4)-.5)*.9+sway(s.t,i+9)})});
- S.render(g);S.checkHeights();
- const ay=lay.a.y0+(C5.ROWS-1)*dy,by=lay.b.y0+(C5.ROWS-1)*dy;
- flat(g,cam,lay.a.x0-.3,lay.a.y0-2.3,0,g=>text(g,[['২০৩০-এর মধ্যে',96,200]],0,0,{in:s.since('p05s09',.22)}));
- flat(g,cam,lay.a.x0-.3,ay,0,g=>{
-  text(g,[['১৭ কোটি ',160,600],['নতুন কাজ',86,200]],0,206,{in:s.since('p05s09',.6)});});
- flat(g,cam,lay.b.x0-.3,by,0,g=>{
-  text(g,[['৯.২ কোটি',136,600,CORAL]],0,180,{in:s.since('p05s10',.12)});
-  text(g,[['হারাতে পারে',76,200]],6,270,{in:s.since('p05s10',.55)});});
- legend(g,'১ জন = ১০ লাখ');source(g,'World Economic Forum, ২০২৫');credit(g);
-}});
-
 /* the new kind of work: a robot arm, a solar panel on a stand, a desk with a screen */
 function robotArm(S,x,y,t,flip=1){
  const c=S.cam,base=cylZ(x,y,0,.5,.62,'ink'),turn=cylZ(x,y,.5,.85,.42,'frame');
@@ -459,7 +378,7 @@ shot({id:'5c2',from:['p05s11'],to:['p05s11',1],draw(g,s){
  const cam=base.zoom(1+.06*inout(s.u),1150,640);
  const S=scene(cam),at=(px,py)=>base.toWorld(px,py);
  S.decal((g,c)=>{const a=at(770,1140),b=at(1350,120);groundPoly(g,c,[a,b],{stroke:CORAL,width:8,dash:[30,20],close:false});
-  groundPoly(g,c,[at(1355,110),at(2100,110),at(2100,1140),at(778,1140)],{fill:'#deecea'})});
+  groundPoly(g,c,[at(1355,110),at(2100,110),at(2100,1140),at(778,1140)],{fill:FLOOR})});
  const r1=at(1530,430);robotArm(S,r1[0],r1[1],s.t);
  const r2=at(1180,875);                                     // panel being mounted
  const sp=S.cam;
@@ -646,8 +565,8 @@ shot({id:'5d',from:['p05s12'],to:['p05s13',1],draw(g,s){
  const base=camera({k:52,yaw:14*DEG,el:54*DEG,sx:990,sy:495});
  const cam=base.zoom(.98+.045*inout(s.u),960,540);
  const S=scene(cam);
- S.decal((g,c)=>{groundPoly(g,c,rect(0,1.05,25,19.1),{fill:'#edf4f3',stroke:'#9cc9c6',width:3});
-  for(let x=-12.5;x<=12.5;x+=2.5)groundPoly(g,c,[[x,-8.5],[x,2.6]],{stroke:'#e2eeec',width:2,close:false});
+ S.decal((g,c)=>{groundPoly(g,c,rect(0,1.05,25,19.1),{fill:FLOOR,stroke:'#3fa39e',width:3});
+  for(let x=-12.5;x<=12.5;x+=2.5)groundPoly(g,c,[[x,-8.5],[x,2.6]],{stroke:'#10686c',width:2,close:false});
   groundPoly(g,c,[[-12,2.9],[12,2.9]],{stroke:'#47a8a3',width:4,dash:[18,14],close:false})});
  /* the hall walls stay low so the floor reads from above */
  obj(S,{x:0,y:-8.6,key:-1e4,solids:[box(-12.8,12.8,-8.75,-8.5,0,2.6,'wall')],draw:(g,c)=>plane(g,c,[-12.8,-8.499,0],[1,0,0],[0,0,1],g=>{for(let i=0;i<12;i++)fillR(g,.6+i*2.08,1.25,1.3,.9,'#0b6364')})});
@@ -666,14 +585,14 @@ shot({id:'5d2',from:['p05s13',1],to:['p05s14',1],draw(g,s){
  const base=camera({k:122,yaw:22*DEG,el:40*DEG,sx:1290,sy:690});
  const cam=base.zoom(1+.04*out(s.u),1290,600);
  const S=scene(cam);
- S.decal((g,c)=>groundPoly(g,c,rect(.3,0,9,5.2),{fill:'#deecea'}));
+ S.decal((g,c)=>groundPoly(g,c,rect(.3,0,9,5.2),{fill:FLOOR}));
  const m=motorAt(S,0,0,s.t);
  ladderTo(S,-1.45,1.5,3.1,1.3,cam.depth(0,0)+1.2);
  S.person({x:-1.45,y:2.4,z:.75,dir:Math.PI+.15,pose:'climb',ph:s.t*.45,...look(3,43),hair:'helmet'});
  S.person({x:3.2,y:1.5,dir:face(-1,-.55)+sway(s.t,2),pose:'point',...look(6,43),hair:'helmet'});
  S.person({x:4.3,y:1.8,dir:face(-1,-.6)+sway(s.t,5),pose:'stand',...look(1,43),bag:'case'});
  S.render(g);S.checkHeights();
- smoke(g,cam,.4,0,4.4,s.t+.5,{n:7,r:.34,rise:1.9,drift:-.9,col:'#0c6a6a',speed:.62,a:.62});
+ smoke(g,cam,.4,0,4.4,s.t+.5,{n:8,r:.42,rise:2.1,drift:-1.1,col:'#b9d8d5',speed:.62,a:.85});
  const t=s.t;                                          // short line: the words come with the cut
  lie(g,cam,base,215,600,g=>{
   text(g,[['মোটর',132,200]],4,0,{in:t+.12});
@@ -685,7 +604,7 @@ shot({id:'5d3',from:['p05s15'],to:['p05s15',1],draw(g,s){
  const base=camera({k:184,yaw:-15*DEG,el:24*DEG,sx:760,sy:945,sun:[.8,.35]});
  const cam=base.zoom(1+.035*out(s.u),860,560);
  const S=scene(cam);
- S.decal((g,c)=>groundPoly(g,c,rect(0,.6,7.4,3.4),{fill:'#deecea'}));
+ S.decal((g,c)=>groundPoly(g,c,rect(0,.6,7.4,3.4),{fill:FLOOR}));
  const flip=s.since('p05s15',.55)>0;
  panelAt(S,0,0,s.t,{swap:flip?-1:2});
  S.person({x:2.55,y:.95,dir:face(-1,-.55),pose:'point',...look(8,47),hair:'helmet',size:.62});
@@ -703,7 +622,7 @@ shot({id:'5d4',from:['p05s16'],to:['p05s16',1],draw(g,s){
  const cam=base.zoom(1.0+.04*s.u,900,560);
  const S=scene(cam);
  const drop=prog(s.t,.05,s.cue('p05s16',.85));
- S.decal((g,c)=>groundPoly(g,c,rect(0,.2,18,4.6),{fill:'#deecea'}));
+ S.decal((g,c)=>groundPoly(g,c,rect(0,.2,18,4.6),{fill:FLOOR}));
  const G=conveyorAt(S,0,0,s.t,{len:15,g0:-.6,g1:2.4,drop});
  /* a portal hoist: two legs a side, a beam over the line, a chain block and two slings */
  const HX=.9,HZ=5.0;
@@ -727,49 +646,6 @@ shot({id:'5d4',from:['p05s16'],to:['p05s16',1],draw(g,s){
  credit(g);
 }});
 
-/* ============================ 5e: ten thousand factories, 500 a year ============================ */
-const E5={N:100,TOTAL:10000,YEAR:500};
-shot({id:'5e',from:['p05s17'],to:['p05s19',1],draw(g,s){
- const cam=camera({k:9.2,yaw:-13*DEG,el:60*DEG,sx:1285,sy:540}).zoom(1+.03*inout(s.u),1285,540);
- const data=s.once('grid',()=>{
-  const list=[],pos=i=>(i-49.5)*1+(Math.floor(i/10)-4.5)*.55;
-  for(let r=0;r<E5.N;r++)for(let c=0;c<E5.N;c++)list.push([pos(c),pos(r),r*E5.N+c]);
-  const order=list.map((_,i)=>i).sort((a,b)=>hash(a*1.37+5)-hash(b*1.37+5)).slice(0,E5.YEAR);
-  const lit=new Set(order);
-  return{list,lit};
- });
- assertCount(data.list.length,E5.TOTAL,'5e factories');assertCount(data.lit.size,E5.YEAR,'5e five per cent');assert(E5.YEAR==E5.TOTAL*.05,'5e 5%');
- /* one tiny saw-tooth shed, drawn once in each colour */
- const sprite=(key,wall,roof,dark)=>s.once(key+cam.k.toFixed(1),()=>{
-  const z=4,cv=mk(20*z*SCALE,20*z*SCALE),x=cv.getContext('2d');x.scale(SCALE*z,SCALE*z);x.translate(10,13);x.scale(9.2/10,9.2/10);x.rotate(-9*DEG);
-  const P=(p,f)=>{x.fillStyle=f;polyPath(x,p);x.fill()};
-  P([[-4.3,1],[5.6,1],[8.2,3.2],[-1.6,3.2]],'rgba(28,64,82,.22)');
-  P([[-4.5,-1.6],[4.3,-1.6],[4.3,2.4],[-4.5,2.4]],wall);
-  for(let i=0;i<3;i++){const a=-4.5+i*2.95;P([[a,-1.6],[a,-5],[a+2.95,-1.6]],roof);P([[a,-1.6],[a,-5],[a+.75,-4.1],[a+.75,-1.6]],dark)}
-  P([[2.7,-7.2],[4.1,-7.2],[4.1,-3],[2.7,-3]],dark);
-  return cv});
- const ink=sprite('ink','#3fa39e','#b9d8d5','#0a5358'),red=sprite('red','#f7b017','#ffc647','#915f00');
- const sweep=s.since('p05s19',.34),dur=s.cue('p05s19',.56)-s.cue('p05s19',.34),f=cam.k/9.2;
- for(const[X,Y,i]of data.list){
-  const[px,py]=cam.p(X,Y);if(px<-20||px>1940||py<-20||py>1100)continue;
-  const on=data.lit.has(i)&&sweep>((X+56)/112)*dur;
-  const up=on?Math.max(0,1-(sweep-((X+56)/112)*dur)/.25):0;
-  const sc=on?1.32+up*.5:1;
-  g.drawImage(on?red:ink,px-10*f*sc,py-13*f*sc,20*f*sc,20*f*sc);
- }
- const tilt=g=>{g.save();g.translate(66,30);g.translate(104,600);g.rotate(Math.atan(Math.tan(cam.yaw)*cam.SE));g.translate(-104,-600)};
- tilt(g);
- text(g,[['১০,০০০',168,600]],104,262,{in:s.since('p05s17',.25)});
- text(g,[['কারখানা',120,200]],112,398,{in:s.since('p05s17',.4)});
- text(g,[['নতুন একটাও হলো না',56,200]],114,492,{in:s.since('p05s18',.1)});
- text(g,[['বছরে ৫%',76,200]],112,690,{in:s.since('p05s19',.2)});
- text(g,[['৫০০',250,600,CORAL]],100,900,{in:s.since('p05s19',.56)});
- text(g,[['কারখানায় কাজ',64,200]],112,972,{in:s.since('p05s19',.68)});
- g.restore();
- text(g,[['কাল্পনিক উদাহরণ',28,500,SUB]],112,1038);
- credit(g);
-}});
-
 /* ============================ 5f: built once, run every day ============================ */
 shot({id:'5f',from:['p05s20'],to:['p05s20',1],draw(g,s){
  /* one turn of the sun = one day */
@@ -779,7 +655,7 @@ shot({id:'5f',from:['p05s20'],to:['p05s20',1],draw(g,s){
  const base=camera({k:55,yaw:-18*DEG,el:50*DEG,sx:1370,sy:610});
  const cam=base.zoom(1+.035*inout(s.u),1370,610).with({sun:[Math.cos(a)*L,Math.sin(a)*L]});
  const S=scene(cam);
- S.decal((g,c)=>{groundPoly(g,c,rect(0,1,17,12.4),{fill:'#deecea'});groundPoly(g,c,rect(-1,6.4,21,1.9),{fill:'#c2ddda'});
+ S.decal((g,c)=>{groundPoly(g,c,rect(0,1,17,12.4),{fill:FLOOR});groundPoly(g,c,rect(-1,6.4,21,1.9),{fill:'#0a4a50'});
   groundPoly(g,c,[[-11,6.4],[9,6.4]],{stroke:PAPER,width:5,dash:[26,22],close:false})});
  const F=factory(S,{x:0,y:-1.2,w:11.6,d:7.6,h:3.0,teeth:4,gl:-1,ch:7.6});
  truck(S,{x:-7.6+Math.min(2.6,s.t*.8),y:6.3,nose:1});
