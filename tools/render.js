@@ -1,7 +1,8 @@
 // Runs on GitHub Actions only (never on the owner's laptop).
 //   node tools/render.js stills <outDir> "<spec,spec,...>"     spec: 12.5 | p04s13@0.6 | 4d | 4d@0.6 | figures
 //   node tools/render.js film <out.mp4> <fromFrame> <toFrame>  (end exclusive)
-// env: SCALE=0.5 draft, ALLOW_MISSING=1 lets frames without a shot through, LENIENT=1 only logs text-area overlaps, CHROME=path
+// env: SCALE=0.5 draft, ALLOW_MISSING=1 lets frames without a shot through, LENIENT=1 only logs text-area overlaps, CHROME=path,
+//      SOFTWARE=1 draws without the graphics card (slower, but its memory cannot be lost; the wheel 7d needs it)
 const puppeteer=require('puppeteer-core'),fs=require('fs'),path=require('path'),url=require('url'),cp=require('child_process');
 const ROOT=path.join(__dirname,'..'),FPS=30,SCALE=+(process.env.SCALE||1);
 const timing=JSON.parse(fs.readFileSync(path.join(ROOT,'timing.json'),'utf8'));
@@ -36,7 +37,7 @@ function times(spec,shots){
 (async()=>{
  const[mode,out,a,b]=process.argv.slice(2);
  const br=await puppeteer.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',headless:true,
-  args:['--allow-file-access-from-files','--font-render-hinting=none','--force-color-profile=srgb','--no-sandbox'],protocolTimeout:600000});
+  args:['--allow-file-access-from-files','--font-render-hinting=none','--force-color-profile=srgb','--no-sandbox',...(process.env.SOFTWARE?['--disable-gpu','--disable-accelerated-2d-canvas']:[])],protocolTimeout:600000});
  const t0=Date.now();let n=0,problems=[];
  if(mode==='stills'){
   fs.mkdirSync(out,{recursive:true});
