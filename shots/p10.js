@@ -119,6 +119,8 @@ shot({id:'10c',from:['p10s06'],to:['p10s06',1],draw(g,s){
  // two at the first tower, one with the plan
  {const[x,y]=along(1.6,1.7);put({x,y,v:10,col:0,pose:'carry',dir:face(.4,1),hair:'helmet'})}
  {const[x,y]=along(2.6,1.35);put({x,y,v:6,col:2,pose:'point',dir:face(-.2,-1),hair:'helmet'})}
+ // and one at the foot of the second tower
+ {const[x,y]=along(-.9,1.9);put({x,y,v:12,col:1,pose:'wait',var:2,dir:face(.6,1),hair:'helmet'})}
  assertCount(n,13,'10c workers');
  S.render(g);S.checkHeights();
  const[X,Y]=base.pan(-150*inout(s.u),52*inout(s.u)).toWorld(1150,815);
