@@ -178,7 +178,7 @@ shot({id:'6c',from:['p06s06'],to:['p06s06',1],draw(g,s){
  flat(g,cam,tx,ty,0,g=>{
   text(g,[['প্রতিদিন নতুন মেঝে, প্রায়',92,200]],4,-326,{in:s.since('p06s06',.14)});
   text(g,[['১.২৭ কোটি',236,600,CORAL]],-4,-92,{in:s.since('p06s06',.5)});
-  text(g,[['বর্গমিটার',132,200]],2,62,{in:s.since('p06s06',.68)});
+  text(g,[['বর্গমিটার',132,200]],2,92,{in:s.since('p06s06',.68)});
  });
  source(g,'UNEP ও GlobalABC, ২০২৬');credit(g);
 }});
