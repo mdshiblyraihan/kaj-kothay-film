@@ -174,7 +174,7 @@ function flatIcons(g,P){ // simple silhouettes printed on the raised screen, (u,
 function lid(S,th){
  const c=Math.cos(th),sn=Math.sin(th),T=.45,base=.04;
  const P3=(u,v,t=T)=>[HX+u*c-t*sn,v,base+u*sn+t*c];
- S.item({x:0,y:0,key:1e4,
+ S.item({x:0,y:0,key:1e4,last:true,
   shadow:(g,cam)=>{g.save();polyPath(g,roundRect(HX,-PD/2,HX+PW,PD/2,1.3).map(p=>cam.p(...p)));g.clip();g.fillStyle='#000';polyPath(g,roundRect(0,-PD/2,PW,PD/2,1.3).map(([u,v])=>cam.sh(...P3(u,v,0))));g.fill();g.restore()},
   draw:(g,cam)=>{
    const out2=roundRect(0,-PD/2,PW,PD/2,1.3),pr=(u,v,t)=>cam.p(...P3(u,v,t));
@@ -197,10 +197,10 @@ shot({id:'9d',from:['p09s07'],to:['p09s09',1],draw(g,s){
  // the family's money: stacks of coins
  [[1.45,2.1,9],[2.6,2.4,6],[1.9,3.25,4]].forEach(([x,y,n])=>{for(let i=0;i<n;i++)S.cylinder({x:x+(hash(i*3+x)-.5)*.08,y,r:.55,h:.16,z0:i*.19,mat:'white',edge:'#0e827f',key:cam.depth(x,y)+i*1e-4,noShadow:i<n-1})});
  // the failed years: blocks that fell over
- [[5.3,2.3,-.2,0],[6.5,2.6,.35,0],[5.85,2.4,.15,.62]].forEach(([x,y,r,z],i)=>S.box({x:x+.7,y,w:1.25,d:1.0,h:.6,z0:z,rot:r,mat:z?'white':'pale',key:cam.depth(x,y)+(z?1:0)}));
+ [[5.3,2.3,-.2,0],[6.5,2.6,.35,0],[5.85,2.4,.15,.62]].forEach(([x,y,r,z],i)=>S.box({x:x+.2,y,w:1.25,d:1.0,h:.6,z0:z,rot:r,mat:z?'white':'pale',key:cam.depth(x,y)+(z?1:0)}));
  lid(S,th);
  S.render(g);
- [['ঋণ',-2.2,.5,'p09s07'],['বাবার পুঁজি',1.8,.5,'p09s08'],['ব্যর্থ বছর',6.75,.4,'p09s09']].forEach(([w,x,f,id])=>{
+ [['ঋণ',-2.2,.5,'p09s07'],['বাবার পুঁজি',1.8,.5,'p09s08'],['ব্যর্থ বছর',6.45,.4,'p09s09']].forEach(([w,x,f,id])=>{
   flat(g,cam,x,PD/2+1.3,0,g=>text(g,[[w,62,600]],0,0,{align:'center',in:s.since(id,f)}));
  });
  text(g,[['যা দেখা যায় না',112,200]],100,196,{in:s.since('p09s07',0)+.1});
