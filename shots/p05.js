@@ -329,7 +329,8 @@ shot({id:'5b2',from:['p05s05'],to:['p05s05',1],draw(g,s){
  const cam=camera({x:0,y:0,sx:1400,sy:905,k:108,yaw:-20*DEG}).zoom(.985+.035*out(s.u),1400,600);
  const S=scene(cam);
  S.decal((g,c)=>groundPoly(g,c,circlePts(0,.4,4.6),{fill:'#dde6e9'}));
- phoneAt(S,0,0,s);
+ phoneAt(S,0,0,s,{people:false});
+ [[3.5,.7,face(-1,-.2),5],[-3.4,-.4,face(1,-.2),2]].forEach(([x,y,dir,i])=>S.person({x,y,pose:'phone',dir:dir+sway(s.t,i),...look(i,11)}));
  S.render(g);S.checkHeights();
  const b=camera({sx:1400,sy:905,k:108,yaw:-20*DEG});
  lie(g,cam,b,150,960,g=>{
@@ -345,13 +346,13 @@ shot({id:'5b3',from:['p05s06'],to:['p05s06',1],draw(g,s){
  const[ax,ay]=base.toWorld(1190,530);
  solarHouse(S,ax,ay,{w:10,d:7.8,h:2.6,rows:3,cols:5,ladderOn:true,front:1.9});
  const o=(px,py,opt)=>{const[x,y]=base.toWorld(px,py);solarHouse(S,x,y,opt)};
- o(330,200,{w:7,d:5.4,h:2.2,lit:0});o(870,70,{w:7.4,d:5.6,h:2.8,lit:.34});o(1830,150,{w:6.6,d:5,h:2.4,lit:0});o(1900,890,{w:6.6,d:5.2,h:2.3,lit:0});o(1340,1120,{w:7.6,d:5.4,h:2.5,lit:.25});o(150,520,{w:6,d:4.8,h:2.0,lit:0});
+ o(330,200,{w:7,d:5.4,h:2.2,lit:0});o(870,70,{w:7.4,d:5.6,h:2.8,lit:.34});o(1830,150,{w:6.6,d:5,h:2.4,lit:0});o(1900,890,{w:6.6,d:5.2,h:2.3,lit:0});o(1340,1120,{w:7.6,d:5.4,h:2.5,lit:.25});o(110,465,{w:6,d:4.8,h:2.0,lit:0});
  const H=2.6;
  S.person({x:ax-3.2,y:ay+2.95,z:H,dir:face(1,.1)+sway(s.t,1),pose:'carry',...look(4,23),hair:'helmet'});
  S.person({x:ax+3.6,y:ay+2.9,z:H,dir:face(-1,.1)+sway(s.t,2),pose:'point',...look(8,23),hair:'helmet'});
  [[ -1.6,5.2,'stand',face(-.4,-1),5],[.3,5.6,'point',face(-.5,-1),3],[5.6,4.4,'stand',face(-1,-1),11]].forEach(([x,y,pose,dir,i])=>S.person({x:ax+x,y:ay+y,pose,dir:dir+sway(s.t,i),...look(i,23)}));
  S.render(g);S.checkHeights();
- const[wx,wy]=base.toWorld(175,810);
+ const[wx,wy]=base.toWorld(175,880);
  flat(g,cam,wx,wy,-28*DEG,g=>{
   text(g,[['ছাদে তখন হাতে গোনা',80,200]],8,-176,{in:s.since('p05s06',.1)});
   text(g,[['সোলার',212,600,CORAL]],0,20,{in:s.since('p05s06',.18)});

@@ -362,7 +362,7 @@ shot({id:'6e',from:['p06s12'],to:['p06s13',1],draw(g,s){
  yard(S,-6.5,8);
  for(let i=0;i<7;i++)barrier(S,{x:-9.6+i*3.2,y:12.6,len:3});
  const crowd=s.once('crowd',()=>{const R=rng(91),pts=loose(44,[-12,14.1,8.2,19.2],.92,{seed:14});return pts.map(([x,y],i)=>({x,y,...look(i,91),size:i%7==3?.68:1,dir:Math.PI+R.range(-.45,.45),pose:i%5==1?'wait':'stand'}))});
- crowd.forEach((p,i)=>{const[px,py]=base.p(p.x,p.y);if(px>1540&&py>990)return;S.person({...p,dir:p.dir+sway(s.t,i)})});   // none behind the credit
+ crowd.forEach((p,i)=>{const[px,py]=base.p(p.x,p.y);if(py>1045||px>1540&&py>990)return;S.person({...p,dir:p.dir+sway(s.t,i)})});   // none behind the credit
  S.render(g);S.checkHeights();
  wall(g,cam,base,84,715,g=>{
   text(g,[['তবে সাবধান',62,500,SUB]],10,-505,{in:s.since('p06s12',.05)});
