@@ -63,7 +63,7 @@ shot({id:'7a',from:['p07s01'],to:['p07s05',1],draw(g,s){
  const S=scene(cam);
  S.decal((g,c)=>{faFloor(g,c,L);
   // the seven hundred places that are now empty
-  if(robots)for(const p of L.all)if(!L.stay.has(p))groundPoly(g,c,rect(p.x,p.y+.08,.66,.9),{fill:'#ffd9d4',stroke:CORAL,width:2,dash:[6,4]});
+  if(robots)for(const p of L.all)if(!L.stay.has(p))groundPoly(g,c,rect(p.x,p.y+.08,.66,.9),{fill:'#f8e9e8',stroke:'#f4bab4',width:1,dash:[5,5]});
  });
  const on=(x,y)=>{const[a,b]=cam.p(x,y);return a>-80&&a<W+80&&b>-60&&b<H+140};
  shown.forEach((p,i)=>{if(!on(p.x,p.y))return;
@@ -99,7 +99,7 @@ function carton(g,c,x,y,z,s=.9,h=.62){
 }
 const MONEY={cols:20,rows:10,cell:.56,keep:9};
 MONEY.w=MONEY.cols*MONEY.cell;MONEY.d=MONEY.rows*MONEY.cell;
-const SIDE=[-7.0,7.0],LAYERS_B=4;
+const SIDE=[-7.0,7.0],LAYERS_B=3;
 function moneyCoin(g,c,x,y){                             // one coin = one lakh taka
  const r=MONEY.cell*.43;
  drawPrism(g,c,circlePts(x,y,r,18),0,.15,{top:'#3f5864',front:'#1c333e',side:'#10222b'},{edge:'rgba(255,255,255,.6)'});
@@ -107,8 +107,8 @@ function moneyCoin(g,c,x,y){                             // one coin = one lakh 
  groundPoly(g,c,circlePts(x,y,r*.2,10),{fill:'#c3d2d8',z:.15});
 }
 shot({id:'7b',from:['p07s06'],to:['p07s08',1],draw(g,s){
- const base=camera({k:62,yaw:-3*DEG,el:50*DEG,sx:960,sy:668});
- const cam=base.zoom(.99+.015*inout(s.u),960,700);
+ const base=camera({k:66,yaw:-3*DEG,el:50*DEG,sx:960,sy:680});
+ const cam=base.zoom(.99+.01*inout(s.u),960,700);
  const S=scene(cam).clearText({strict:true,legend:'১ মুদ্রা = ১ লাখ টাকা    ১ জন = ১০০ কর্মী'});
  const gone=s.since('p07s07',.35);                        // wages fall on the word
  let left=0,right=0,stacks=[0,0];
@@ -126,16 +126,16 @@ shot({id:'7b',from:['p07s06'],to:['p07s08',1],draw(g,s){
   });
   side==0?left=MONEY.cols*MONEY.rows:right=MONEY.keep*MONEY.rows;
   // cartons behind the money
-  const xs=side==0?[0]:[-2.7,0,2.7];
+  const xs=side==0?[0]:[-3.2,0,3.2];
   stacks[side]=xs.length;
   xs.forEach((dx,j)=>{
    const t0=side==0?-9:s.since('p07s06',j*.3+.0)+(j==0?.45:.1);
-   const x=ox+dx,y=-MONEY.d/2-1.55;
+   const x=ox+dx,y=-MONEY.d/2-1.9;
    for(let l=0;l<LAYERS_B;l++){
     const u=clamp((t0-l*.09)/.32);if(u<=0)continue;
-    const z=l*.62+(1-out(u))*1.2;
-    S.item({x,y,key:S.cam.depth(x,y)+l*.001,draw:(g,c)=>{g.save();g.globalAlpha=clamp(u*3);carton(g,c,x,y,z,1.85);g.restore()},
-     shadow:(g,c)=>shadowPrism(g,c,rect(x,y,1.85,1.85),z,z+.62)});
+    const z=l*.8+(1-out(u))*1.1;
+    S.item({x,y,key:S.cam.depth(x,y)+l*.001,draw:(g,c)=>{g.save();g.globalAlpha=clamp(u*3);carton(g,c,x,y,z,2.6,.8);g.restore()},
+     shadow:(g,c)=>shadowPrism(g,c,rect(x,y,2.6,2.6),z,z+.8)});
    }
   });
  });
@@ -151,21 +151,21 @@ shot({id:'7b',from:['p07s06'],to:['p07s08',1],draw(g,s){
  S.render(g);S.checkHeights();
  // the two sums lie on the ground in front of their own money
  const lab=(side,a,b,col,at,at2)=>flat(g,cam,SIDE[side],MONEY.d/2+.7,0,g=>{
-  const w=textWidth([[a,62,200],[b,138,600]],20),x=-w/2;
+  const w=textWidth([[a,62,200],[b,128,600]],20),x=-w/2;
   const wa=textWidth([[a,62,200]]);
-  text(g,[[a,62,200]],x,158,{in:at});
-  text(g,[[b,138,600,col]],x+wa+20,158,{in:at2});
+  text(g,[[a,62,200]],x,146,{in:at});
+  text(g,[[b,128,600,col]],x+wa+20,146,{in:at2});
  });
  lab(0,'আগে','২ কোটি',INK,s.since('p07s06')+.3,s.since('p07s06')+.3);
  lab(1,'পরে','৯০ লাখ',CORAL,s.since('p07s07'),s.since('p07s07',.45));
- NOTE(g);
+ NOTE(g,66);
  const t8=s.since('p07s08'),t7=s.since('p07s07');
- const head=(a,b,at,at2)=>{const wa=textWidth([[a,88,200]]),wb=textWidth([[b,142,600]]),x=960-(wa+26+wb)/2;
-  text(g,[[a,88,200]],x,228,{in:at});text(g,[[b,142,600]],x+wa+26,228,{in:at2})};
+ const head=(a,b,at,at2)=>{const wa=textWidth([[a,80,200]]),wb=textWidth([[b,126,600]]),x=960-(wa+26+wb)/2;
+  text(g,[[a,80,200]],x,212,{in:at});text(g,[[b,126,600]],x+wa+26,212,{in:at2})};
  if(t8>=0)head('পণ্য বাড়ল,','হাতে টাকা কমল',t8,s.since('p07s08',.4));
  else if(t7>=0)head('তবু মোট বেতন','নেমে এলো',t7,s.since('p07s07',.3));
  else head('উৎপাদন','তিনগুণ',s.since('p07s06')+.25,s.since('p07s06',.35));
- legend(g,'১ মুদ্রা = ১ লাখ টাকা    ১ জন = ১০০ কর্মী');
+ text(g,[['১ মুদ্রা = ১ লাখ টাকা    ১ জন = ১০০ কর্মী',28,500,SUB]],1824,66,{align:'right'});
  credit(g);
 }});
 
@@ -227,13 +227,13 @@ function distance(keys,t){
  const n=Math.max(1,Math.ceil(Math.abs(t)/.04)),dt=t/n;let d=0;for(let i=0;i<n;i++)d+=v((i+.5)*dt)*dt;return d;
 }
 /* the words are written on the rim arcs: top and bottom in one line, the sides in two */
-function onArc(g,cam,i,a,b,atA,atB){
- const side=i==1||i==3,[x,y]=polar(i==0?7.0:i==2?6.45:7.0,ARC_MID[i]);
+function onArc(g,cam,i,a,b,atA,atB,z=66){
+ const side=i==1||i==3,[x,y]=polar(z<60?(i==2?6.35:side?7.15:6.9):i==2?6.45:7.0,ARC_MID[i]),q=z/66;
  flat(g,cam,x,y,-cam.yaw,g=>{
-  if(!b){text(g,[[a,66,600]],0,22,{align:'center',in:atA});return}
-  if(side){text(g,[[a,66,600]],0,-6,{align:'center',in:atA});text(g,[[b,58,200]],0,62,{align:'center',in:atB})}
-  else{const w=textWidth([[a,66,600],[b,58,200]],14),wa=textWidth([[a,66,600]]);
-   text(g,[[a,66,600]],-w/2,22,{in:atA});text(g,[[b,58,200]],-w/2+wa+14,22,{in:atB})}
+  if(!b){text(g,[[a,z,600]],0,22*q,{align:'center',in:atA});return}
+  if(side){text(g,[[a,z,600]],0,-6*q,{align:'center',in:atA});text(g,[[b,58*q,200]],0,60*q,{align:'center',in:atB})}
+  else{const w=textWidth([[a,z,600],[b,58*q,200]],14),wa=textWidth([[a,z,600]]);
+   text(g,[[a,z,600]],-w/2,22*q,{in:atA});text(g,[[b,58*q,200]],-w/2+wa+14,22*q,{in:atB})}
  },WH.h);
 }
 /* the headline sits in the clearing in the middle of the wheel */
@@ -279,7 +279,8 @@ shot({id:'7d',from:['p07s10'],to:['p07s11',1],draw(g,s){
 
 shot({id:'7e',from:['p07s12'],to:['p07s14',1],draw(g,s){
  const base=camera({k:56,yaw:14*DEG,el:55*DEG,sx:960,sy:548});
- const cam=base.zoom(1.24-.24*inout(prog(s.t,0,s.cue('p07s13'))),960,548);    // close on the turn, then the whole wheel
+ const u=inout(prog(s.t,0,s.cue('p07s13')));
+ const cam=base.with({yaw:lerp(34,14,u)*DEG}).zoom(.93+.06*u,960,548);      // the view swings round with the turn
  const inA=s.cue('p07s14',.02),inB=s.cue('p07s14',.72);
  const keys=[[0,.35],[s.cue('p07s12',.45),.45],[s.cue('p07s13'),.8],[inA,1.05],[inB+1,1.4]];
  const d=distance(keys,s.t),turn=-d/WH.walk;              // the other way
@@ -298,14 +299,31 @@ shot({id:'7e',from:['p07s12'],to:['p07s14',1],draw(g,s){
   S.person({...P,...q,z:r<WH.R?WH.h:0,red:s.t<t0,pose:'stand'});
  }
  S.render(g);S.checkHeights();
- onArc(g,cam,0,'দাম কমে',null,s.since('p07s13',.6));
- onArc(g,cam,3,'বিক্রি','বাড়ে',s.since('p07s14',.1),s.since('p07s14',.1));
- onArc(g,cam,2,'ব্যবসা বড় হয়',null,s.since('p07s14',.42));
- onArc(g,cam,1,'লোক','লাগে',s.since('p07s14',.75),s.since('p07s14',.75));
+ onArc(g,cam,0,'দাম কমে',null,s.since('p07s13',.6),48);
+ onArc(g,cam,3,'বিক্রি','বাড়ে',s.since('p07s14',.1),s.since('p07s14',.1),46);
+ onArc(g,cam,2,'ব্যবসা বড় হয়',null,s.since('p07s14',.42),s.since('p07s14',.42),48);
+ onArc(g,cam,1,'লোক','লাগে',s.since('p07s14',.75),s.since('p07s14',.75),46);
  hubText(g,cam,'উল্টো দিকেও',84,'ঘোরে',176,INK,s.since('p07s12',.3),s.since('p07s12',.6));
  credit(g);
 }});
 
+/* tug of war: the figures have no such pose, so bend their skeleton for poses 'tug0'..'tug4' only.
+   Feet stay where they are; hips and shoulders go back, arms straight to the rope (var: which side it is on). */
+const baseSkeleton=skeleton;
+skeleton=function(P){
+ const tug=/^tug(\d)$/.exec(P.pose||'');if(!tug)return baseSkeleton(P);
+ const J=baseSkeleton({...P,pose:'stand',arm:'down'}),k=+tug[1]/4,a=lerp(5,27,k)*DEG,hz=lerp(.90,.82,k),hy=lerp(-.02,-.17,k);
+ const up=(d,x=0)=>[x,hy-d*Math.sin(a),hz+d*Math.cos(a)];
+ J.pelvis=[0,hy,hz];J.waist=up(.15);J.chest=up(.37);J.neck=up(.56);J.head=up(.755);
+ J.sh=[-1,1].map(q=>up(.50,q*.185));J.hip=[-1,1].map(q=>[q*.085,hy,hz]);
+ const rope=(P.var|0)%12==1?-.15:.15;
+ for(let i=0;i<2;i++){
+  [J.knee[i],J.ankle[i]]=ik(J.hip[i],[i?.11:-.11,i?.02:.27,.08],.43,.42,[0,1,0]);
+  const sh=J.sh[i],to=[rope+(i?.04:-.04),sh[1]+(i?.54:.47),1.09];
+  [J.elbow[i],J.hand[i]]=ik(sh,to,.29,.27,[i?.5:-.5,0,-1]);J.toe[i]=i?.05:-.05;
+ }
+ return J;
+};
 /* 7f: nobody on the rim and nothing in the middle; four crowds hold it by thick ropes */
 const ROPES=[ // group corner, word
  {G:[-17.6,9.2],w:'মজুরি'},{G:[-17.6,-7.4],w:'কর'},{G:[17.6,-7.4],w:'প্রশিক্ষণ'},{G:[17.6,9.2],w:'নীতি'}];
@@ -316,7 +334,7 @@ shot({id:'7f',from:['p07s15'],to:['p07s17',1],draw(g,s){
  const taut=ease(s.since('p07s16',.05)/.5);
  const turn=inout(s.since('p07s17')/(s.cue('p07s17',1)-s.cue('p07s17')+.4))*11*DEG;
  const S=scene(cam);
- S.decal((g,c)=>wheel(g,c,{dir:1,turn,coral:[0,0,0,0]}));
+ S.decal((g,c)=>wheel(g,c,{dir:1,turn,coral:[0,0,0,0],spokes:false}));
  let held=0;const labels=[];
  ROPES.forEach((o,i)=>{
   const[gx,gy]=o.G,D=Math.hypot(gx,gy),ga=Math.atan2(gy,gx),a0=ga-Math.acos(WH.R/D);
@@ -324,11 +342,11 @@ shot({id:'7f',from:['p07s15'],to:['p07s17',1],draw(g,s){
   const A=polar(WH.R,a0+turn),first=len-6.3;
   for(let j=0;j<PAIRS*2;j++){
    const side=j%2?1:-1,L=first+Math.floor(j/2)*1.08+(j%2)*.5,x=A0[0]+ux*L,y=A0[1]+uy*L;
-   S.person({x:x-uy*side*.25,y:y+ux*side*.25,...look(i*PAIRS*2+j,53),dir:face(-ux,-uy)-side*.12,pose:taut>.5?'push':'bench',ph:0,bag:'none',size:1.12});held++;
+   S.person({x:x-uy*side*.22,y:y+ux*side*.22,...look(i*PAIRS*2+j,53),dir:face(-ux,-uy),pose:'tug'+Math.round(taut*4),var:side>0?1:2,bag:'none',wear:['shirt','tee','salwar','shirt'][(i+j)%4],size:1.12});held++;
   }
   const end=[A0[0]+ux*(len+.2),A0[1]+uy*(len+.2)],front=[A0[0]+ux*(first+.2),A0[1]+uy*(first+.2)];
-  const pt=u=>u<.6?[lerp(A[0],front[0],u/.6),lerp(A[1],front[1],u/.6),lerp(WH.h+.1,1.05,u/.6)-Math.sin(u/.6*PI)*.8*(1-taut)]
-    :[lerp(front[0],end[0],(u-.6)/.4),lerp(front[1],end[1],(u-.6)/.4),1.05];
+  const pt=u=>u<.6?[lerp(A[0],front[0],u/.6),lerp(A[1],front[1],u/.6),lerp(WH.h+.1,1.08,u/.6)-Math.sin(u/.6*PI)*.8*(1-taut)]
+    :[lerp(front[0],end[0],(u-.6)/.4),lerp(front[1],end[1],(u-.6)/.4),1.08];
   const M=34;
   for(let k=0;k<M;k++){const a=pt(k/M),b=pt((k+1)/M),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
    S.item({x:mx,y:my,key:cam.depth(mx,my),
@@ -349,12 +367,12 @@ shot({id:'7f',from:['p07s15'],to:['p07s17',1],draw(g,s){
  });
  const b=s.since('p07s16'),[hx,hy]=cam.p(0,0);
  if(b<0){
-  text(g,[['কোন দিকে ঘুরবে,',62,200]],hx,hy-62,{align:'center',in:s.since('p07s15')+.3});
-  text(g,[['যন্ত্র',104,600]],hx,hy+44,{align:'center',in:s.since('p07s15',.55)});
-  text(g,[['ঠিক করে না',76,600]],hx,hy+136,{align:'center',in:s.since('p07s15',.62)});
+  text(g,[['কোন দিকে ঘুরবে,',50,200]],hx,hy-62,{align:'center',in:s.since('p07s15')+.3});
+  text(g,[['যন্ত্র',82,600]],hx,hy+28,{align:'center',in:s.since('p07s15',.55)});
+  text(g,[['ঠিক করে না',58,600]],hx,hy+104,{align:'center',in:s.since('p07s15',.62)});
  }else{
-  text(g,[['ঠিক করে',96,200]],hx,hy-30,{align:'center',in:b+.05});
-  text(g,[['মানুষ',184,600,CORAL]],hx,hy+158,{align:'center',in:s.since('p07s16',.4)});
+  text(g,[['ঠিক করে',68,200]],hx,hy-48,{align:'center',in:b+.05});
+  text(g,[['মানুষ',128,600,CORAL]],hx,hy+88,{align:'center',in:s.since('p07s16',.4)});
  }
  credit(g);
 }});
