@@ -50,7 +50,7 @@ function doorway(g,cam,cx,open){
 }
 shot({id:'9b',from:['p09s02'],to:['p09s04',1],draw(g,s){
  const cast=s.once('cast',doors_cast);
- const cam=camera({k:57,yaw:-17*DEG,sx:1100,sy:594}).zoom(.985+.035*inout(s.u),1100,600);
+ const cam=camera({k:57,yaw:-17*DEG,sx:1108,sy:606}).zoom(.985+.035*inout(s.u),1100,600);
  const S=scene(cam);
  S.decal((g,cam)=>{DOORS.forEach((d,j)=>doorway(g,cam,(j-1.5)*PITCH))});
  const go=s.cue('p09s02',.55),red=s.cue('p09s03',.12);
@@ -70,7 +70,7 @@ shot({id:'9b',from:['p09s02'],to:['p09s04',1],draw(g,s){
   flat(g,cam,(j-1.5)*PITCH,-1.15,0,g=>text(g,[[word,word.length>6?62:74,600]],0,0,{align:'center',in:c}));
  });
  text(g,[['জেন জি-র ',104,200],['৫৫%',212,600,CORAL]],100,232,{in:s.since('p09s03',0)+.02});
- text(g,[['বড় সিদ্ধান্ত পিছিয়েছেন',78,500]],106,348,{in:s.since('p09s03',.55)});
+ text(g,[['বড় সিদ্ধান্ত পিছিয়েছেন',70,500]],106,322,{in:s.since('p09s03',.55)});
  source(g,'Deloitte ২০২৬, ৪৪ দেশ',{pill:true});credit(g,{pill:true});
 }});
 
@@ -205,11 +205,11 @@ shot({id:'9d',from:['p09s07'],to:['p09s09',1],draw(g,s){
  // the family's money: stacks of coins
  [[1.45,2.1,9],[2.6,2.4,6],[1.9,3.25,4]].forEach(([x,y,n])=>{for(let i=0;i<n;i++)S.cylinder({x:x+(hash(i*3+x)-.5)*.08,y,r:.55,h:.16,z0:i*.19,mat:'white',edge:'#637983',key:cam.depth(x,y)+i*1e-4,noShadow:i<n-1})});
  // the failed years: blocks that fell over
- [[5.3,2.3,-.2,0],[6.5,2.6,.35,0],[5.85,2.4,.15,.62]].forEach(([x,y,r,z],i)=>S.box({x,y,w:1.25,d:1.0,h:.6,z0:z,rot:r,mat:'mid',key:cam.depth(x,y)+(z?1:0)}));
+ [[5.3,2.3,-.2,0],[6.5,2.6,.35,0],[5.85,2.4,.15,.62]].forEach(([x,y,r,z],i)=>S.box({x:x+.7,y,w:1.25,d:1.0,h:.6,z0:z,rot:r,mat:'mid',key:cam.depth(x,y)+(z?1:0)}));
  lid(S,th);
  S.render(g);
- [['ঋণ',-1.9,.5,'p09s07'],['বাবার পুঁজি',1.95,.5,'p09s08'],['ব্যর্থ বছর',5.95,.4,'p09s09']].forEach(([w,x,f,id])=>{
-  flat(g,cam,x,PD/2+1.3,0,g=>text(g,[[w,66,600]],0,0,{align:'center',in:s.since(id,f)}));
+ [['ঋণ',-2.2,.5,'p09s07'],['বাবার পুঁজি',1.8,.5,'p09s08'],['ব্যর্থ বছর',6.75,.4,'p09s09']].forEach(([w,x,f,id])=>{
+  flat(g,cam,x,PD/2+1.3,0,g=>text(g,[[w,62,600]],0,0,{align:'center',in:s.since(id,f)}));
  });
  text(g,[['যা দেখা যায় না',112,200]],100,196,{in:s.since('p09s07',0)+.1});
  credit(g);
