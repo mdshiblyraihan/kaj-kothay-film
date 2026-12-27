@@ -100,7 +100,7 @@ jobs:
             if [ $n = 2 ]; then flt="[1:a][2:a]amix=inputs=2:normalize=0,apad[a]"; else flt="[1:a]apad[a]"; fi
             ffmpeg -v error -i video.mp4 "${in[@]}" -filter_complex "$flt" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 256k -ar 48000 -t "$DUR" -movflags +faststart film.mp4
           fi
-          got=$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 film.mp4)
+          got=$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 film.mp4 | tr -dc 0-9)
           echo "frames: $got expected: $FRAMES"
           test "$got" = "$FRAMES"
           ffmpeg -v error -i film.mp4 -an -vf "signalstats,metadata=print:file=stats.txt" -f null -
