@@ -10,7 +10,9 @@ shot({id:'9a',from:['p09s01'],to:['p09s01',1],draw(g,s){
  const base=camera({k:108,sx:470,sy:500,sun});
  const cam=base.zoom(1.05-.05*out(s.u),470,500);
  const S=scene(cam);
- S.person({x:0,y:0,v:1,col:0,var:4,dir:-.35+sway(s.t,3,.06),pose:'wait'});
+ const P={x:0,y:0,v:1,col:0,var:4,dir:-.35+sway(s.t,3,.06),pose:'wait'};
+ S.person(P);
+ S.item({x:0,y:0,draw:()=>{},shadow:(g,cam)=>{const[x,y]=cam.p(0,0,0);for(let i=0;i<=20;i++){const f=.9+i*.01;figure(cam.with({sun:[sun[0]*f,sun[1]*f]}),P).shadow(g,x,y)}}});
  S.render(g,{shadow:.24});S.checkHeights();
  // the words run beside the shadow, on the same ground
  const a=Math.atan2(1.95+.2,4.5),[X,Y]=cam.toWorld(735,470);
@@ -48,13 +50,13 @@ function doorway(g,cam,cx,open){
 }
 shot({id:'9b',from:['p09s02'],to:['p09s04',1],draw(g,s){
  const cast=s.once('cast',doors_cast);
- const cam=camera({k:58,yaw:-17*DEG,sx:1075,sy:552}).zoom(.985+.035*inout(s.u),1100,600);
+ const cam=camera({k:57,yaw:-17*DEG,sx:1100,sy:594}).zoom(.985+.035*inout(s.u),1100,600);
  const S=scene(cam);
  S.decal((g,cam)=>{DOORS.forEach((d,j)=>doorway(g,cam,(j-1.5)*PITCH))});
  const go=s.cue('p09s02',.55),red=s.cue('p09s03',.12);
  cast.forEach((p,i)=>{
   if(!p.red){                                         // the others go through
-   const t0=go+(Math.floor(p.y))*.22+p.delay*.2,L=7.7;
+   const t0=go+(Math.floor(p.y))*.22+p.delay*.2,L=6.85;
    const w=walk([[p.x,p.y],[p.x,p.y-L]],s.t,t0,t0+L/1.45,{startFace:p.dir,face:Math.PI});
    S.person({...p,...w,red:false});
   }else{
@@ -173,6 +175,7 @@ function flatIcons(g,P){ // simple silhouettes printed on the raised screen, (u,
  const circ=(u,v,r,col)=>poly([...Array(24)].map((_,i)=>[u+Math.cos(i/24*TAU)*r,v+Math.sin(i/24*TAU)*r]),col);
  poly([[2.1,.9],[2.1,.0],[3.0,-.2],[3.6,-1.1],[5.0,-1.1],[5.6,-.2],[6.3,.0],[6.3,.9]],'#223a45');
  circ(3.0,.95,.5,'#10222b');circ(5.4,.95,.5,'#10222b');
+ for(const d of[-1,1])poly([[8.6+d*.95,-1.55],[8.6+d*1.55,-1.5],[8.6+d*1.45,-.85],[8.6+d*.7,-.5],[8.6+d*.75,-.8],[8.6+d*1.2,-1.0],[8.6+d*1.25,-1.3],[8.6+d*.95,-1.3]],'#223a45');
  poly([[7.6,-1.7],[9.6,-1.7],[9.4,-.6],[8.9,0],[8.75,.7],[9.3,1.0],[9.3,1.35],[7.9,1.35],[7.9,1.0],[8.45,.7],[8.3,0],[7.8,-.6]],'#223a45');
  poly([[10.9,0],[11.3,-.25],[12.3,-.25],[13.0,-1.6],[13.5,-1.6],[13.1,-.25],[13.9,-.25],[14.3,-.8],[14.6,-.8],[14.4,0],[14.6,.8],[14.3,.8],[13.9,.25],[13.1,.25],[13.5,1.6],[13.0,1.6],[12.3,.25],[11.3,.25]],'#223a45');
 }
@@ -180,7 +183,7 @@ function lid(S,th){
  const c=Math.cos(th),sn=Math.sin(th),T=.45,base=.04;
  const P3=(u,v,t=T)=>[HX+u*c-t*sn,v,base+u*sn+t*c];
  S.item({x:0,y:0,key:1e4,
-  shadow:(g,cam)=>{g.fillStyle='#000';polyPath(g,roundRect(0,-PD/2,PW,PD/2,1.3).map(([u,v])=>cam.sh(...P3(u,v,0))));g.fill()},
+  shadow:(g,cam)=>{g.save();polyPath(g,roundRect(HX,-PD/2,HX+PW,PD/2,1.3).map(p=>cam.p(...p)));g.clip();g.fillStyle='#000';polyPath(g,roundRect(0,-PD/2,PW,PD/2,1.3).map(([u,v])=>cam.sh(...P3(u,v,0))));g.fill();g.restore()},
   draw:(g,cam)=>{
    const out2=roundRect(0,-PD/2,PW,PD/2,1.3),pr=(u,v,t)=>cam.p(...P3(u,v,t));
    g.fillStyle='#0b161c';polyPath(g,hull([...out2.map(([u,v])=>pr(u,v,0)),...out2.map(([u,v])=>pr(u,v,T))]));g.fill();
@@ -197,15 +200,15 @@ shot({id:'9d',from:['p09s07'],to:['p09s09',1],draw(g,s){
  S.decal((g,cam)=>{groundPoly(g,cam,roundRect(HX,-PD/2,HX+PW,PD/2,1.3),{fill:'#1c4052',alpha:.2});
   groundPoly(g,cam,roundRect(HX,-PD/2,HX+PW,PD/2,1.3),{stroke:'#8da2ac',width:3})});
  // debt: an iron weight
- S.box({x:-3.3,y:2.2,w:2.3,d:1.6,h:1.15,mat:'ink'});
- S.box({x:-3.3,y:2.2,w:1.6,d:1.1,h:.55,z0:1.15,mat:'ink'});
+ S.box({x:-1.9,y:2.5,w:2.2,d:1.5,h:1.05,mat:'ink'});
+ S.box({x:-1.9,y:2.5,w:1.5,d:1.05,h:.5,z0:1.05,mat:'ink'});
  // the family's money: stacks of coins
- [[.4,1.8,9],[1.55,2.1,6],[.85,2.95,4]].forEach(([x,y,n])=>{for(let i=0;i<n;i++)S.cylinder({x:x+(hash(i*3+x)-.5)*.08,y,r:.55,h:.16,z0:i*.19,mat:'white',edge:'#637983',key:cam.depth(x,y)+i*1e-4,noShadow:i<n-1})});
+ [[1.45,2.1,9],[2.6,2.4,6],[1.9,3.25,4]].forEach(([x,y,n])=>{for(let i=0;i<n;i++)S.cylinder({x:x+(hash(i*3+x)-.5)*.08,y,r:.55,h:.16,z0:i*.19,mat:'white',edge:'#637983',key:cam.depth(x,y)+i*1e-4,noShadow:i<n-1})});
  // the failed years: blocks that fell over
- [[4.4,2.0,-.2,0],[5.6,2.3,.35,0],[4.95,2.1,.15,.62]].forEach(([x,y,r,z],i)=>S.box({x,y,w:1.25,d:1.0,h:.6,z0:z,rot:r,mat:'mid',key:cam.depth(x,y)+(z?1:0)}));
+ [[5.3,2.3,-.2,0],[6.5,2.6,.35,0],[5.85,2.4,.15,.62]].forEach(([x,y,r,z],i)=>S.box({x,y,w:1.25,d:1.0,h:.6,z0:z,rot:r,mat:'mid',key:cam.depth(x,y)+(z?1:0)}));
  lid(S,th);
  S.render(g);
- [['ঋণ',-3.3,.5,'p09s07'],['বাবার পুঁজি',.95,.5,'p09s08'],['ব্যর্থ বছর',5.1,.4,'p09s09']].forEach(([w,x,f,id])=>{
+ [['ঋণ',-1.9,.5,'p09s07'],['বাবার পুঁজি',1.95,.5,'p09s08'],['ব্যর্থ বছর',5.95,.4,'p09s09']].forEach(([w,x,f,id])=>{
   flat(g,cam,x,PD/2+1.3,0,g=>text(g,[[w,66,600]],0,0,{align:'center',in:s.since(id,f)}));
  });
  text(g,[['যা দেখা যায় না',112,200]],100,196,{in:s.since('p09s07',0)+.1});
@@ -214,12 +217,12 @@ shot({id:'9d',from:['p09s07'],to:['p09s09',1],draw(g,s){
 
 /* ---------- 9e: everyone on a path of their own ---------- */
 const TRAILS=[ // screen y at x=0, x where the walker is at the start, wiggle phase
- [250,1180,0],[372,1620,2.2],[496,760,4.1],[622,1330,1.3],[746,540,5.2],[872,1010,3.0],[1000,700,.6],[1130,930,2.6],[1262,620,4.8]];
+ [250,600,0],[372,1130,2.2],[496,1520,4.1],[622,760,1.3],[746,1420,5.2],[872,520,3.0],[1000,900,.6],[1130,720,2.6]];
 function trails_layout(cam){
  return TRAILS.map(([y0,head,ph],i)=>{
   const pts=[];for(let x=-160;x<=2200;x+=40)pts.push(cam.toWorld(x,y0-x*.2+Math.sin(x*.0058+ph)*26+Math.sin(x*.0137+ph*2)*9));
   let d=0,at=0;for(let j=1;j<pts.length;j++){const q=cam.p(...pts[j-1],0)[0];if(q<head)at=d;d+=Math.hypot(pts[j][0]-pts[j-1][0],pts[j][1]-pts[j-1][1])}
-  return{pts,at,v:[9,2,13,6,1,11,5,3,8][i],col:i%3,speed:.8+hash(i+4)*.45};
+  return{pts,at,v:[9,2,13,6,1,11,5,3][i],col:i%3,speed:.8+hash(i+4)*.45};
  });
 }
 function trailUpTo(pts,d){const o=[pts[0]];for(let j=1;j<pts.length;j++){const l=Math.hypot(pts[j][0]-pts[j-1][0],pts[j][1]-pts[j-1][1]);if(d<=l){o.push([lerp(pts[j-1][0],pts[j][0],d/l),lerp(pts[j-1][1],pts[j][1],d/l)]);break}o.push(pts[j]);d-=l}return o}
@@ -229,7 +232,7 @@ shot({id:'9e',from:['p09s10'],to:['p09s10',1],draw(g,s){
  const cam=base.pan(-26*inout(s.u),6*inout(s.u));
  const S=scene(cam);
  const who=T.map(t=>{const d=t.at+t.speed*s.t,q=pathAt(t.pts,d);return{...t,d,x:q[0],y:q[1],dir:q[2],s:d}});
- assertCount(who.length,9,'9e');
+ assertCount(who.length,8,'9e');
  S.decal((g,cam)=>{for(const w of who){
   const line=trailUpTo(w.pts,w.d);
   groundPoly(g,cam,line,{stroke:PAPER,width:42,close:false});
@@ -249,7 +252,7 @@ shot({id:'9e',from:['p09s10'],to:['p09s10',1],draw(g,s){
 const LIGHT=face(-1,-.72);
 function dawn_cast(){
  const R=rng(96);
- const pts=loose(100,[60,170,1870,1045],112,{seed:12,squash:1.45,keep:(x,y)=>!(x>455&&x<1475&&y>315&&y<815)&&!(x>1470&&y>985)});
+ const pts=loose(100,[50,150,1880,1060],98,{seed:12,squash:1.45,keep:(x,y)=>!(x>370&&x<1590&&y>345&&y<838)&&!(x>1490&&y>985)&&!(x<440&&y>985)});
  const base=camera({k:66});
  const all=pts.map(([sx,sy],i)=>{const[x,y]=base.toWorld(sx,sy);return{x,y,...look(i,17),dir:R.range(-.95,.95),late:R(),order:R(),turn:false}});
  // more than half turn; those with room ahead also take a step
