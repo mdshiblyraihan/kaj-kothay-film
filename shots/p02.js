@@ -37,10 +37,10 @@ shot({id:'2a',from:['p02s01'],to:['p02s03',1],draw(g,s){
 /* ---------- 2b, 2c: the circle of those who are counted. 186 inside + 222 outside = 408 ---------- */
 const P2_R=6.6,P2_IN=186,P2_ALL=408;
 /* the walkers cross the line along these angles (0 = right, positive = toward the viewer) */
-const P2_GO=[[-.42,.06],[-.08,.30],[.24,.16],[.55,.44]];   // angle, start fraction of p02s05
+const P2_GO=[[-.42,0],[-.08,.2],[.24,.1],[.55,.3]];   // angle, start fraction of p02s05
 function p2_inside(){
  const R=rng(221),rays=P2_GO.map(([a])=>a);
- const pts=loose(P2_IN-P2_GO.length,[-P2_R,-P2_R,P2_R,P2_R],.7,{seed:222,keep:(x,y)=>{
+ const pts=loose(P2_IN-P2_GO.length,[-P2_R,-P2_R,P2_R,P2_R],.61,{seed:222,keep:(x,y)=>{
   const r=Math.hypot(x,y);if(r>P2_R-.4)return false;
   return!rays.some(a=>{const along=x*Math.cos(a)+y*Math.sin(a),off=Math.abs(-x*Math.sin(a)+y*Math.cos(a));return along>P2_R-2.6&&off<.75})}});
  return pts.map((q,i)=>({x:q[0],y:q[1],...look(i,51),dir:R.range(-.7,.7)}));
@@ -70,9 +70,9 @@ function p2_arcText(g,cam,runs,r,mid,alpha){
 /* people who stopped looking: sitting outside, backs to the circle */
 const P2_SAT=[[8.5,-4.0],[9.4,-1.3],[8.1,1.2],[10.6,.4],[8.9,3.6],[11.2,-2.7],[11.0,2.9]];
 shot({id:'2b',from:['p02s04'],to:['p02s05',1],draw(g,s){
- const inside=s.once('in',p2_inside),close=s.since('p02s05',.56)>=0;
- const cam=close?camera({k:128,yaw:-20*DEG,x:7.6,y:0,sx:900,sy:640}).zoom(1+.05*inout(prog(s.t,s.cue('p02s05',.56),s.dur)),1100,600)
-                :camera({k:68,sx:715,sy:668}).zoom(.985+.035*inout(prog(s.t,0,s.cue('p02s05',.56))),715,668);
+ const inside=s.once('in',p2_inside),close=s.since('p02s05',.6)>=0;
+ const cam=close?camera({k:128,yaw:-20*DEG,x:7.6,y:0,sx:900,sy:640}).zoom(1+.05*inout(prog(s.t,s.cue('p02s05',.6),s.dur)),1100,600)
+                :camera({k:68,sx:715,sy:668}).zoom(.985+.035*inout(prog(s.t,0,s.cue('p02s05',.6))),715,668);
  const S=scene(cam);
  S.decal(p2_ring);
  inside.forEach((p,i)=>S.person({...p,dir:p.dir+sway(s.t,i)}));
@@ -80,7 +80,7 @@ shot({id:'2b',from:['p02s04'],to:['p02s05',1],draw(g,s){
   const from=[Math.cos(a)*(P2_R-1.3),Math.sin(a)*(P2_R-1.3)],to=close?P2_SAT[i+1]:[Math.cos(a)*(P2_R+2.3),Math.sin(a)*(P2_R+2.3)];
   const L={...look(i,57),var:i};
   if(close){S.person({...L,x:to[0],y:to[1],pose:'sitground',red:true,dir:face(1,.15*(i-2)),var:[1,0,2,1][i]});return}
-  const w=walk([from,to],s.t,s.cue('p02s05',at),s.cue('p02s05',at)+2.6,{startFace:(hash(i)-.5),face:face(Math.cos(a),Math.sin(a))});
+  const w=walk([from,to],s.t,s.cue('p02s05',at),s.cue('p02s05',at)+1.9,{startFace:(hash(i)-.5),face:face(Math.cos(a),Math.sin(a))});
   S.person({...L,...w,red:Math.hypot(w.x,w.y)>P2_R});
  });
  // those who gave up earlier
@@ -88,14 +88,14 @@ shot({id:'2b',from:['p02s04'],to:['p02s05',1],draw(g,s){
   S.person({x:q[0],y:q[1],...look(j,58),pose:'sitground',red:true,var:[1,0,2,1,0,2,0][j],dir:face(1,(hash(j)-.5)*.6)})});
  S.render(g);S.checkHeights();
  if(!close)p2_arcText(g,cam,[['হিসাবের ',150,200],['বাইরে',150,600,CORAL]],P2_R+.75,-Math.PI/2,out(s.since('p02s04',.45)/.3));
- else flat(g,cam,6.6,5.7,0,g=>text(g,[['হিসাবের ',160,200],['বাইরে',160,600,CORAL]],0,0,{in:s.since('p02s05',.56)+.15}));
+ else flat(g,cam,6.6,5.7,0,g=>text(g,[['হিসাবের ',160,200],['বাইরে',160,600,CORAL]],0,0,{in:s.since('p02s05',.6)+.12}));
  credit(g);
 }});
 
 shot({id:'2c',from:['p02s06'],to:['p02s06',1],draw(g,s){
  const end=camera({k:37,el:58*DEG,sx:400,sy:742});
  const data=s.once('p',()=>{
-  const R=rng(231),inside=loose(P2_IN,[-P2_R,-P2_R,P2_R,P2_R],.7,{seed:233,keep:(x,y)=>Math.hypot(x,y)<P2_R-.35}).map((q,i)=>({x:q[0],y:q[1],...look(i,51),dir:R.range(-.7,.7)}));
+  const R=rng(231),inside=loose(P2_IN,[-P2_R,-P2_R,P2_R,P2_R],.64,{seed:233,keep:(x,y)=>Math.hypot(x,y)<P2_R-.35}).map((q,i)=>({x:q[0],y:q[1],...look(i,51),dir:R.range(-.7,.7)}));
   const out=loose(P2_ALL-P2_IN,[[1010,130],[1600,160],[1870,150],[1880,975],[1500,985],[700,990],[720,900],[770,640],[640,480],[930,430]],54,
     {seed:232,squash:1.15,keep:(px,py)=>{const[x,y]=end.toWorld(px,py);return Math.hypot(x,y)>P2_R+1&&!(px>1500&&py>970)}})
    .map((q,i)=>{const[x,y]=end.toWorld(...q);return{x,y,...look(i,59),red:true,dir:R.range(-.8,.8),wait:i%4==0}});
@@ -190,7 +190,7 @@ shot({id:'2e',from:['p02s09'],to:['p02s10',1],draw(g,s){
  S.render(g);
  text(g,lead,x,370,{in:s.since('p02s09',0)+.3});
  const t=s.since('p02s10',0);
- text(g,a,x,base,{in:t+.05,rise:8});text(g,b,x+textWidth(a),base,{in:t+.05,rise:8});
+ text(g,a,x,base,{in:t+.15,rise:8});text(g,b,x+textWidth(a),base,{in:t+.15,rise:8});
  g.restore();
  credit(g);
 }});

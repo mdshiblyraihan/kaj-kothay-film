@@ -158,8 +158,8 @@ shot({id:'1b',from:['p01s02'],to:['p01s03',1],draw(g,s){
 /* ---------- 1c: nine stations on a line; then six of them are robot arms ---------- */
 const P1C={xs:[...Array(9)].map((_,i)=>(i-4)*2.5),people:[1,4,7]};
 shot({id:'1c',from:['p01s04'],to:['p01s04',1],draw(g,s){
- const robots=s.since('p01s04',.6)>=0;
- const cam=robots?camera({k:80,yaw:-23*DEG,sx:1010,sy:690}).zoom(1+.04*prog(s.t,s.cue('p01s04',.6),s.dur),1000,700)
+ const robots=s.since('p01s04',.36)>=0;
+ const cam=robots?camera({k:80,yaw:-23*DEG,sx:1010,sy:690}).zoom(1+.04*prog(s.t,s.cue('p01s04',.36),s.dur),1000,700)
                  :camera({k:74,yaw:25*DEG,sx:1010,sy:500}).zoom(1+.035*s.u,960,540);
  const S=scene(cam);
  const belt=S.box({x:0,y:0,w:25,d:.95,h:.8,mat:'pale',top:(g,c,z)=>{groundPoly(g,c,rect(0,0,25,.6),{fill:'#3f5864',z});
@@ -172,8 +172,8 @@ shot({id:'1c',from:['p01s04'],to:['p01s04',1],draw(g,s){
    const arm=robotArm(S,{x,y:-1.32,turn:.12*a,a1:.3+.09*a,a2:2.2+.13*Math.cos(s.t*3.1+i*1.7),grip:.5+.4*a,scale:1.08});arm.d=cam.depth(x,.1)}});
  assertCount(people,robots?3:9,'1c people');assertCount(arms,robots?6:0,'1c arms');
  S.render(g);S.checkHeights();
- if(!robots)flat(g,cam,-9.6,4.1,0,g=>text(g,[['কারখানায়',190,200]],0,0,{in:s.since('p01s04',.18)+.1}));
- else flat(g,cam,-7.4,3.6,0,g=>{text(g,[['কারখানায় ',120,200],['রোবট',230,600]],0,0,{in:s.since('p01s04',.6)+.12})});
+ if(!robots)flat(g,cam,-9.6,4.1,0,g=>text(g,[['কারখানায়',190,200]],0,0,{in:s.since('p01s04',0)+.15}));
+ else flat(g,cam,-7.4,3.6,0,g=>{text(g,[['কারখানায় ',120,200],['রোবট',230,600]],0,0,{in:s.since('p01s04',.36)+.1})});
  credit(g);
 }});
 
@@ -205,7 +205,7 @@ shot({id:'1d',from:['p01s05'],to:['p01s05',1],draw(g,s){
   S.person({x,y,...look(d.i,33),pose:'sitchair',dir:sway(s.t,n,.08)});
  });
  S.render(g);S.checkHeights();
- flat(g,cam,0,0,0,g=>text(g,[['এআই',196,600,PAPER]],0,62,{align:'center',in:s.since('p01s05',.4)}),.58);
+ flat(g,cam,0,0,0,g=>text(g,[['এআই',196,600,PAPER]],0,62,{align:'center',in:s.since('p01s05',.25)}),.58);
  text(g,[['অফিসে',176,200]],100,218,{in:s.since('p01s05',0)+.25});
  credit(g);
 }});

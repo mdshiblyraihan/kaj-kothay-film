@@ -73,8 +73,8 @@ shot({id:'4a',from:['p04s01'],to:['p04s02',1],draw(g,s){
  g.save();g.globalAlpha=.34;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(L.canvas,0,0,W,H);g.restore();
  text(g,[['এর মধ্যে এসেছে এআই',84,200]],96,170,{in:(s.since('p04s02')<0?s.since('p04s01')+.25:-1)});
  text(g,[['এআই কি',150,200]],96,198,{in:s.since('p04s02')});
- text(g,[['সবার চাকরি',176,600,CORAL]],92,386,{in:s.since('p04s02',.3)});
- text(g,[['খাচ্ছে?',176,600]],96,572,{in:s.since('p04s02',.62)});
+ text(g,[['সবার চাকরি',176,600,CORAL]],92,386,{in:s.since('p04s02',.2)});
+ text(g,[['খাচ্ছে?',176,600]],96,572,{in:s.since('p04s02',.45)});
  credit(g);
 }});
 
@@ -150,15 +150,15 @@ function p4_experienced(g,s){
 }
 /* D: why? */
 function p4_why(g,s){
- const cam=camera({k:118,yaw:-7*DEG,el:54*DEG,sx:1290,sy:800}).zoom(1+.08*prog(s.t,s.cue('p04s08'),s.cue('p04s08',1.3)),1290,700);
+ const cam=camera({k:118,yaw:-7*DEG,el:54*DEG,sx:1290,sy:800}).zoom(1+.08*prog(s.t,s.cue('p04s07',1,.1),s.cue('p04s08',1,.6)),1290,700);
  const S=scene(cam);
  for(let i=0;i<19;i++){const x=(i%5-2)*1.15,y=(Math.floor(i/5)-2)*1.25;if(i!=17)p4_ghost(S,x,y,1);else S.person({x,y,v:3,col:0,var:2,red:true,bag:'pack',dir:.1+sway(s.t,1,.08)})}
  S.render(g);S.checkHeights(230);
- text(g,[['কেন?',360,600,CORAL]],130,630,{in:s.since('p04s08')+.2,rise:10});
+ text(g,[['কেন?',360,600,CORAL]],130,630,{in:s.since('p04s08',0,-.35),rise:8});
  credit(g);
 }
 shot({id:'4b',from:['p04s03'],to:['p04s08',1],draw(g,s){
- (s.since('p04s05')<0?p4_sheets:s.since('p04s07')<0?p4_columns:s.since('p04s08')<0?p4_experienced:p4_why)(g,s);
+ (s.since('p04s05')<0?p4_sheets:s.since('p04s07')<0?p4_columns:s.since('p04s07',1,.1)<0?p4_experienced:p4_why)(g,s);
 }});
 
 /* ---------- 4c: the work one learned on, now on the chip ---------- */
