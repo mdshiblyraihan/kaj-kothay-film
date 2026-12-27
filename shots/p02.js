@@ -167,12 +167,12 @@ shot({id:'2e',from:['p02s09'],to:['p02s10',1],draw(g,s){
  const stop=x+textWidth(a)+textWidth(b)*.55;
  g.save();g.translate(960,540);g.scale(z,z);g.translate(-960,-540);
  const S=scene(cam),[fx,fy]=cam.toWorld(stop,top+10),[sx0]=cam.toWorld(stop+520,top+10);
- const t1=s.cue('p02s10',0,-.05);
+ const t1=s.cue("p02s10",0,.35);
  const w=walk([[sx0,fy],[fx,fy]],s.t,t1-1.9,t1,{face:.15});
  S.person({...w,dir:w.s!=null?w.dir:w.dir+sway(s.t,1,.07),v:2,col:0,var:4,bag:'pack'});
  S.render(g);
  text(g,lead,x,370,{in:s.since('p02s09',0)+.3});
- const t=s.since('p02s10',0);
+ const t=s.since("p02s10",0,-1.2);
  text(g,a,x,base,{in:t+.15,rise:8});text(g,b,x+textWidth(a),base,{in:t+.15,rise:8});
  g.restore();
  credit(g);

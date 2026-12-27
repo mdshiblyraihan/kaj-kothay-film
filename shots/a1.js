@@ -67,7 +67,7 @@ shot({id:'2n',from:['p02s01'],to:['p02s01',1],draw(g,s){FA.ensure();
 
 /* 18.6 crore counted as jobless against 40.8 crore who want work: block heights are the data */
 shot({id:'2c',from:['p02s06'],to:['p02s06',1],draw(g,s){FA.ensure();
- const h1=1080*186/408,t2=s.since('p02s06',.24),e1=FA.out(clamp((s.t+.12)/.5)),e2=FA.io(clamp(t2/.9));
+ const h1=1080*186/408,t2=s.since('p02s06',.4),e1=FA.out(clamp((s.t+.12)/.5)),e2=FA.io(clamp(t2/.9));
  FA.fill(g,FA.TEAL);
  g.save();g.beginPath();g.rect(0,0,960,1080-h1*e1+3);g.clip();
  FA.CROWD.forEach(([x,h,who,q],i)=>{const u=FA.back(clamp((s.t-.1-i*.06)/.5));if(u>0)FA.person(g,x-890+Math.sin(s.t*1.7+i),1080-h1+2-(q.back?8:0)+(1-u)*(h+40),h*1.0,who,q.back?FA.DIM:FA.WHITE,q)});
@@ -77,7 +77,7 @@ shot({id:'2c',from:['p02s06'],to:['p02s06',1],draw(g,s){FA.ensure();
  big(g,s.t,.2,'১৮.৬ কোটি',96,880,768,600,FA.TEAL,75);
  FA.text(g,A_SRC,96,1038,28,400,FA.TEAL);
  if(e2>0){const y=1080*(1-e2);g.save();g.beginPath();g.rect(960,y,960,1080);g.clip();FA.fill(g,FA.GOLD,960,y,960,1080);
-  FA.line(g,s.since('p02s06',.38),0,'কাজ চান, কাজ নেই',1050,190,104,200,FA.TEAL);
-  const k=s.since('p02s06',.7);big(g,k,0,'৪০.৮',1050,690,774,600,FA.TEAL,87);FA.line(g,k,.15,'কোটি মানুষ',1050,890,160,500,FA.TEAL,87);
+  FA.line(g,s.since('p02s06',.47),0,'কাজ চান, কাজ নেই',1050,190,104,200,FA.TEAL);
+  const k=s.since('p02s06',.6);big(g,k,0,'৪০.৮',1050,690,774,600,FA.TEAL,87);FA.line(g,k,.15,'কোটি মানুষ',1050,890,160,500,FA.TEAL,87);
   acredit(g,FA.TEAL);g.restore()}
 }});
