@@ -1,0 +1,37 @@
+{
+  "help": "Each section starts on sentence s (+off seconds), moved to the nearest bar line of the music already playing. bars = [first bar, one past last] in the track; a section longer than that loops those bars. db and lp (Hz) shape it. dips = the bed leaves a clear space before a big line.",
+  "level": { "open": -25, "underSpeech": -32 },
+  "tracks": {
+    "delightful": { "file": "music/delightful.mp3", "barSec": 1.6, "firstBar": 0.01 },
+    "voltaic": { "file": "music/voltaic.mp3", "barSec": 2.0, "firstBar": 0.01 }
+  },
+  "sections": [
+    { "name": "hook: question, soft",      "s": "p01s01", "off": -0.4, "track": "delightful", "bars": [52, 64], "db": -2, "lp": 4500 },
+    { "name": "the fear, thinner",         "s": "p01s06", "track": "voltaic",    "bars": [24, 32], "db": -2, "lp": 3200 },
+    { "name": "good news, the tune opens", "s": "p02s01", "track": "delightful", "bars": [0, 24],  "db": 0,  "lp": 6000 },
+    { "name": "who is not counted",        "s": "p02s04", "track": "delightful", "bars": [48, 64], "db": -2, "lp": 3500 },
+    { "name": "the pressure, tension",     "s": "p03s01", "track": "voltaic",    "bars": [24, 32], "db": -1, "lp": 3500 },
+    { "name": "not all jobless",           "s": "p03s06", "track": "delightful", "bars": [24, 40], "db": -1, "lp": 4500 },
+    { "name": "AI arrives",                "s": "p04s01", "track": "voltaic",    "bars": [64, 72], "db": -2, "lp": 4000 },
+    { "name": "the first step",            "s": "p04s08", "track": "voltaic",    "bars": [24, 32], "db": -2, "lp": 3000 },
+    { "name": "new industries, turn",      "s": "p05s01", "track": "delightful", "bars": [24, 48], "db": 0,  "lp": 5500 },
+    { "name": "upkeep never stops",        "s": "p05s12", "track": "delightful", "bars": [64, 80], "db": 0,  "lp": 5500 },
+    { "name": "buildings, dense facts",    "s": "p06s01", "track": "delightful", "bars": [48, 64], "db": -2, "lp": 3800 },
+    { "name": "then who buys, tension",    "s": "p07s01", "track": "voltaic",    "bars": [24, 32], "db": -2, "lp": 3200 },
+    { "name": "the wheel turns back",      "s": "p07s12", "track": "delightful", "bars": [16, 32], "db": 0,  "lp": 6000 },
+    { "name": "our country",               "s": "p08s01", "track": "delightful", "bars": [40, 64], "db": -1, "lp": 4500 },
+    { "name": "why so afraid, airy",       "s": "p09s01", "track": "voltaic",    "bars": [64, 72], "db": -2, "lp": 3500 },
+    { "name": "there is hope too",         "s": "p09s11", "track": "delightful", "bars": [8, 24],  "db": 0,  "lp": 6000 },
+    { "name": "what to do",                "s": "p10s01", "track": "delightful", "bars": [64, 104], "db": 0, "lp": 6500 },
+    { "name": "the road is hard",          "s": "p11s01", "track": "delightful", "bars": [48, 56], "db": -2, "lp": 3800 },
+    { "name": "the work is not finished",  "s": "p11s07", "track": "delightful", "bars": [80, 104], "db": 0, "lp": 6500 },
+    { "name": "outro, the tune rests",     "s": "p11s13", "off": 1.0, "track": "delightful", "bars": [104, 113], "db": 0, "lp": 6500 }
+  ],
+  "dips": [
+    { "s": "p01s06", "depth": -30 }, { "s": "p03s07", "depth": -30 }, { "s": "p04s13", "depth": -40 },
+    { "s": "p07s09", "depth": -30 }, { "s": "p07s16", "depth": -40 }, { "s": "p09s12", "depth": -30 },
+    { "s": "p11s07", "depth": -30 }
+  ],
+  "fadeIn": 1.5,
+  "fadeOut": 4
+}

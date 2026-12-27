@@ -1,0 +1,26 @@
+name: sound
+on:
+  push:
+    paths: ['sfx/**', 'timing.json', '.github/workflows/sound.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sound:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      # the stand-in noise takes the voice's place so levels can be measured; effects and music are unaffected apart from ducking
+      - run: node sfx/build.js --standin
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sound
+          path: |
+            sfx/out/
+            sfx/library/*.wav
