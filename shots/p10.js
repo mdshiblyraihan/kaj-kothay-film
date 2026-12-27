@@ -46,10 +46,16 @@ const ICONS=[
  ['খাবার',0,[262,455],g=>{g.fillRect(-11,-80,22,270);const grain=(x,y,a,rx,ry)=>{g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(0,-ry-22);g.bezierCurveTo(rx*1.3,-ry*.45,rx*1.3,ry*.6,0,ry);g.bezierCurveTo(-rx*1.3,ry*.6,-rx*1.3,-ry*.45,0,-ry-22);g.fill();g.restore()};
    grain(0,-130,0,34,60);for(const y of[-25,108]){grain(-76,y,-.72,30,66);grain(76,y,.72,30,66)}}],
  ['পানি',.22,[614,715],g=>{g.beginPath();g.moveTo(0,-175);g.bezierCurveTo(55,-80,128,-5,128,55);g.arc(0,55,128,0,Math.PI);g.bezierCurveTo(-128,-5,-55,-80,0,-175);g.fill()}],
- ['বিদ্যুৎ',.44,[966,455],g=>{g.lineWidth=36;g.lineCap='round';g.lineJoin='round';const L=(a,b,c,d)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()};
-   L(-92,165,-26,-160);L(92,165,26,-160);L(-26,-160,26,-160);L(-138,-92,138,-92);L(-118,-14,118,-14);L(-62,20,58,100);L(62,20,-58,100)}],
+ ['বিদ্যুৎ',.44,[966,455],g=>{g.lineWidth=30;g.lineCap='round';g.lineJoin='round';const L=(a,b,c,d)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()};
+   L(-112,185,-20,-190);L(112,185,20,-190);L(-20,-190,20,-190);            // the tapering legs
+   L(-165,-108,165,-108);L(-140,-10,140,-10);                              // two crossarms
+   L(-165,-108,-165,-70);L(165,-108,165,-70);L(-140,-10,-140,28);L(140,-10,140,28);
+   L(-66,0,88,88);L(66,0,-88,88);L(-90,92,90,92)}],
  ['চিকিৎসা',.62,[1318,715],g=>{g.beginPath();g.roundRect(-52,-158,104,316,16);g.roundRect(-158,-52,316,104,16);g.fill()}],
- ['যন্ত্র',.82,[1668,455],g=>{g.beginPath();for(let i=0;i<64;i++){const a=i/64*TAU,r=(i%8)<4?168:128;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath();g.moveTo(58,0);g.arc(0,0,58,0,TAU,true);g.fill('evenodd')}],
+ ['যন্ত্র',.82,[1668,455],g=>{const N=8,R=182,r=128,hw=29;g.beginPath();
+   for(let i=0;i<N;i++){const a=i/N*TAU,c=Math.cos(a),s=Math.sin(a),P=(d,w)=>[c*d-s*w,s*d+c*w],b=Math.asin(hw/r);
+    g.arc(0,0,r,a-TAU/N+b,a-b);for(const q of[P(R,-hw),P(R,hw),P(r*Math.cos(b),hw)])g.lineTo(...q)}
+   g.closePath();g.moveTo(62,0);g.arc(0,0,62,0,TAU,true);g.fill('evenodd')}],
 ];
 shot({id:'10b',from:['p10s04'],to:['p10s05',1],draw(g,s){
  const cam=camera({k:33,sun:[1.1,.55]});
@@ -199,7 +205,7 @@ function blueprint(g,cam,x,y,turn){
  L(circlePts(.35,.45,.24,20).concat([[.59,.45]]));L([[.59,.45],[.95,.45],[.95,-.5]]);L([[-.8,.55],[-.3,.55]],4);
 }
 function machine(S,x,y,run,lamp){
- const M=model(S,{x,y});
+ const M=model(S,{x,y,scale:1.25});
  for(const u of[-1.9,1.9])for(const v of[-.45,.45])M.box(u-.08,u+.08,v-.08,v+.08,0,.55,'ink',0);
  M.box(-2.2,2.2,-.6,.6,.5,.72,'mid',1);
  M.face([[-2.12,-.46,.722],[2.12,-.46,.722],[2.12,.46,.722],[-2.12,.46,.722]],'#223a45',2);
@@ -211,17 +217,17 @@ function machine(S,x,y,run,lamp){
  M.disc('x',2.62,.05,.5,.42,.6,'ink',6);
  M.disc('x',2.95,.05,.5,.3,.06,'mid',7);
  for(let i=0;i<4;i++){const a=run*7+i*TAU/4;M.face([[2.985,.05,.5],[2.985,.05+Math.cos(a)*.26,.5+Math.sin(a)*.26],[2.985,.05+Math.cos(a+.55)*.26,.5+Math.sin(a+.55)*.26]],'#10222b',8,{normal:[1,0,0]})}
- M.box(1.0,2.0,.62,1.0,0,1.45,'white',9);
- M.cyl(1.5,.81,.07,1.45,1.72,'ink',10);
- M.custom([1.5,.81,1.9],(g,cam,w)=>{const[px,py]=cam.p(...w),r=.25*cam.k;
-  g.fillStyle=mix('#637983','#ffffff',lamp);g.strokeStyle=INK;g.lineWidth=5;g.beginPath();g.arc(px,py,r,0,TAU);g.fill();g.stroke();
-  if(lamp>0){g.globalAlpha=lamp;g.lineCap='round';g.lineWidth=6;for(let i=0;i<8;i++){const a=i/8*TAU+.39;g.beginPath();g.moveTo(px+Math.cos(a)*r*1.35,py+Math.sin(a)*r*1.35);g.lineTo(px+Math.cos(a)*r*1.8,py+Math.sin(a)*r*1.8);g.stroke()}g.globalAlpha=1}
- },11);
- M.custom([1.5,1.005,.62],(g,cam,w)=>flat(g,cam,w[0],w[1],0,g=>text(g,[['RUN',50,600]],0,0,{align:'center'}),w[2]),12);
+ // the control panel, bolted to the side of the frame; lamp and label lie on its face
+ M.box(.55,1.65,.6,.82,.3,1.72,'white',9);
+ M.custom([1.1,.83,1.0],(g,cam)=>{const O=M.w([1.1,.825,1.72]),a=cam.p(...O),u=cam.p(...M.w([2.1,.825,1.72])),v=cam.p(...M.w([1.1,.825,.72]));
+  g.save();g.transform((u[0]-a[0])/100,(u[1]-a[1])/100,(v[0]-a[0])/100,(v[1]-a[1])/100,a[0],a[1]);
+  g.fillStyle=mix('#637983','#ffffff',lamp);g.strokeStyle=INK;g.lineWidth=4.5;g.beginPath();g.arc(0,44,21,0,TAU);g.fill();g.stroke();
+  if(lamp>0){g.globalAlpha=lamp;g.lineCap='round';for(let i=0;i<8;i++){const q=i/8*TAU+.39;g.beginPath();g.moveTo(Math.cos(q)*27,44+Math.sin(q)*27);g.lineTo(Math.cos(q)*37,44+Math.sin(q)*37);g.stroke()}g.globalAlpha=1}
+  text(g,[['RUN',38,600]],0,122,{align:'center'});g.restore()},10);
  M.add();
 }
 shot({id:'10e',from:['p10s11'],to:['p10s16',1],draw(g,s){
- const base=camera({k:132,yaw:-12*DEG,sx:1190,sy:660});
+ const base=camera({k:132,yaw:-12*DEG,sx:1140,sy:660});
  const cam=base.zoom(1+.03*inout(prog(s.t,s.cue('p10s14'),s.dur)),1350,620);
  const S=scene(cam);
  const CERT=base.toWorld(340,505),PRO=base.toWorld(505,860);
@@ -229,29 +235,30 @@ shot({id:'10e',from:['p10s11'],to:['p10s16',1],draw(g,s){
   certificate(g,cam,...CERT,-.04);
   const u=out(s.since('p10s13',-.1)/.55);
   if(u>0){g.save();g.globalAlpha=clamp(u*2);blueprint(g,cam,PRO[0]-(1-u)*1.2,PRO[1],.06);g.restore()}
-  if(s.since('p10s15')>0){g.save();g.globalAlpha=ease(s.since('p10s15')/.3);
-   groundPoly(g,cam,circlePts(4.35,.95,.48,28),{fill:PAPER,stroke:INK,width:5});
-   groundPoly(g,cam,[[4.12,.95],[4.28,1.15],[4.62,.72]],{stroke:INK,width:11,close:false});g.restore()}
  });
  const tm=Math.max(0,s.since('p10s14')),run=tm<.8?tm*tm/1.6:tm-.4;      // the motor eases up to speed
  machine(S,0,0,run,ease(s.since('p10s14',.9)/.15));
- // the worn part that was taken out
- S.cylinder({x:3.75,y:.25,r:.33,h:.16,mat:'ink'});S.cylinder({x:3.75,y:.25,r:.12,h:.2,mat:'mid'});
- // the one who built it
- S.person({x:-1.75,y:1.15,v:6,col:0,dir:s.since('p10s14')>0?.3:Math.PI,pose:s.since('p10s16')>0?'point':'stand'});
- // people come to see it run
+ // the one who built it, by the panel
+ S.person({x:.55,y:1.6,v:6,col:0,dir:s.since('p10s14')>0?face(1,-.6):Math.PI,pose:s.since('p10s16')>0?'point':'stand'});
+ // a few come to see it run, from below the frame and clear of the project sheet
  const go=s.cue('p10s16',.05);
- // they come up from below the frame, so nobody walks over a label
- [[-2.75,1.55,0],[-2.35,2.75,0],[-3.45,.95,0],[2.75,1.95,-.7],[2.0,2.85,-.7],[-4.3,1.9,.9]].forEach(([x,y,dx],i)=>{
-  const a=[x+dx,y+4.4],w=walk([a,[x,y]],s.t,go+i*.09-1.2,go+i*.09+.9,{startFace:face(x-a[0],y-a[1]),face:face(.4-x,-y)});
+ [[800,915],[1420,985],[1545,945]].forEach(([sx,sy],i)=>{
+  const[x,y]=base.toWorld(sx,sy),a=base.toWorld(sx,sy+520),
+   w=walk([a,[x,y]],s.t,go+i*.12-1.2,go+i*.12+.9,{startFace:face(x-a[0],y-a[1]),face:face(.6-x,-y)});
   S.person({...w,...look(i,41)});
  });
  S.render(g);S.checkHeights();
+ // the repaired motor, marked on the part itself
+ const ok=ease(s.since('p10s15')/.3);
+ if(ok>0){const a=cam.p(3.45,.06,1.15),b=cam.p(3.45,.06,2.0);g.save();g.globalAlpha=ok;g.strokeStyle=INK;g.lineWidth=5;g.lineCap='round';
+  g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke();g.fillStyle=INK;g.beginPath();g.arc(a[0],a[1],9,0,TAU);g.fill();
+  g.fillStyle=PAPER;g.beginPath();g.arc(b[0],b[1]-52,52,0,TAU);g.fill();g.stroke();
+  g.lineWidth=12;g.beginPath();g.moveTo(b[0]-24,b[1]-52);g.lineTo(b[0]-6,b[1]-34);g.lineTo(b[0]+26,b[1]-72);g.stroke();g.restore()}
  const word=(t,x,y,a)=>flat(g,cam,x,y,0,g=>text(g,[[t,62,600]],0,0,{align:'center',in:a}));
  word('সার্টিফিকেট',CERT[0],CERT[1]+1.75,s.since('p10s12')+.05);
  word('প্রজেক্ট',PRO[0],PRO[1]+1.42,s.since('p10s13'));
- word('চালু মেশিন',-.25,1.95,s.since('p10s14'));
- word('সমাধান',4.3,2.05,s.since('p10s15'));
+ word('চালু মেশিন',-1.05,2.05,s.since('p10s14'));
+ word('সমাধান',3.55,1.75,s.since('p10s15'));
  text(g,[['৩',290,600]],92,292,{in:s.since('p10s11')+.05});
  flat(g,cam,-2.6,-3.55,0,g=>{
   text(g,[['মুখে না,',110,200]],6,-190,{in:s.since('p10s16')});
@@ -272,7 +279,7 @@ function demand(g,cam,x,y,kind,len){
  if(kind==2){L(0,0,len*.45,0,.085,'#637983');L(len*.55,0,len,0,.085,'#637983')}
 }
 shot({id:'10f',from:['p10s17'],to:['p10s20',1],draw(g,s){
- const cam=camera({k:84,el:64*DEG,yaw:-4*DEG,sx:590,sy:552}).zoom(.985+.03*inout(s.u),900,540);
+ const cam=camera({k:80,el:64*DEG,yaw:-4*DEG,sx:545,sy:570}).zoom(.985+.03*inout(s.u),900,540);
  const S=scene(cam),SW=1.58,SD=1.84;
  const count=inout(prog(s.t,s.cue('p10s19',.12),s.cue('p10s19',.98))),shown=Math.round(NTOP*count);
  const mk_=new Set([...HAS[0]].sort((a,b)=>a-b).slice(0,shown));
@@ -298,7 +305,7 @@ shot({id:'10f',from:['p10s17'],to:['p10s20',1],draw(g,s){
   if(s.t>1.6)assertCount(n,30,'10f ads');
  });
  // the list
- const slide=out((s.since('p10s19')+.45)/.55),LX=8.55+(1-slide)*14,LY=1.6,LW=6.3,LD=6.4;
+ const slide=out((s.since('p10s19')+.45)/.55),LX=9.4+(1-slide)*15,LY=1.6,LW=6.3,LD=6.4;
  const write=[shown,Math.round(9*count),Math.round(6*count)];
  S.decal((g,cam)=>{
   groundPoly(g,cam,rect(LX+.16,LY+.12,LW,LD),{fill:'#1c4052',alpha:.17});
@@ -317,7 +324,7 @@ shot({id:'10f',from:['p10s17'],to:['p10s20',1],draw(g,s){
  S.person({x:LX+LW/2+.65,y:LY+LD/2-.7,v:1,col:0,dir:face(-1,-.4),pose:s.since('p10s20',.5)>0?'point':s.since('p10s19')>0?'carry':'phone'});
  S.render(g);
  flat(g,cam,LX-LW/2+.42,LY-LD/2+.95,0,g=>text(g,[['যা বারবার চায়',62,600]],0,0,{in:s.since('p10s19')}));
- flat(g,cam,5.45,-3.05,0,g=>{
+ flat(g,cam,6.25,-3.2,0,g=>{
   text(g,[['আজই:',100,200]],6,-150,{in:s.since('p10s17')+.1});
   text(g,[['৩০টা বিজ্ঞাপন',124,600]],0,0,{in:s.since('p10s17')+.45});
  });

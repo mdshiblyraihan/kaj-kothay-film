@@ -234,8 +234,8 @@
     { "shot": "10b", "cues": [
       {"s":"p10s05","at":0,"snd":"crowd_steps","db":-9,"pan":0},
       {"s":"p10s05","at":0.22,"snd":"drop","db":-4,"pan":-0.4},
-      {"s":"p10s05","at":0.44,"snd":"paper","db":-7,"pan":-0.15},
-      {"s":"p10s05","at":0.62,"snd":"relay","db":-6,"pan":0.15},
+      {"s":"p10s05","at":0.44,"snd":"relay","db":-6,"pan":-0.15},
+      {"s":"p10s05","at":0.62,"snd":"paper","db":-7,"pan":0.15},
       {"s":"p10s05","at":0.82,"snd":"creak","db":-7,"pan":0.4}
     ] },
     { "shot": "10c", "cues": [

@@ -28,6 +28,7 @@ shot({id:'11a',from:['p11s01'],to:['p11s02',1],draw(g,s){
   text(g,[['পথটা',118,200]],6,-262,{in:s.since('p11s01')+.15});
   text(g,[['কঠিন',236,600]],0,0,{in:s.since('p11s02',.12)});
  });
+ credit(g);
 }});
 
 /* ---------- 11b: look around ---------- */
@@ -47,20 +48,14 @@ function tubeWell(g,s){
  const S=scene(cam);
  S.decal((g,cam)=>{groundPoly(g,cam,[[1.5,.2],[2.6,.9],[4.4,2.2],[8,3.0],[8,3.7],[4,2.9],[2.2,1.5],[1.2,.9]],{fill:'#d5dfe3'})});
  const slab=S.box({x:0,y:0,w:3.4,d:2.7,h:.14,mat:'pale',top:(g,cam,z)=>{groundPoly(g,cam,rect(.3,.15,2.6,2.0),{stroke:'#8da2ac',width:4,z});groundPoly(g,cam,circlePts(.82,.25,.42),{fill:'#b3c2c9',z})}});
- const P=Math.sin(s.t*TAU*.85);                         // the handle goes up and down
+ const P=0;                                              // the handle rests while the pots wait
  const M=model(S,{x:0,y:0,on:slab});
  M.cyl(0,.05,.2,0,.12,'mid',0).cyl(0,.05,.085,.1,1.0,'ink',1).cyl(0,.05,.15,.92,1.24,'ink',2).cyl(0,.05,.18,1.24,1.3,'mid',3);
  M.bar([.08,.1,1.08],[.62,.2,1.02],.085,INK,4).bar([.62,.2,1.02],[.74,.22,.9],.085,INK,4);
  const tip=[-.55,.12,1.03+P*.1];
  M.bar([0,.05,1.28],tip,.065,INK,5).bar([0,.05,1.28],[.2,.07,1.3-P*.05],.065,INK,5);
- // water
- M.custom([.76,.23,.5],(g,cam)=>{const a=cam.p(...M.w([.75,.23,.88])),b=cam.p(...M.w([.83,.25,.36]));
-  g.strokeStyle='#8da2ac';g.lineCap='round';g.lineWidth=7+P*2.5;g.beginPath();g.moveTo(...a);g.quadraticCurveTo(a[0]+10,a[1]+10,...b);g.stroke();
-  g.strokeStyle=PAPER;g.lineWidth=2;g.stroke();
-  for(let i=0;i<7;i++){const u=(s.t*2.2+hash(i))%1,r=4*(1-u)+1;g.fillStyle='#8da2ac';g.beginPath();g.arc(b[0]+(hash(i+9)-.5)*70*u,b[1]-Math.sin(u*Math.PI)*24+u*16,r,0,TAU);g.fill()}},6);
  M.add();
  pot(S,.84,.27,{on:slab,scale:1.15});
- S.person({x:-.92,y:.16,on:slab,pose:'bench',ph:(s.t*.85+.25)%1,dir:face(1,-.1),v:4,col:0,wear:'saree',hair:'bun',bag:'none'});
  // the one whose pot is filling, then the queue
  S.person({x:1.3,y:.85,on:slab,dir:face(-.7,-.7),v:2,col:1,bag:'none',pose:'wait',var:1});
  [[2.35,1.2,10,0,1],[3.25,1.75,13,2,1],[3.95,2.35,6,1,.68]].forEach(([x,y,v,col,size],i)=>{
@@ -182,14 +177,14 @@ shot({id:'11c',from:['p11s07'],to:['p11s08',1],draw(g,s){
 /* ---------- 11d: the first step is back (the staircase of 4d) ---------- */
 shot({id:'11d',from:['p11s09'],to:['p11s10',1],draw(g,s){
  const{on,waiting}=s.once('cast',stair_cast);
- const back=s.cue('p11s10',-.1),rise=out((s.t-back)/.45),first=STAIR.STEP*rise;
+ const back=s.cue('p11s10',-.3),rise=inout((s.t-back)/1.25),first=STAIR.STEP*rise;
  const cam=STAIR.cam().zoom(.955+.045*inout(s.u),1100,620);
  const S=scene(cam),steps=stairs(S,{first,outline:1-clamp(rise*1.6)});
  on.forEach((p,i)=>S.person({...p,on:steps[p.strip],dir:p.dir+sway(s.t,i,.08)}));
  const ONE=8,[y0,y1]=STAIR.strip(0),to=[.55,(y0+y1)/2+.08];
  waiting.forEach((p,i)=>{
   if(i!=ONE){S.person({...p,red:false,col:[1,0,2][i%3],dir:p.dir+sway(s.t,i+40,.09)});return}
-  const t0=back+.4,t1=s.cue('p11s10',.95);
+  const t0=back+.75,t1=back+1.8;
   const w=walk([[p.x,p.y],to],s.t,t0,t1,{startFace:p.dir,face:p.dir});
   if(s.t>=t1&&steps[0])S.person({...p,...w,on:steps[0]});
   else S.person({...p,...w,z:first*ease((y1+.3-w.y)/.5)});
@@ -203,13 +198,23 @@ shot({id:'11d',from:['p11s09'],to:['p11s10',1],draw(g,s){
 }});
 
 /* ---------- 11e: the chair is no longer alone; end card ---------- */
+/* a seated figure without the floor contact blob (it would float on the seat) */
+function sitter(S,P,key){
+ const cam=S.cam,[x,y]=cam.p(P.x,P.y,0),vr=VARIANTS[P.v%VARIANTS.length],k=cam.k*P.size*vr[0];
+ S.heights.push(k*1.79*cam.CE);
+ const G=projectFigure(P,P.dir+cam.yaw,k,cam.el,cam.sun);
+ S.items.push({x:P.x,y:P.y,z:0,bb:[x-k*1.3,y-k*2.3,x+k*1.3,y+k*.8],d:key,
+  draw:g=>{g.save();g.translate(x,y);g.ellipse=()=>{};paintFigure(g,G,colourOf(P),k);delete g.ellipse;g.restore()},
+  shadow:g=>{g.save();g.translate(x,y);g.fillStyle='#000';for(const p of G.shadow)g.fill(p);g.restore()}});
+}
 const RING=[[962,268],[1446,394],[1684,668],[1500,980],[420,980],[232,668]];
 shot({id:'11e',from:['p11s11'],to:['p11s13',1,5],tail:true,draw(g,s){
  const sun=[lerp(.72,.6,inout(prog(s.t,0,s.dur))),lerp(.36,.3,inout(prog(s.t,0,s.dur)))];
  const cam=camera({k:54,sun});
- const S=scene(cam),SC=166/54,C=cam.toWorld(960,630);
- const main=cam.toWorld(...CHAIR_AT);
- chair(S,{x:main[0],y:main[1],scale:SC});              // exactly the chair of 1g, still empty: yours
+ const S=scene(cam),SC=1.6,SIZE=2.42,C=cam.toWorld(960,630);
+ // the chair of 1g, still empty: yours. The view draws back and it settles among the others
+ const back=inout(prog(s.t,0,.9)),main=cam.toWorld(lerp(CHAIR_AT[0],440,back),lerp(CHAIR_AT[1],356,back));
+ chair(S,{x:main[0],y:main[1],scale:lerp(166/54,SC,back)});
  RING.forEach(([sx,sy],i)=>{
   const t0=s.cue('p11s11',.1)+[0,1,2,3,5,4][i]*.22,u=out((s.t-t0)/1.5);
   if(s.t<t0)return;
@@ -218,13 +223,11 @@ shot({id:'11e',from:['p11s11'],to:['p11s13',1,5],tail:true,draw(g,s){
   const taken=[0,1,2,5].includes(i);
   chair(S,{x,y,scale:SC,turn,sitter:taken,mat:taken?'mid':'ink'});
   if(!taken)return;
-  const c=Math.cos(turn),sn=Math.sin(turn),key=cam.depth(x,y);
-  const b=.42,X=x-b*sn,Y=y+b*c,size=1.85,n=S.items.length;
-  S.person({x:X,y:Y,z:.72*SC-.5*size,size,pose:'sitchair',var:i,v:[3,6,11,0,0,13][i],col:0,dir:turn+sway(s.t,i*3,.06),bag:'none'});
-  if(S.items.length>n)S.items[n].d=key+.01;
+  const b=-.2,X=x-b*Math.sin(turn),Y=y+b*Math.cos(turn);
+  sitter(S,{x:X,y:Y,size:SIZE,pose:'sitchair',var:i,v:[3,6,11,0,0,13][i],col:0,dir:turn+sway(s.t,i*3,.05),bag:'none'},cam.depth(x,y)+.01);
  });
  S.render(g,{shadow:.17});S.checkHeights();
- text(g,[['আপনার সবচেয়ে বড়',92,200]],960,446,{align:'center',in:s.since('p11s11')+.05});
+ text(g,[['আপনার সবচেয়ে বড়',92,200]],960,446,{align:'center',in:s.since('p11s11',0)-.3});
  text(g,[['ভয়টা কী?',188,600,CORAL]],960,636,{align:'center',in:s.since('p11s11',.45)});
  text(g,[['কমেন্টে লিখুন',52,500]],960,726,{align:'center',in:s.since('p11s12')});
  const card=s.since('p11s13');

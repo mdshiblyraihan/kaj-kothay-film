@@ -67,7 +67,7 @@ shot({id:'9b',from:['p09s02'],to:['p09s04',1],draw(g,s){
  S.render(g);S.checkHeights();
  DOORS.forEach(([word,f],j)=>{
   const c=s.since('p09s04',f);
-  flat(g,cam,(j-1.5)*PITCH,-1.15,0,g=>text(g,[[word,word.length>6?62:74,600]],0,0,{align:'center',in:c}));
+  flat(g,cam,(j-1.5)*PITCH,-1.15,0,g=>text(g,[[word,word.length>6?50:70,600]],0,0,{align:'center',in:c}));
  });
  text(g,[['জেন জি-র ',104,200],['৫৫%',212,600,CORAL]],100,232,{in:s.since('p09s03',0)+.02});
  text(g,[['বড় সিদ্ধান্ত পিছিয়েছেন',70,500]],106,322,{in:s.since('p09s03',.55)});
@@ -145,7 +145,7 @@ function phone_crowd(){
 }
 shot({id:'9c',from:['p09s05'],to:['p09s06',1],draw(g,s){
  const crowd=s.once('c',phone_crowd);
- const cam=camera({k:61,yaw:19*DEG,sx:930,sy:640}).zoom(.97+.05*inout(s.u),960,640);
+ const cam=camera({k:61,yaw:19*DEG,sx:930,sy:690}).zoom(.97+.05*inout(s.u),960,640);
  const S=scene(cam);
  const lit=span(s.t,s.cue('p09s05',.6),s.cue('p09s05',.6)+.35);
  const ph=S.box({pts:roundRect(-PW/2,-PD/2,PW/2,PD/2,1.3),h:PH,mat:'ink',top:(g,cam,z)=>{
@@ -161,7 +161,7 @@ shot({id:'9c',from:['p09s05'],to:['p09s06',1],draw(g,s){
  }
  crowd.forEach((p,i)=>S.person({...p,dir:p.dir+sway(s.t,i,.07)}));
  S.render(g);S.checkHeights();
- flat(g,cam,-PW/2+.3,-PD/2-.7,0,g=>{
+ flat(g,cam,-PW/2+.3,-PD/2-2.0,0,g=>{
   text(g,[['ফোনে',100,150]],4,-196,{in:s.since('p09s05',.1)+.05});
   text(g,[['সবাই সফল',190,600]],0,0,{in:s.since('p09s06')});
  });
@@ -217,7 +217,7 @@ shot({id:'9d',from:['p09s07'],to:['p09s09',1],draw(g,s){
 
 /* ---------- 9e: everyone on a path of their own ---------- */
 const TRAILS=[ // screen y at x=0, x where the walker is at the start, wiggle phase
- [250,600,0],[372,1130,2.2],[496,1520,4.1],[622,760,1.3],[746,1420,5.2],[872,520,3.0],[1000,900,.6],[1130,720,2.6]];
+ [322,600,0],[438,1130,2.2],[554,1520,4.1],[670,760,1.3],[786,1420,5.2],[902,520,3.0],[1018,900,.6],[1134,720,2.6]];
 function trails_layout(cam){
  return TRAILS.map(([y0,head,ph],i)=>{
   const pts=[];for(let x=-160;x<=2200;x+=40)pts.push(cam.toWorld(x,y0-x*.2+Math.sin(x*.0058+ph)*26+Math.sin(x*.0137+ph*2)*9));
