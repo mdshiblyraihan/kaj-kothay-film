@@ -87,7 +87,7 @@ function clinic(g,s){
  });
  // and more in a line from the door
  [[-1.5,.75],[-1.15,1.6],[-1.5,2.45],[-1.05,3.3],[-1.55,4.1]].forEach(([x,y],i)=>S.person({x,y,v:[4,7,0,10,3][i],col:i%3,size:i==3?.68:1,pose:i%2?'wait':'stand',var:i,dir:face(-.15,-1)+sway(s.t,i,.14)}));
- tree(S,{x:-6.4,y:.2,scale:1.05,seed:2});tree(S,{x:4.9,y:-1.9,scale:1.2,seed:7});
+ tree(S,{x:-6.4,y:.2,scale:1.05,seed:2});tree(S,{x:5.9,y:-1.0,scale:1.05,seed:7});
  S.render(g);S.checkHeights();
  flat(g,cam,...cam.toWorld(1130,960),0,g=>text(g,[['চিকিৎসা',196,600]],0,0,{in:s.since('p11s05',.05)}));
 }
