@@ -41,22 +41,7 @@ function births_layout(){
  field(13,12,(x,y)=>{if(RIM(x,y)>0&&!blocked(x,y,false))add(x,y,true,false)});
  return{people,lead,kid,LX,LY,KX,KY};
 }
-shot({id:'1a',from:['p01s01'],to:['p01s01',1],draw(g,s){
- const L=s.once('layout',births_layout),cam=camera({k:22,sun:[1.15,.6]});
- const people=s.once('people',()=>L.people.map(p=>{const[x,y]=cam.toWorld(p.sx,p.sy);return{...p,x,y}}));
- const z=1.05-.05*inout(s.u);
- g.save();g.translate(960,540);g.scale(z,z);g.translate(-960,-540);
- const S=scene(cam);
- people.forEach((p,i)=>S.person({...p,dir:p.dir+sway(s.t,i,.22)}));
- // white figures laid over the shadows so the strokes stay solid
- const white=1;                                        // the number is readable from the first frame
- const glyphs=s.once('white',()=>{const c=mk(W,H);births_digits(c.getContext('2d'),'#f3f7f6',9);return c});
- S.render(g,{shadow:.17,under:g=>{if(white>0){g.globalAlpha=white;g.drawImage(glyphs,0,0,W,H);g.globalAlpha=1}}});
- text(g,L.lead,L.LX,L.LY,{in:s.since('p01s01')+.3});
- text(g,L.kid,L.KX,L.KY,{align:'right',in:s.since('p01s01',.74)});
- g.restore();
- source(g,'জাতিসংঘ, World Population Prospects 2024');credit(g);
-}});
+
 
 /* ---------- 1e: the question inside a gathering of people ---------- */
 function ring_layout(){
@@ -73,26 +58,7 @@ function ring_layout(){
  for(const[x,y]of[[250,318],[1700,800],[560,838],[1310,250],[1668,318]])people.push({sx:x,sy:y,d:.9,turn:R.range(-.2,.2),v:R.int(16),col:R.int(3),var:R.int(12),size:1,late:R(),pose:'stand'});
  return people;
 }
-shot({id:'1e',from:['p01s06'],to:['p01s06',1],draw(g,s){
- const cam=camera({k:44,sun:[1.25,.62]});
- const people=s.once('people',()=>ring_layout().map(p=>{const[x,y]=cam.toWorld(p.sx,p.sy);return{...p,x,y}}));
- const z=1+.07*inout(s.u),[cx,cy]=cam.toWorld(960,545);
- g.save();g.translate(960,545);g.scale(z,z);g.translate(-960,-545);
- const S=scene(cam);
- people.forEach((p,i)=>{
-  const dir=face(cx-p.x,cy-p.y)+p.turn+sway(s.t,i,.12);
-  if(p.d<1.35&&p.late<.2){const h=Math.hypot(cx-p.x,cy-p.y),to=[p.x+(cx-p.x)/h*.7,p.y+(cy-p.y)/h*.7];
-   S.person({...p,pose:'stand',...walk([[p.x,p.y],to],s.t,p.late*5,p.late*5+1.3,{startFace:dir,face:dir,size:p.size})})}
-  else S.person({...p,dir});
- });
- S.render(g);g.restore();
- const lead=[['এত মানুষ',128,200]],a=[['কাজ করবে ',184,600]],b=[['কোথায়?',184,600,CORAL]];
- const wa=textWidth(a),x=960-(wa+textWidth(b))/2;
- text(g,lead,x+4,478,{in:s.since('p01s06',0)+.3});
- text(g,a,x,690,{in:s.since('p01s06',.36)});
- text(g,b,x+wa,690,{in:s.since('p01s06',.68)});
- credit(g);
-}});
+
 
 /* ---------- 1g: the empty chair (the owner's 29 s frame) ---------- */
 const CHAIR_AT=[482,386];
@@ -138,46 +104,11 @@ shot({id:'1g',from:['p01s08'],to:['p01s11',1],tail:false,draw(g,s){
 
 /* ---------- 1b: the same crowd, three days: today, tomorrow, the day after. One figure = 1,000 babies ---------- */
 const P1B={side:9,at:[-11,0,11],cols:20,rows:18};
-shot({id:'1b',from:['p01s02'],to:['p01s03',1],draw(g,s){
- const base=camera({k:49,yaw:-24*DEG,sx:880,sy:482,sun:[1.15,.6]});
- const c1=base.p(P1B.at[0],0),close=base.zoom(1.6,c1[0],c1[1]).pan(900-c1[0],500-c1[1]);
- const cam=camMix(close,base,inout(prog(s.t,-.05,.85))).zoom(1+.025*s.u,960,540);
- const days=s.once('days',()=>P1B.at.map((cx,d)=>{const R=rng(61+d);
-  return grid(360,P1B.cols,cx-P1B.side/2+.24,-P1B.side/2+.27,(P1B.side-.48)/(P1B.cols-1),(P1B.side-.54)/(P1B.rows-1),{jitter:.11,seed:70+d})
-   .map((q,i)=>({x:q[0],y:q[1],...look(i+d*400,2),size:.68,dir:R.range(-.6,.6),fill:(q[0]-cx+P1B.side/2)/P1B.side*.75+R()*.25}))}));
- days.forEach((d,n)=>assertCount(d.length,360,'1b day '+n));
- const S=scene(cam).clearText({source:'জাতিসংঘ, World Population Prospects 2024',legend:'১ জন = ১,০০০ শিশু'}),at=[9,s.since('p01s02',0),s.since('p01s03',0)];
- S.decal((g,cam)=>{for(const cx of P1B.at)groundPoly(g,cam,rect(cx,0,P1B.side,P1B.side),{fill:PAPER,stroke:'#9cc9c6',width:3})});
- days.forEach((d,n)=>d.forEach((p,i)=>{if(at[n]>p.fill*.36)S.person({...p,dir:p.dir+sway(s.t,i,.2)})}));
- S.render(g,{shadow:.17});
- const words=['আজ','কাল','পরশু'];
- words.forEach((w,n)=>flat(g,cam,P1B.at[n]-P1B.side/2,P1B.side/2,0,g=>text(g,[[w,n?150:150,n==2?600:n?400:200]],6,146,{in:n?at[n]:9})));
- legend(g,'১ জন = ১,০০০ শিশু');
- source(g,'জাতিসংঘ, World Population Prospects 2024');credit(g);
-}});
+
 
 /* ---------- 1c: nine stations on a line; then six of them are robot arms ---------- */
 const P1C={xs:[...Array(9)].map((_,i)=>(i-4)*2.5),people:[1,4,7]};
-shot({id:'1c',from:['p01s04'],to:['p01s04',1],draw(g,s){
- const robots=s.since('p01s04',.36)>=0;
- const cam=robots?camera({k:87,yaw:-15*DEG,sx:965,sy:460}).zoom(1+.04*prog(s.t,s.cue('p01s04',.36),s.dur),1000,700)
-                 :camera({k:89,yaw:14*DEG,sx:960,sy:465}).zoom(1+.03*s.u,960,540);
- const S=scene(cam);
- const belt=S.box({x:0,y:0,w:25,d:.95,h:.8,mat:'pale',top:(g,c,z)=>{groundPoly(g,c,rect(0,0,25,.6),{fill:'#0c6a6a',z});
-   for(let i=0;i<34;i++){const x=-12.5+((i*.75+s.t*.7)%25.5);groundPoly(g,c,[[x,-.29],[x,.29]],{stroke:'#0e827f',width:2,z,close:false})}}});
- for(let i=0;i<11;i++){const x=-12.5+((i*2.5+1.25+s.t*.7)%27.5);if(x<12.2)S.box({x,y:0,w:.55,d:.42,z0:.8,h:.34,mat:'white',on:belt,edge:INK})}
- for(const[x,y,i]of(robots?[[-7.6,-6.4,0],[1.2,-7.4,1],[9.4,-6.6,2]]:[[-6.4,-6.4,0],[2.6,-6.8,1],[10.6,-6.2,2]]))factory(S,{x,y,w:5.4,d:2.4,h:1.1,teeth:4,rise:.6,chimneys:1+i%2});
- let people=0,arms=0;
- P1C.xs.forEach((x,i)=>{
-  if(!robots||P1C.people.includes(i)){people++;S.person({x,y:-.82,...look(i,21),dir:(hash(i)-.5)*.35,pose:'bench',ph:(s.t*.9+hash(i+3))%1,size:1})}
-  else{arms++;const a=Math.sin(s.t*3.1+i*1.7);
-   const arm=robotArm(S,{x,y:-1.32,turn:.12*a,a1:.3+.09*a,a2:2.2+.13*Math.cos(s.t*3.1+i*1.7),grip:.5+.4*a,scale:1.08});arm.d=cam.depth(x,.1)}});
- assertCount(people,robots?3:9,'1c people');assertCount(arms,robots?6:0,'1c arms');
- S.render(g);S.checkHeights();
- if(!robots)flat(g,cam,-8.6,4.6,0,g=>text(g,[['কারখানায়',250,200]],0,0,{in:s.since('p01s04',0)+.15}));
- else flat(g,cam,-8.2,5.2,0,g=>{text(g,[['কারখানায় ',168,200],['রোবট',276,600,CORAL]],0,0,{in:s.since('p01s04',.36)+.1})});
- credit(g);
-}});
+
 
 /* ---------- 1d: eighteen desks, one clean trace each, into one chip ---------- */
 /* every trace is straight, or straight - 45 degrees - straight; ordered so that none can cross */

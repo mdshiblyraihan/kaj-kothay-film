@@ -96,29 +96,7 @@ shot({id:'2b',from:['p02s04'],to:['p02s05',1],draw(g,s){
  credit(g);
 }});
 
-shot({id:'2c',from:['p02s06'],to:['p02s06',1],draw(g,s){
- const end=camera({k:37,el:58*DEG,yaw:-8*DEG,sx:400,sy:742});
- const data=s.once('p',()=>{
-  const R=rng(231),inside=loose(P2_IN,[-P2_R,-P2_R,P2_R,P2_R],.64,{seed:233,keep:(x,y)=>Math.hypot(x,y)<P2_R-.35}).map((q,i)=>({x:q[0],y:q[1],...look(i,51),dir:R.range(-.7,.7)}));
-  const out=loose(P2_ALL-P2_IN,[[1085,135],[1870,150],[1880,975],[1500,985],[700,990],[720,900],[770,640],[700,490],[1085,420]],48,
-    {seed:232,squash:1.15,keep:(px,py)=>{const[x,y]=end.toWorld(px,py);return Math.hypot(x,y)>P2_R+1&&!(px>1500&&py>970)}})
-   .map((q,i)=>{const[x,y]=end.toWorld(...q);return{x,y,...look(i,59),red:true,dir:R.range(-.8,.8),wait:i%4==0}});
-  return{inside,out};
- });
- assertCount(data.inside.length+data.out.length,P2_ALL,'2c jobs wanted');
- const c0=end.p(0,0),near=end.zoom(1.7,c0[0]-230,c0[1]+200);
- const cam=camMix(near,end,inout(prog(s.t,-.1,2.2))).zoom(1+.02*s.u,960,620);
- const S=scene(cam);
- S.decal(p2_ring);
- data.inside.forEach((p,i)=>S.person({...p,dir:p.dir+sway(s.t,i)}));
- data.out.forEach((p,i)=>S.person({...p,pose:p.wait?'wait':'stand',dir:p.dir+sway(s.t,i+300)}));
- S.render(g,{shadow:.18});
- flat(g,end,...end.toWorld(100,232),0,g=>{
-  text(g,[['কাজ চান, কাজ নেই',84,200]],0,-20,{in:s.since('p02s06',.42)});
-  text(g,[['৪০.৮ কোটি',188,600,CORAL]],-4,180,{in:s.since('p02s06',.74)})});
- legend(g,'১ জন = ১০ লাখ',{in:s.since('p02s06',.42)});
- source(g,'আন্তর্জাতিক শ্রম সংস্থা (ILO), জানুয়ারি ২০২৬');credit(g);
-}});
+
 
 /* ---------- 2d: a street of informal work ---------- */
 function p2_line(g,cam,pts,w,col=INK,close=false){g.strokeStyle=col;g.lineWidth=Math.max(1,w*cam.k);g.lineCap='round';g.lineJoin='round';polyPath(g,pts.map(p=>cam.p(...p)),close);g.stroke()}
