@@ -160,8 +160,8 @@ shot({id:'1b',from:['p01s02'],to:['p01s03',1],draw(g,s){
 const P1C={xs:[...Array(9)].map((_,i)=>(i-4)*2.5),people:[1,4,7]};
 shot({id:'1c',from:['p01s04'],to:['p01s04',1],draw(g,s){
  const robots=s.since('p01s04',.36)>=0;
- const cam=robots?camera({k:87,yaw:-15*DEG,sx:965,sy:545}).zoom(1+.04*prog(s.t,s.cue('p01s04',.36),s.dur),1000,700)
-                 :camera({k:89,yaw:14*DEG,sx:960,sy:520}).zoom(1+.03*s.u,960,540);
+ const cam=robots?camera({k:87,yaw:-15*DEG,sx:965,sy:460}).zoom(1+.04*prog(s.t,s.cue('p01s04',.36),s.dur),1000,700)
+                 :camera({k:89,yaw:14*DEG,sx:960,sy:465}).zoom(1+.03*s.u,960,540);
  const S=scene(cam);
  const belt=S.box({x:0,y:0,w:25,d:.95,h:.8,mat:'pale',top:(g,c,z)=>{groundPoly(g,c,rect(0,0,25,.6),{fill:'#3f5864',z});
    for(let i=0;i<34;i++){const x=-12.5+((i*.75+s.t*.7)%25.5);groundPoly(g,c,[[x,-.29],[x,.29]],{stroke:'#637983',width:2,z,close:false})}}});
@@ -174,8 +174,8 @@ shot({id:'1c',from:['p01s04'],to:['p01s04',1],draw(g,s){
    const arm=robotArm(S,{x,y:-1.32,turn:.12*a,a1:.3+.09*a,a2:2.2+.13*Math.cos(s.t*3.1+i*1.7),grip:.5+.4*a,scale:1.08});arm.d=cam.depth(x,.1)}});
  assertCount(people,robots?3:9,'1c people');assertCount(arms,robots?6:0,'1c arms');
  S.render(g);S.checkHeights();
- if(!robots)flat(g,cam,-8.6,3.45,0,g=>text(g,[['কারখানায়',250,200]],0,0,{in:s.since('p01s04',0)+.15}));
- else flat(g,cam,-8.2,3.5,0,g=>{text(g,[['কারখানায় ',168,200],['রোবট',276,600,CORAL]],0,0,{in:s.since('p01s04',.36)+.1})});
+ if(!robots)flat(g,cam,-8.6,4.6,0,g=>text(g,[['কারখানায়',250,200]],0,0,{in:s.since('p01s04',0)+.15}));
+ else flat(g,cam,-8.2,5.2,0,g=>{text(g,[['কারখানায় ',168,200],['রোবট',276,600,CORAL]],0,0,{in:s.since('p01s04',.36)+.1})});
  credit(g);
 }});
 

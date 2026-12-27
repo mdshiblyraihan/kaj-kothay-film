@@ -112,7 +112,7 @@ function p3_gap(){
 }
 shot({id:'3d',from:['p03s07'],to:['p03s08',1],draw(g,s){
  const D=s.once('d',p3_gap),base=P3D_CAM();
- const cam=base.zoom(1.1-.1*inout(prog(s.t,-.2,1.5))+.015*s.u,900,1000);
+ const cam=base.zoom(1.03-.03*inout(prog(s.t,-.2,1.5))+.012*s.u,900,1000);
  assertCount(D.on.length,P3_JOBS,'3d platform');assertCount(D.on.length+D.rim.length,P3_TOTAL,'3d total');
  const S=scene(cam);
  S.decal((g,cam)=>{

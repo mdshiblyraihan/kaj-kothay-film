@@ -65,7 +65,7 @@ shot({id:'4a',from:['p04s01'],to:['p04s02',1],draw(g,s){
  S.render(g,{shadow:.17});S.checkHeights();
  // the chip itself stays out of sight: only what it casts
  const u=inout(prog(s.t,.1,s.dur+.6)),L=layer('chip4a',.07);
- L.save();L.translate(lerp(2350,1600,u),lerp(-420,470,u));L.rotate(-.22);L.fillStyle=SHADOW;
+ L.save();L.translate(lerp(2350,1690,u),lerp(-420,460,u));L.rotate(-.22);L.fillStyle=SHADOW;
  const a=440;L.fillRect(-a,-a*.8,2*a,1.6*a);
  for(let i=0;i<7;i++){const o=-a*.8+i*a*.265;L.fillRect(o-36,-a*.8-190,72,200);L.fillRect(o-36,a*.8-10,72,200);
   if(i<6){const v=-a*.62+i*a*.25;L.fillRect(-a-190,v-36,200,72);L.fillRect(a-10,v-36,200,72)}}
