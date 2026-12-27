@@ -126,7 +126,7 @@ shot({id:'10c',from:['p10s06',.6],to:['p10s06',1],draw(g,s){
   text(g,[['সবচেয়ে বড় ভরসা',84,200]],6,-176,{in:s.since('p10s06',.76)});
   text(g,[['বিদ্যুতের কাজ',156,600]],0,0,{in:s.since('p10s06',.64)});
  });
- text(g,[['১ জন = ১ লাখ',30,500,SUB]],1824,982,{align:'right'});source(g,'IEA ২০২৬');credit(g);
+ source(g,'IEA ২০২৬');credit(g);
 }});
 
 /* ---------- 10d: learn to check the machine's work ---------- */
@@ -220,7 +220,7 @@ shot({id:'10e',from:['p10s12'],to:['p10s16',1],draw(g,s){
  const base=camera({k:132,yaw:-12*DEG,sx:1140,sy:660});
  const cam=base.zoom(1+.03*inout(prog(s.t,s.cue('p10s14'),s.dur)),1350,620);
  const S=scene(cam);
- const CERT=base.toWorld(340,505),PRO=base.toWorld(505,860);
+ const CERT=base.toWorld(340,468),PRO=base.toWorld(505,808);
  S.decal((g,cam)=>{
   certificate(g,cam,...CERT,-.04);
   const u=out(s.since('p10s13',-.1)/.55);
@@ -245,11 +245,16 @@ shot({id:'10e',from:['p10s12'],to:['p10s16',1],draw(g,s){
   g.fillStyle=PAPER;g.beginPath();g.arc(b[0],b[1]-52,52,0,TAU);g.fill();g.stroke();
   g.strokeStyle=DARK;g.lineWidth=12;g.beginPath();g.moveTo(b[0]-24,b[1]-52);g.lineTo(b[0]-6,b[1]-34);g.lineTo(b[0]+26,b[1]-72);g.stroke();g.restore()}
  const word=(t,x,y,a)=>flat(g,cam,x,y,0,g=>text(g,[[t,62,600]],0,0,{align:'center',in:a}));
- word('সার্টিফিকেট',CERT[0],CERT[1]+1.75,s.since('p10s12')+.05);
- word('প্রজেক্ট',PRO[0],PRO[1]+1.42,s.since('p10s13'));
+ word('সার্টিফিকেট',CERT[0],CERT[1]+2.02,s.since('p10s12')+.05);
+ word('প্রজেক্ট',PRO[0],PRO[1]+1.7,s.since('p10s13'));
  word('চালু মেশিন',-1.05,2.05,s.since('p10s14'));
  word('সমাধান',3.55,1.75,s.since('p10s15'));
  text(g,[['৩',290,600]],92,292,{in:s.t+.3});
+ flat(g,cam,-2.6,-3.05,0,g=>{
+  if(s.since('p10s16')>=0)return;                       // the advice gives way to the closing line
+  text(g,[['সার্টিফিকেটের পাশে',92,200]],6,-176,{in:s.since('p10s12',.2)});
+  text(g,[['প্রমাণ রাখুন',168,600]],0,0,{in:s.since('p10s12',.55)});
+ });
  flat(g,cam,-2.6,-3.05,0,g=>{
   text(g,[['মুখে না,',110,200]],6,-190,{in:s.since('p10s16')});
   text(g,[['কাজ দেখান',180,600,CORAL]],0,0,{in:s.since('p10s16',.22)});
@@ -308,7 +313,8 @@ shot({id:'10f',from:['p10s17'],to:['p10s20',1],draw(g,s){
     groundPoly(g,cam,j<4?[[x0+j*.12,y0],[x0+j*.12-.04,y0+.4]]:[[x0-.1,y0+.3],[x0+.46,y0+.08]],{stroke:DARK,width:.05*cam.k,close:false})}
   });
   const u=inout((s.t-s.cue('p10s20',.5))/.8);       // ringed: the answer
-  if(u>0){const y=LY-LD/2+2.0+.42,pts=[];for(let i=0;i<=48;i++){const a=-2.6+i/48*TAU*1.04*u;pts.push([LX-.15+Math.cos(a)*2.85,y+Math.sin(a)*.82+Math.cos(a*3)*.03])}
+  if(u>0){const y=LY-LD/2+2.0+.29,pts=[],sq=v=>Math.sign(v)*Math.pow(Math.abs(v),.45);
+   for(let i=0;i<=72;i++){const q=-2.6+i/72*TAU*1.03*u;pts.push([LX-1.23+sq(Math.cos(q))*1.77,y+sq(Math.sin(q))*.7])}
    groundPoly(g,cam,pts,{stroke:'#e09a00',width:9,close:false})}
  });
  S.person({x:LX+LW/2+.65,y:LY+LD/2-.7,v:1,col:0,dir:face(-1,-.4),pose:s.since('p10s20',.5)>0?'point':s.since('p10s19')>0?'carry':'phone'});

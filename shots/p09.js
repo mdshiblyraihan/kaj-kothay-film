@@ -87,7 +87,7 @@ function car(S,{x,y,z,on,alpha}){
    wheel(-1.0,.72);wheel(1.05,.72);g.restore()}});
 }
 function trophy(S,{x,y,z,on,alpha}){
- S.item({x,y,z,on,shadow:(g,cam)=>{shadowPrism(g,cam,circlePts(x,y,.7),z,z+.35,z);shadowPrism(g,cam,circlePts(x,y,.16),z,z+1.5,z);shadowPrism(g,cam,circlePts(x,y,.8),z+1.5,z+2.5,z)},
+ S.item({x,y,z,on,shadow:(g,cam)=>{shadowPrism(g,cam,circlePts(x,y,.7),z,z+1.25,z)},
   draw:(g,cam)=>{g.save();g.globalAlpha=alpha;
    drawPrism(g,cam,rect(x,y,1.3,1.0),z,z+.3,'ink',{edge:'rgba(255,255,255,.35)'});
    drawPrism(g,cam,circlePts(x,y,.45),z+.3,z+.55,'mid',{edge:false});
@@ -192,12 +192,12 @@ shot({id:'9d',from:['p09s07'],to:['p09s09',1],draw(g,s){
  S.decal((g,cam)=>{groundPoly(g,cam,roundRect(HX,-PD/2,HX+PW,PD/2,1.3),{fill:'#0a5055',alpha:.2});
   groundPoly(g,cam,roundRect(HX,-PD/2,HX+PW,PD/2,1.3),{stroke:'#47a8a3',width:3})});
  // debt: an iron weight
- S.box({x:-1.9,y:2.5,w:2.2,d:1.5,h:1.05,mat:'ink'});
- S.box({x:-1.9,y:2.5,w:1.5,d:1.05,h:.5,z0:1.05,mat:'ink'});
+ S.box({x:-1.9,y:2.5,w:2.2,d:1.5,h:1.05,mat:'pale'});
+ S.box({x:-1.9,y:2.5,w:1.5,d:1.05,h:.5,z0:1.05,mat:'white'});
  // the family's money: stacks of coins
  [[1.45,2.1,9],[2.6,2.4,6],[1.9,3.25,4]].forEach(([x,y,n])=>{for(let i=0;i<n;i++)S.cylinder({x:x+(hash(i*3+x)-.5)*.08,y,r:.55,h:.16,z0:i*.19,mat:'white',edge:'#0e827f',key:cam.depth(x,y)+i*1e-4,noShadow:i<n-1})});
  // the failed years: blocks that fell over
- [[5.3,2.3,-.2,0],[6.5,2.6,.35,0],[5.85,2.4,.15,.62]].forEach(([x,y,r,z],i)=>S.box({x:x+.7,y,w:1.25,d:1.0,h:.6,z0:z,rot:r,mat:'mid',key:cam.depth(x,y)+(z?1:0)}));
+ [[5.3,2.3,-.2,0],[6.5,2.6,.35,0],[5.85,2.4,.15,.62]].forEach(([x,y,r,z],i)=>S.box({x:x+.7,y,w:1.25,d:1.0,h:.6,z0:z,rot:r,mat:z?'white':'pale',key:cam.depth(x,y)+(z?1:0)}));
  lid(S,th);
  S.render(g);
  [['ঋণ',-2.2,.5,'p09s07'],['বাবার পুঁজি',1.8,.5,'p09s08'],['ব্যর্থ বছর',6.75,.4,'p09s09']].forEach(([w,x,f,id])=>{
@@ -235,17 +235,24 @@ shot({id:'9e',from:['p09s10'],to:['p09s10',1],draw(g,s){
  }});
  who.forEach(w=>S.person({x:w.x,y:w.y,dir:w.dir,s:w.s,v:w.v,col:w.col}));
  S.render(g);S.checkHeights();
- text(g,[['নিজের পথ',108,150]],1822,800,{align:'right',in:s.since('p09s10')+.15});
- text(g,[['হার না',236,600,CORAL]],1824,975,{align:'right',in:s.since('p09s10',.55)});
+ text(g,[['নিজের পথ',108,150]],1822,668,{align:'right',in:s.since('p09s10')+.15});
+ text(g,[['হার না',236,600,CORAL]],1824,912,{align:'right',in:s.since('p09s10',.55)});
  credit(g);
 }});
 
 /* ---------- 9f: the sun comes up ---------- */
 const LIGHT=face(-1,-.72);
+const SUN0=[1.7,.8];
 function dawn_cast(){
  const R=rng(96);
- const pts=loose(100,[50,150,1880,1060],98,{seed:12,squash:1.45,keep:(x,y)=>!(x>370&&x<1590&&y>345&&y<838)&&!(x>1490&&y>985)&&!(x<440&&y>985)});
- const base=camera({k:66});
+ const base=camera({k:66,sun:SUN0});
+ const[wx,wy]=base.toWorld(960,540),a0=base.p(wx,wy,0),a1=base.sh(wx,wy,1.75),tip=[a1[0]-a0[0],a1[1]-a0[1]];   // the longest shadow, in px
+ const WORDS=[[430,390,1490,585],[455,645,1465,745]];
+ // body (with the step it may take) and shadow, each kept 50 px off both lines of words
+ const hits=(x0,y0,x1,y1)=>WORDS.some(([a,b,c,d])=>x1>a-50&&x0<c+50&&y1>b-50&&y0<d+50);
+ const clear=(x,y)=>{if(hits(x-58,y-106,x+22,y+10))return false;
+  for(let i=0;i<=12;i++){const px=x+tip[0]*i/12,py=y+tip[1]*i/12;if(hits(px-48,py-24,px+14,py+10))return false}return true};
+ const pts=loose(100,[40,150,1890,1060],84,{seed:12,squash:1.3,keep:(x,y)=>clear(x,y)&&!(x>1490&&y>985)&&!(x<440&&y>985)});
  const all=pts.map(([sx,sy],i)=>{const[x,y]=base.toWorld(sx,sy);return{x,y,...look(i,17),dir:R.range(-.95,.95),late:R(),order:R(),turn:false}});
  // more than half turn; those with room ahead also take a step
  all.slice().sort((a,b)=>a.order-b.order).slice(0,58).forEach(p=>p.turn=true);
@@ -257,7 +264,7 @@ function dawn_cast(){
 shot({id:'9f',from:['p09s11'],to:['p09s11',1],draw(g,s){
  const cast=s.once('c',dawn_cast);
  const rise=inout(prog(s.t,.3,s.cue('p09s11',1)));
- const sun=[lerp(3.6,.85,rise),lerp(1.75,.42,rise)];
+ const sun=[lerp(SUN0[0],.85,rise),lerp(SUN0[1],.42,rise)];
  const cam=camera({k:66,sun}).zoom(1.035-.035*inout(s.u),960,540);
  // the ground gets brighter from the side the sun is on
  const lg=g.createLinearGradient(0,0,1500,1080);lg.addColorStop(0,`rgba(15,138,134,${.75*rise})`);lg.addColorStop(1,`rgba(15,138,134,${.05*rise})`);
@@ -275,8 +282,8 @@ shot({id:'9f',from:['p09s11'],to:['p09s11',1],draw(g,s){
   S.person({...p,pose,...extra,dir});
  });
  S.render(g,{shadow:.2});S.checkHeights();
- text(g,[['অর্ধেকের বেশি',190,600,CORAL]],960,566,{align:'center',in:s.since('p09s11',.24)});
- text(g,[['সামনে ভালো দিন আশা করেন',96,200]],960,724,{align:'center',in:s.since('p09s11',.52)});
+ text(g,[['অর্ধেকের বেশি',176,600,CORAL]],960,566,{align:'center',in:s.since('p09s11',.08)});
+ text(g,[['সামনে ভালো দিন আশা করেন',90,200]],960,724,{align:'center',in:s.since('p09s11',.52)});
  source(g,'Deloitte ২০২৬, ৪৪ দেশ',{pill:true});credit(g,{pill:true});
 }});
 })();

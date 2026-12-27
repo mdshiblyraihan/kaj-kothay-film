@@ -38,11 +38,12 @@ shot({id:'9g',from:['p09s02'],to:['p09s03',1],draw(g,s){FA.ensure();
 shot({id:'9h',from:['p09s12'],to:['p09s13',1],draw(g,s){FA.ensure();
  const k=s.since('p09s13'),u=FA.io(clamp((k+.05)/.45)),lx=960-480*u,rx=1920-960*u;
  FA.fill(g,FA.TEAL);
- FA.line(g,s.t,-.12,'ভয়',lx,620,420,600,FA.WHITE,100,'center');
+ const M=FA.ink(g,'আশাও',330,600,87),size=330*Math.min(1,760/(M.r-M.l));   // both words: the same letter height
+ FA.line(g,s.t,-.12,'ভয়',lx,620,size,600,FA.WHITE,87,'center');
  FA.line(g,s.t,.05,'আছে',lx,860,190,200,FA.WHITE,100,'center');
  src(g,'Deloitte ২০২৬, ৪৪ দেশ',FA.DIM);
  if(u>0){g.save();g.beginPath();g.rect(rx,0,960,1080);g.clip();FA.fill(g,FA.GOLD,rx,0,960,1080);
-  fitLine(g,k,'আশাও',rx+480,620,360,600,FA.TEAL,760,'center');
+  FA.line(g,k,0,'আশাও',rx+480,620,size,600,FA.TEAL,87,'center');
   FA.line(g,k,.12,'আছে',rx+480,860,190,200,FA.TEAL,100,'center');g.restore()}
  corner(g,u>.5?FA.TEAL:FA.DIM);
 }});
@@ -52,7 +53,9 @@ shot({id:'10g',from:['p10s02'],to:['p10s02',1],draw(g,s){FA.ensure();
  FA.fill(g,FA.WHITE);
  big(g,s.t,-.15,'৩টা',110,640,780,600,FA.TEAL,87);
  FA.line(g,s.t,.02,'কথা',110,920,280,200,FA.TEAL);
- [FA.GOLD,FA.MID,FA.TEAL].forEach((c,i)=>{const e=FA.out(clamp((s.t-.02-i*.16)/.4));if(e>0)FA.fill(g,c,1420,130+i*290+(1-e)*120,300*e,240)});
+ [FA.GOLD,FA.MID,FA.TEAL].forEach((c,i)=>{const e=FA.out(clamp((s.t-.02-i*.16)/.4));if(e<=0)return;const y=130+i*290+(1-e)*120,n='১২৩'[i];
+  g.save();g.beginPath();g.rect(1420,y,300*e,240);g.clip();FA.fill(g,c,1420,y,300,240);
+  const M=FA.ink(g,n,190,600,100);FA.text(g,n,1570-(M.l+M.r)/2,y+120+(M.a-M.d)/2,190,600,i?FA.WHITE:FA.TEAL);g.restore()});
  corner(g,FA.TEAL);
 }});
 
@@ -72,28 +75,30 @@ shot({id:'10j',from:['p10s11'],to:['p10s11',1],draw(g,s){numeral(g,s,'৩','ত�
 /* ---------- 10: five needs, each on its word ---------- */
 shot({id:'10k',from:['p10s05'],to:['p10s05',1],draw(g,s){FA.ensure();
  const BG=[FA.GOLD,FA.MID,FA.WHITE,'#0c5a5f',FA.GOLD],FG=[FA.TEAL,FA.WHITE,FA.TEAL,FA.GOLD,FA.TEAL];
- FA.fill(g,FA.TEAL);
- ICONS10.forEach(([word,f,,draw],i)=>{
-  const t=s.since('p10s05',f)+(i?.04:.12),e=FA.out(clamp(t/.42));if(t<=0)return;
-  const x=i*384,top=1080*(1-e);
-  g.save();g.beginPath();g.rect(x,top,384,1080-top);g.clip();FA.fill(g,BG[i],x,0,384,1080);
-  g.save();g.translate(x+192,450+(1-e)*300);g.scale(.74,.74);g.fillStyle=g.strokeStyle=FG[i];draw(g);g.restore();
-  fitLine(g,t-.08,word,x+192,830,96,600,FG[i],310,'center');
-  g.restore();
+ // the first fills the frame; each new word pushes a panel in from the right and the others narrow
+ const W_=ICONS10.map(([,f],i)=>i?FA.io(clamp((s.since('p10s05',f)+.04)/.4)):1),sum=W_.reduce((a,b)=>a+b,0);
+ let x=0,last=0;
+ ICONS10.forEach(([word,,,draw],i)=>{
+  const w=1920*W_[i]/sum;if(w<=0)return;last=i;
+  const t=i?s.since('p10s05',ICONS10[i][1]):s.t+.3,e=FA.out(clamp(t/.42)),cx=x+w/2;
+  g.save();g.beginPath();g.rect(x,0,w+1,1080);g.clip();FA.fill(g,BG[i],x,0,w+1,1080);
+  g.save();g.translate(cx,450+(1-e)*240);g.scale(.74,.74);g.fillStyle=g.strokeStyle=FG[i];draw(g);g.restore();
+  fitLine(g,t-.02,word,cx,830,96,600,FG[i],310,'center');
+  g.restore();x+=w;
  });
- corner(g,s.since('p10s05',.82)>.3?FA.TEAL:FA.DIM);
+ corner(g,FG[last]===FA.GOLD?FA.WHITE:FG[last]);
 }});
 
 /* ---------- 10: 13 lakh new jobs, 13 blocks ---------- */
 shot({id:'10n',from:['p10s06'],to:['p10s06',.6],draw(g,s){FA.ensure();
  FA.fill(g,FA.TEAL);
- FA.line(g,s.t,0,'আন্তর্জাতিক শক্তি সংস্থার হিসাবে',110,200,84,200,FA.WHITE);
- FA.line(g,s.since('p10s06',.17),0,'শুধু এক বছরে, জ্বালানি খাতে',110,330,100,500,FA.WHITE);
- const k=s.since('p10s06',.36);
- if(k<0)big(g,s.since('p10s06',.09),0,'২০২৫',110,660,660,600,FA.WHITE,87);   // the year holds the middle until the number is said
- big(g,k,0,'+১৩ লাখ',110,645,1180,600,FA.GOLD,87);
- FA.line(g,s.since('p10s06',.5),0,'নতুন কাজ',110,815,130,200,FA.WHITE);
- let n=0;for(let i=0;i<13;i++){const x=110+i*131,a=FA.out(clamp((s.t-.15-i*.05)/.35)),b=FA.out(clamp((s.since('p10s06',.38)-i*.13)/.3));n++;
+ FA.line(g,s.t,0,'আন্তর্জাতিক শক্তি সংস্থার হিসাবে',110,170,84,200,FA.WHITE);
+ FA.line(g,s.since('p10s06',.17),0,'শুধু ২০২৫ সালে, জ্বালানি খাতে',110,300,100,500,FA.WHITE);
+ big(g,s.since('p10s06',.36),0,'+১৩ লাখ',110,665,1180,600,FA.GOLD,87);
+ FA.line(g,s.since('p10s06',.5),0,'নতুন কাজ',110,828,130,200,FA.WHITE);
+ // the empty boxes arrive one after another until the number is said, then fill
+ const gap=(s.cue('p10s06',.36)-.55)/13;
+ let n=0;for(let i=0;i<13;i++){const x=110+i*131,a=FA.out(clamp((s.t-.15-i*gap)/.35)),b=FA.out(clamp((s.since('p10s06',.38)-i*.13)/.3));n++;
   if(a<=0)continue;g.strokeStyle=FA.MID;g.lineWidth=5;g.strokeRect(x+2.5,892.5+(1-a)*40,103,75);
   if(b>0)FA.fill(g,FA.GOLD,x,890+80*(1-b),108,80*b)}
  assertCount(n,13,'10n lakh blocks');
@@ -103,7 +108,11 @@ shot({id:'10n',from:['p10s06'],to:['p10s06',.6],draw(g,s){FA.ensure();
 
 /* ---------- 11: the word that changes its shape (film A) ---------- */
 shot({id:'11g',from:['p11s08'],to:['p11s08',1],draw(g,s){FA.ensure();
- FA.change(g,24.1+s.t);
+ FA.fill(g,FA.GOLD);
+ FA.line(g,s.t,-.1,'বদলে যাচ্ছে',110,360,140,200,FA.TEAL);
+ const u=FA.io(clamp((s.t-.05)/.24)),v=FA.io(clamp((s.t-.29)/.23));
+ const pct=lerp(lerp(75,125,u),100,v),wt=Math.round(lerp(lerp(600,200,u),600,v)),w=lerp(1150,1700,u),m=FA.ink(g,'কাজের ধরন',400,600,100),size=400*1700/(m.r-m.l);
+ FA.rise(g,clamp((s.t+.06)/.28),735,size,()=>FA.stretchWord(g,'কাজের ধরন',110,735,w,pct,wt,FA.TEAL));
  corner(g,FA.TEAL);
 }});
 
@@ -114,8 +123,8 @@ shot({id:'11h',from:['p11s10'],to:['p11s10',1],draw(g,s){FA.ensure();
  if(e<1)FA.fill(g,FA.GOLD,a.x,1080-(1080-a.y)*e,a.w,(1080-a.y)*e);else FA.stepOne(g);
  const u=FA.io(clamp((s.t-.5)/.65));
  FA.student(g,lerp(190,480,u),lerp(1052,a.y+1,u)-Math.sin(u*Math.PI)*110,330,FA.WHITE);
- FA.line(g,s.t,-.05,'আজ শুধু',110,200,130,200,FA.WHITE);
- big(g,s.since('p11s10',.2),0,'পরের ধাপটা',110,400,940,600,FA.GOLD,87);
+ FA.line(g,s.t,-.05,'আজ শুধু',110,196,128,200,FA.WHITE);
+ big(g,s.since('p11s10',.2),0,'পরের ধাপটা',110,440,900,600,FA.GOLD,87);
  corner(g,FA.WHITE,96);
 }});
 })();

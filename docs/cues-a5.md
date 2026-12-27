@@ -7,7 +7,7 @@ shot | sentence | fraction | what happens | soft sound you would expect
 9g | p09s03 | 0 | gold block wipes to 55% with "৫৫%" | one firm block slide
 9g | p09s03 | 0.12 / 0.2 | "টাকার", "চিন্তায়" | two soft taps
 9g | p09s03 | 0.62 / 0.74 | "বড় সিদ্ধান্ত", "পিছিয়ে দিয়েছেন" | soft tap
-9b | p09s04 | 0 / 0.27 / 0.5 / 0.75 | বিয়ে, সন্তান, পড়াশোনা, ব্যবসা appear on the doors | four gentle bell notes
+9b | p09s04 | 0 / 0.27 / 0.5 / 0.75 | বিয়ে, সন্তান, পড়াশোনা, ব্যবসা appear on the doors, headline "যা যা পিছিয়ে গেল" | four gentle bell notes
 9c, 9d, 9e | p09s05-s10 | as before | unchanged actions (phone lights up, screen lifts, paths grow) | as before
 9f | p09s11 | 0.24 | "অর্ধেকের বেশি"; people turn to the light, the ground brightens | warm swell of notes
 9f | p09s11 | 0.52 | "সামনে ভালো দিন আশা করেন" | soft tap
@@ -17,9 +17,9 @@ shot | sentence | fraction | what happens | soft sound you would expect
 10g | p10s02 | 0 | "৩টা কথা", three blocks pop in | three quick notes
 10h | p10s03 | 0 | giant ১ | note 1
 10b | p10s04 | 0.12-0.56 | five crowd signs close ranks, left to right | soft gathering steps
-10k | p10s05 | 0 / .22 / .44 / .62 / .82 | five panels rise, one per word | five ascending notes
+10k | p10s05 | 0 / .22 / .44 / .62 / .82 | one panel fills the frame, each new word pushes another in from the right and the rest narrow | five ascending notes, each with a short slide
 10n | p10s06 | 0.09 | "২০২৫" | soft tap
-10n | p10s06 | 0.36 | "+১৩ লাখ", 13 boxes fill one by one | chime, then 13 light ticks
+10n | p10s06 | 0.36 | "+১৩ লাখ", 13 boxes fill gold one by one from 0.38 | chime, then 13 light ticks
 10n | p10s06 | 0.5 | "নতুন কাজ" | soft tap
 10c | p10s06 | 0.6-0.85 | cut to the pylon line, wires strung, windows light | cable hum-free clicks, a small bell for the windows
 10c | p10s06 | 0.64 / 0.76 | "বিদ্যুতের কাজ", "সবচেয়ে বড় ভরসা" | soft tap

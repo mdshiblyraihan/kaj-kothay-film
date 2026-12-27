@@ -61,12 +61,13 @@ function tubeWell(g,s){
  [[2.35,1.2,10,0,1],[3.25,1.75,13,2,1],[3.95,2.35,6,1,.68]].forEach(([x,y,v,col,size],i)=>{
   S.person({x,y,v,col,size,bag:'none',var:i,dir:face(-1,-.55)+sway(s.t,i,.18),pose:i%2?'wait':'stand'});
   if(size>.8)pot(S,x-.34,y+.78)});
- tree(S,{x:-4.6,y:-1.4,scale:1.15,seed:4});tree(S,{x:5.6,y:-2.2,scale:.95,seed:9});
+ tree(S,{x:-4.4,y:-.1,scale:1,seed:4});tree(S,{x:4.3,y:.15,scale:.85,seed:9});
  const H=model(S,{x:2.3,y:-3.3,turn:.05});
  H.box(-1.5,1.5,-.9,.9,0,1.5,'white',0);H.extrude([[-1.7,1.5],[1.7,1.5],[1.2,2.35],[-1.2,2.35]],'y',-1.05,1.05,'mid',1);
  H.face([[-.35,.902,0],[.35,.902,0],[.35,.902,1.1],[-.35,.902,1.1]],'#0c6a6a',2,{normal:[0,1,0]});
  H.face([[.75,.902,.55],[1.2,.902,.55],[1.2,.902,1.05],[.75,.902,1.05]],'#0e827f',2,{normal:[0,1,0]});H.add();
  S.render(g);S.checkHeights();
+ if(s.since('p11s04',.05)<0)flat(g,cam,...cam.toWorld(104,815),0,g=>text(g,[['চারপাশে তাকান',150,200]],0,0,{in:s.since('p11s03',.25)}));
  flat(g,cam,...cam.toWorld(104,815),0,g=>text(g,[['নিরাপদ ',172,600],['পানি',172,600,CORAL]],0,0,{in:s.since('p11s04',.05)}));
 }
 function clinic(g,s){
@@ -183,8 +184,8 @@ shot({id:'11d',from:['p11s09'],to:['p11s09',1],draw(g,s){
  waiting.forEach((p,i)=>S.person({...p,red:i==8,col:[1,0,2][i%3],dir:p.dir+sway(s.t,i+40,.09)}));
  S.render(g);S.checkHeights();
  flat(g,cam,-STAIR.W/2,STAIR.D/2,0,g=>{
-  text(g,[['বিশ বছরের সব উত্তর',92,200]],-114,-190,{align:'right',in:s.since('p11s09',.12)});
-  text(g,[['আজই না',196,600]],-110,-4,{align:'right',in:s.since('p11s09',.66)});
+  text(g,[['বিশ বছরের সব উত্তর',92,200]],-168,-262,{align:'right',in:s.since('p11s09',.12)});
+  text(g,[['আজই না',188,600]],-164,-4,{align:'right',in:s.since('p11s09',.66)});
  });
  credit(g);
 }});
@@ -219,7 +220,7 @@ shot({id:'11e',from:['p11s11'],to:['p11s13',1,5],tail:true,draw(g,s){
   sitter(S,{x:X,y:Y,size:SIZE,pose:'sitchair',var:i,v:[3,6,11,0,0,13][i],col:0,dir:turn+sway(s.t,i*3,.05),bag:'none'},cam.depth(x,y)+.01);
  });
  S.render(g,{shadow:.17});S.checkHeights();
- text(g,[['আপনার সবচেয়ে বড়',92,200]],960,446,{align:'center',in:s.since('p11s11',0)-.3});
+ text(g,[['আপনার সবচেয়ে বড়',92,200]],960,418,{align:'center',in:s.since('p11s11',0)-.3});
  text(g,[['ভয়টা কী?',188,600,CORAL]],960,636,{align:'center',in:s.since('p11s11',.45)});
  text(g,[['কমেন্টে লিখুন',52,500]],960,726,{align:'center',in:s.since('p11s12')});
  const card=s.since('p11s13');
