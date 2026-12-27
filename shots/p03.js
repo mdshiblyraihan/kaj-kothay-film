@@ -34,7 +34,7 @@ shot({id:'3b',from:['p03s03'],to:['p03s04',1],draw(g,s){
   const R=rng(31),on=grid(P3_JOBS,PLAT.cols,-(PLAT.cols-1)*PLAT.cell/2,-(PLAT.rows-1)*PLAT.cell/2,PLAT.cell,PLAT.cell,{jitter:.14,seed:4})
    .map((q,i)=>({x:q[0],y:q[1],...look(i,9),dir:face(1,.25)+R.range(-.7,.7)}));
   const clear=(px,py)=>{const[x,y]=base.toWorld(px,py);return Math.abs(x)>PLAT.w/2+.9||Math.abs(y)>PLAT.d/2+.9};
-  const out=loose(P3_TOTAL-P3_JOBS,[[1110,215],[1850,200],[1850,965],[1010,965],[1010,800],[1180,620]],66,{seed:13,squash:1.2,keep:clear})
+  const out=loose(P3_TOTAL-P3_JOBS,[[1130,215],[1850,200],[1850,965],[1050,965],[1050,830],[1205,730],[1200,520]],62,{seed:13,squash:1.2,keep:clear})
    .map((q,i)=>{const[x,y]=base.toWorld(...q);return{x,y,sx:q[0],...look(i,17),dir:face(-x,-y)+R.range(-.6,.6)}});
   return{on,out};
  });
