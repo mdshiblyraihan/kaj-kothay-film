@@ -88,7 +88,7 @@ shot({id:'6c',from:['p06s06'],to:['p06s06',1],draw(g,s){
  const cam=base.zoom(1.14-.14*inout(s.u),760,520);
  const rows=s.once('rows',()=>{
   const o=[];for(let j=-16;j<=16;j++){
-   const y=j*TL,[px,py]=base.toWorld(1440,560);
+   const y=j*TL,[px,py]=base.toWorld(1610,560);
    /* where the laying front starts in this row: a line that leans across the frame */
    const front=Math.round((px+(y-py)*.22)/TL+(hash(j+40)-.5)*1.4);
    o.push({j,y,front,ph:hash(j*3.3+7)});
@@ -128,13 +128,13 @@ shot({id:'6c',from:['p06s06'],to:['p06s06',1],draw(g,s){
    S.item({x,y:r.y,key:cam.depth(x,r.y-TL),shadow:(g,c)=>{g.fillStyle='#000';polyPath(g,rect(x,r.y,TL-.05,TL-.05).map(q=>c.sh(q[0],q[1],h)));g.fill()},
     draw:(g,c)=>groundPoly(g,c,rect(x,r.y,TL-.05,TL-.05),{fill:'#f3f7f6',z:h,stroke:'#71b8b4',width:2})})}
   /* the stack they fetch from */
-  const sx=(r.front+5.6)*TL;
+  const sx=(r.front+4.4)*TL;
   if(r.ph>.35){const sc=cam.p(sx,r.y);if(sc[0]<2000&&sc[1]>-60&&sc[1]<1150){const k=3+((r.j*7+99)%4);
    const q=[...Array(k)].map((_,i)=>box(sx-.6,sx+.6,r.y-.6,r.y+.6,i*.13,i*.13+.1,'white'));
    S.item({x:sx,y:r.y,shadow:(g,c)=>{cast(g,c,q[k-1]);cast(g,c,q[0])},draw:(g,c)=>{for(const b of q)paint(g,c,b,true)}})}}
  }
  S.render(g);S.checkHeights();
- const[tx,ty]=base.toWorld(392,830);
+ const[tx,ty]=base.toWorld(320,845);
  flat(g,cam,tx,ty,0,g=>{
   text(g,[['প্রতিদিন নতুন মেঝে, প্রায়',92,200]],4,-326,{in:s.since('p06s06',.14)});
   text(g,[['১.২৭ কোটি',236,600,CORAL]],-4,-92,{in:s.since('p06s06',.5)});
@@ -210,7 +210,7 @@ shot({id:'6d2',from:['p06s09'],to:['p06s09',1],draw(g,s){
  S.render(g);S.checkHeights();
  g.save();lean(g,cam);
  text(g,[['১০ লাখ মানুষ, প্রতি ঘরে ৬ জন',42,500,SUB]],106,330,{in:s.since('p06s09',.02)});
- colText(g,s,'বাসা লাগে প্রায়','১,৬৭,০০০',s.since('p06s09',.55),{y:500,ks:150,gap:180,col:CORAL});
+ colText(g,s,'বাসা লাগে প্রায়','১,৬৭,০০০',s.since('p06s09',.55),{y:500,ks:136,gap:180,col:CORAL});
  g.restore();
  text(g,[['কাল্পনিক উদাহরণ',28,500,SUB]],104,1038);
  credit(g);
@@ -228,7 +228,7 @@ shot({id:'6d3',from:['p06s10'],to:['p06s11',1],draw(g,s){
  g.save();lean(g,cam);
  if(!two){
   text(g,[['পরিবার ছোট, প্রতি ঘরে ৩ জন',42,500,SUB]],106,330,{in:s.since('p06s10',.05)});
-  colText(g,s,'বাসা লাগে প্রায়','৩,৩৩,০০০',s.since('p06s10',.6),{y:500,ks:150,gap:180,col:CORAL});
+  colText(g,s,'বাসা লাগে প্রায়','৩,৩৩,০০০',s.since('p06s10',.6),{y:500,ks:136,gap:180,col:CORAL});
  }else{
   colText(g,s,'মানুষ একই,','বাসা',s.since('p06s11',.02),{y:420,ks:196,ls:104,gap:200});
   text(g,[['দ্বিগুণ',196,600,CORAL]],100,836,{in:s.since('p06s11',.55)});

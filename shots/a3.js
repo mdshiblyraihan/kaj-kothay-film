@@ -128,6 +128,10 @@ shot({id:'6b',from:['p06s03'],to:['p06s05',1],draw(g,s){FA.ensure();
   [3.66,FA.MID,FA.WHITE,'এখন','৩.৬৬ কোটি',s.since('p06s04',0),s.since('p06s04',.2)],
   [5,FA.GOLD,FA.GOLD,'২০৫০-এ হতে পারে','৫ কোটি+',s.since('p06s05',0),s.since('p06s05',.62)]];
  FA.fill(g,FA.TEAL);
+ /* the three places wait as dashed outlines, exact heights, one after another */
+ g.save();g.lineWidth=3;g.setLineDash([16,12]);
+ COL.forEach(([v],i)=>{const e=rise(s.t-.25-i*.3,.5);if(e<=0)return;g.strokeStyle=mix(FA.TEAL,FA.MID,e);g.strokeRect(i*640+14,1080-U*v,612,U*v+8)});
+ g.restore();
  COL.forEach(([v,col,ink,year,num,ty,tn],i)=>{
   const h=U*v,x=i*640,top=1080-h,e=rise(tn,.5);
   if(e>0)FA.fill(g,col,x+(i?4:0),1080-h*e,640-(i?4:0)-(i<2?4:0),h*e+2);

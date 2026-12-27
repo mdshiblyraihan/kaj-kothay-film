@@ -31,6 +31,7 @@ shot | sentence | fraction | what happens | soft sound
 5f | p05s20 | .30-.72 | day turns to evening, gold windows light and stay | gentle evening pad, soft switch
 6a | p06s01-02 | .05 | "বাড়িঘর কি" / "আর হবে না?" | tick / warm hit
 6b (card) | p06s03 | 0 | teal card, title top left | soft open
+6b | p06s03 | 0 (+.25, .55, .85 s) | three dashed column places appear one after another | three very soft ticks
 6b | p06s03 | .10 / .66 | ২০০০ / white column rises with ১.৭৪ কোটি | tick / block whump
 6b | p06s04 | 0 / .20 | এখন / mid column ৩.৬৬ কোটি rises | tick / higher whump
 6b | p06s05 | 0 / .62 | ২০৫০ line / gold column ৫ কোটি+ rises | tick / highest whump, chime
