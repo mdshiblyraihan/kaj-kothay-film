@@ -49,7 +49,7 @@ function times(spec,shots){
   if(rest.length){
    const g=await open(br,'film.html',`?scale=${SCALE}`);const shots=await g.evaluate(()=>window.__shots);
    for(const spec of rest)for(const[t,name]of times(spec,shots)){
-    const s=Date.now(),f=Math.round(t*FPS)/FPS,r=await grab(g,f,'image/png');
+    const s=Date.now(),f=Math.ceil(t*FPS-1e-6)/FPS,r=await grab(g,f,'image/png');
     save(path.join(out,`${String(Math.round(f*FPS)).padStart(5,'0')}_${name.replace(/[^\w.@-]/g,'_')}.png`),r.img);n++;
     console.log(name,'t='+f.toFixed(2),'shot',r.shot,Date.now()-s,'ms');
    }
