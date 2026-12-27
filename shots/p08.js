@@ -203,11 +203,11 @@ function certificate(g,c){
  groundPoly(g,c,star,{fill:'#2a4651',z});groundPoly(g,c,circlePts(sx,sy,.66),{stroke:'#c3d1d6',width:3,z});
 }
 function mortar(S,p,t){ // the board on a graduate's head
- const look_=VARIANTS[p.v%16][0],h=1.79*look_+.05,z=(p.z||0)+h;
+ const look_=VARIANTS[p.v%16][0],h=1.79*look_+.01,z=(p.z||0)+h;
  S.item({x:p.x,y:p.y,key:S.cam.depth(p.x,p.y)+.002,draw:(g,c)=>{
   drawPrism(g,c,circlePts(p.x,p.y,.10,12),z-.1,z,'ink',{edge:false});
-  const q=rect(p.x,p.y,.30,.30,p.dir);
-  drawPrism(g,c,q,z,z+.035,'ink',{edge:'#8a9da5'});
+  const q=rect(p.x,p.y,.34,.34,p.dir+PI/4);              // corner forward: reads as a mortarboard
+  drawPrism(g,c,q,z,z+.035,{top:'#10222b',front:'#1c333e',side:'#08131a'},{edge:false});
   const a=c.p(p.x,p.y,z+.04),b=c.p(q[2][0],q[2][1],z+.04),e=c.p(q[2][0],q[2][1],z-.16);
   g.strokeStyle='#8a9da5';g.lineWidth=Math.max(1,c.k*.022);polyPath(g,[a,b,e],false);g.stroke()}});
 }

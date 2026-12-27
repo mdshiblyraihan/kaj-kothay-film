@@ -20,11 +20,11 @@ function faLayout(){
    if(px<34||px>1886||py<150||py>1062)continue;
    if(px>1500&&py>985)continue;                                   // the credit
    if(Math.abs(x-tx)<hw&&Math.abs(y-ty)<hh)continue;
-   cells.push({x,y,col,r,px});
+   cells.push({x,y,cc:col,r,px});
   }
   if(cells.length<1000)continue;
   // exactly a thousand: the surplus comes off the front rows' ends, so the hall keeps a clean shape
-  cells.sort((a,b)=>a.r-b.r||a.col-b.col);
+  cells.sort((a,b)=>a.r-b.r||a.cc-b.cc);
   const all=cells.slice(0,1000).map((q,i)=>{const h=hash(i*5.3);return{...q,...look(i,5),wear:h<.30?'salwar':h<.45?'saree':h<.8?'shirt':'tee',hair:h<.14?'hijab':h<.28?'orna':undefined,bag:'none'}});
   // the three hundred who stay are one block at the right end
   const stay=new Set(all.slice().sort((a,b)=>b.px-a.px||a.r-b.r).slice(0,300));
@@ -46,7 +46,7 @@ function faFloor(g,c,L){
  groundPoly(g,c,rect(0,0,140,120),{fill:'#f2f5f6'});
  for(let i=-6;i<7;i++)groundPoly(g,c,[[i*9.9+.45,-40],[i*9.9+.45,40]],{stroke:'#d3dee2',width:3,close:false,alpha:.7});
  // the north-light wall across the far end of the hall
- const by=c.toWorld(960,104)[1],bw=4.2;
+ const by=c.toWorld(960,66)[1],bw=4.2;
  for(let i=-9;i<9;i++){const x=i*bw,P=(a,z)=>c.p(x+a,by-((x+a)*Math.tan(0)),z);
   polyPath(g,[P(0,0),P(0,.8),P(bw*.92,2.1),P(bw*.92,0)]);g.fillStyle='#9fb1b9';g.fill();
   polyPath(g,[P(bw*.92,0),P(bw*.92,2.1),P(bw,2.1),P(bw,0)]);g.fillStyle='#637983';g.fill();
@@ -68,8 +68,8 @@ shot({id:'7a',from:['p07s01'],to:['p07s05',1],draw(g,s){
  const on=(x,y)=>{const[a,b]=cam.p(x,y);return a>-80&&a<W+80&&b>-60&&b<H+140};
  shown.forEach((p,i)=>{if(!on(p.x,p.y))return;
   S.person({...p,dir:(hash(i+2)-.5)*.5,pose:'bench',ph:(s.t*.75+hash(i))%1});
-  faBench(S,p.x,p.y)});
- if(robots){let n=0;for(const p of L.all)if(!L.stay.has(p)&&((p.r%3+3)%3==0)&&((p.col%3+3)%3==0)&&on(p.x,p.y))arm(S,p.x,p.y+.15,s.t,hash(n++*3.1)*TAU,1.25,{turn:(hash(n)-.5)*.5})}
+  const[bx,by]=cam.p(p.x,p.y+.44);if(!(bx>1500&&by>985))faBench(S,p.x,p.y)});     // nothing behind the credit
+ if(robots){let n=0;for(const p of L.all)if(!L.stay.has(p)&&((p.r%3+3)%3==0)&&((p.cc%3+3)%3==0)&&on(p.x,p.y))arm(S,p.x,p.y+.15,s.t,hash(n++*3.1)*TAU,1.25,{turn:(hash(n)-.5)*.5})}
  S.render(g,{shadow:.17});S.checkHeights();
  // the words, lying in the clearing along the rows
  flat(g,cam,L.tx-L.hw+100/L.k,L.ty-L.hh+34/(L.k*cam.SE),0,g=>{
@@ -324,7 +324,7 @@ shot({id:'7f',from:['p07s15'],to:['p07s17',1],draw(g,s){
   const A=polar(WH.R,a0+turn),first=len-6.3;
   for(let j=0;j<PAIRS*2;j++){
    const side=j%2?1:-1,L=first+Math.floor(j/2)*1.08+(j%2)*.5,x=A0[0]+ux*L,y=A0[1]+uy*L;
-   S.person({x:x-uy*side*.42,y:y+ux*side*.42,...look(i*PAIRS*2+j,53),dir:face(-ux,-uy)-side*.12,pose:taut>.5?'push':'bench',ph:0,bag:'none',size:1.12});held++;
+   S.person({x:x-uy*side*.25,y:y+ux*side*.25,...look(i*PAIRS*2+j,53),dir:face(-ux,-uy)-side*.12,pose:taut>.5?'push':'bench',ph:0,bag:'none',size:1.12});held++;
   }
   const end=[A0[0]+ux*(len+.2),A0[1]+uy*(len+.2)],front=[A0[0]+ux*(first+.2),A0[1]+uy*(first+.2)];
   const pt=u=>u<.6?[lerp(A[0],front[0],u/.6),lerp(A[1],front[1],u/.6),lerp(WH.h+.1,1.05,u/.6)-Math.sin(u/.6*PI)*.8*(1-taut)]
