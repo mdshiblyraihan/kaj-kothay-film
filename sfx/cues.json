@@ -158,10 +158,10 @@
       {"s":"p07s06","at":0,"snd":"tile","db":-4,"pan":0.3},
       {"s":"p07s06","at":0.3,"snd":"tile","db":-5,"pan":0.35},
       {"s":"p07s06","at":0.6,"snd":"tile","db":-6,"pan":0.4},
-      {"s":"p07s08","at":0.65,"snd":"coin","db":-5,"pan":-0.3}
+      {"s":"p07s07","at":0.4,"snd":"coin","db":-5,"pan":0.35}
     ] },
     { "shot": "7c", "cues": [
-      {"s":"p07s09","at":0.6,"snd":"tap","db":-2,"pan":0}
+      {"s":"p07s09","at":0.3,"snd":"tap","db":-2,"pan":0}
     ] },
     { "shot": "7d", "cues": [
       {"s":"p07s10","at":0.45,"snd":"creak","db":-3,"pan":0},
