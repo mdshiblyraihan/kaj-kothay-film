@@ -1,5 +1,5 @@
 'use strict';
-/* Part 7: then who buys? 7a factory floor, 7b wages against output, 7c the pile, 7d-7f one wheel seen three times. */
+/* Part 7: then who buys? 7a factory floor, 7c the pile, 7d-7f one wheel seen three times. Cards are in a4.js. */
 (()=>{
 const PI=Math.PI;
 const NOTE=(g,y=96)=>text(g,[['কাল্পনিক উদাহরণ',30,500,SUB]],96,y);
@@ -17,8 +17,8 @@ function faLayout(){
   const cells=[];
   for(let r=-30;r<30;r++)for(let col=-45;col<45;col++){
    const x=col*FA.dx,y=r*FA.dy,[px,py]=cam.p(x,y);
-   if(px<34||px>1886||py<150||py>1062||y<wall+1.8)continue;          // nothing runs over the roof
-   if(px>1500&&py>985)continue;                                   // the credit
+   if(px<60||px>1860||py<170||py>1020||y<wall+1.8)continue;          // nothing runs over the roof
+   if(px>1460&&py>945)continue;                                   // the credit
    if(Math.abs(x-tx)<hw&&Math.abs(y-ty)<hh)continue;
    cells.push({x,y,cc:col,r,px});
   }
@@ -43,44 +43,38 @@ function faBench(S,x,y){
 function limb(g,pts,w,col){g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';polyPath(g,pts,false);g.stroke()}
 /* the kit arm, working over the belt in front of it */
 function arm(S,x,y,t,ph,scale=1,o={}){
- robotArm(S,{x,y,turn:o.turn??0,scale,a1:.35+Math.sin(t*1.3+ph)*.3,a2:1.95+Math.sin(t*2.1+ph*2)*.3,grip:.5+.4*Math.sin(t*2.6+ph),...o});
+ robotArm(S,{x,y,mat:'white',turn:o.turn??0,scale,a1:.35+Math.sin(t*1.3+ph)*.3,a2:1.95+Math.sin(t*2.1+ph*2)*.3,grip:.5+.4*Math.sin(t*2.6+ph),...o});
 }
 function faFloor(g,c,L){
- groundPoly(g,c,rect(0,0,140,120),{fill:'#ebf3f1'});
- for(let i=-6;i<7;i++)groundPoly(g,c,[[i*9.9+.45,-40],[i*9.9+.45,40]],{stroke:'#d3e6e4',width:3,close:false,alpha:.7});
+ groundPoly(g,c,rect(0,0,140,120),{fill:'#06393e'});
+ for(let i=-6;i<7;i++)groundPoly(g,c,[[i*9.9+.45,-40],[i*9.9+.45,40]],{stroke:'#0c5a5f',width:3,close:false,alpha:.7});
  // the north-light wall across the far end of the hall
  const by=L.wall,bw=4.2;
  for(let i=-9;i<9;i++){const x=i*bw,P=(a,z)=>c.p(x+a,by-((x+a)*Math.tan(0)),z);
-  polyPath(g,[P(0,0),P(0,.8),P(bw*.92,2.1),P(bw*.92,0)]);g.fillStyle='#6fb8b3';g.fill();
-  polyPath(g,[P(bw*.92,0),P(bw*.92,2.1),P(bw,2.1),P(bw,0)]);g.fillStyle='#0e827f';g.fill();
-  polyPath(g,[P(.5,.25),P(.5,.65),P(bw*.55,.65),P(bw*.55,.25)]);g.fillStyle='#0c6a6a';g.fill();
+  polyPath(g,[P(0,0),P(0,.8),P(bw*.92,2.1),P(bw*.92,0)]);g.fillStyle='#0c5a5f';g.fill();
+  polyPath(g,[P(bw*.92,0),P(bw*.92,2.1),P(bw,2.1),P(bw,0)]);g.fillStyle='#0a4a50';g.fill();
+  polyPath(g,[P(.5,.25),P(.5,.65),P(bw*.55,.65),P(bw*.55,.25)]);g.fillStyle='#48a8a3';g.fill();
  }
 }
-shot({id:'7a',from:['p07s01'],to:['p07s05',1],draw(g,s){
- const robots=s.since('p07s05')>=0,close=s.since('p07s02')<0;
+shot({id:'7a',from:['p07s02'],to:['p07s05',1],draw(g,s){
+ const robots=s.since('p07s05')>=0;
  const L=s.once('layout',faLayout);
  const shown=robots?L.all.filter(p=>L.stay.has(p)):L.all;
  assertCount(shown.length,robots?300:1000,'7a workers');
  let cam=camera({k:L.k,yaw:FA.yaw,sx:960,sy:585});
- if(close)cam=cam.zoom(1.34+.1*inout(prog(s.t,0,s.cue('p07s02'))),110,FA_TEXT.cy);
  const S=scene(cam);
  S.decal((g,c)=>{faFloor(g,c,L);
   // the seven hundred places that are now empty
-  if(robots)for(const p of L.all)if(!L.stay.has(p))groundPoly(g,c,rect(p.x,p.y+.08,.66,.9),{fill:'#e6f0ef',stroke:'#ffdb89',width:1,dash:[5,5]});
+  if(robots)for(const p of L.all)if(!L.stay.has(p))groundPoly(g,c,rect(p.x,p.y+.08,.66,.9),{fill:'#0a4a50',stroke:'#ffc647',width:1.5,dash:[5,5]});
  });
  const on=(x,y)=>{const[a,b]=cam.p(x,y);return a>-80&&a<W+80&&b>-60&&b<H+140};
  shown.forEach((p,i)=>{if(!on(p.x,p.y))return;
   S.person({...p,dir:(hash(i+2)-.5)*.5,pose:'bench',ph:(s.t*.75+hash(i))%1});
-  const[bx,by]=cam.p(p.x,p.y+.44);if(!(bx>1500&&by>985))faBench(S,p.x,p.y)});     // nothing behind the credit
+  const[bx,by]=cam.p(p.x,p.y+.44);if(!(bx>1460&&by>945))faBench(S,p.x,p.y)});     // nothing behind the credit
  if(robots){let n=0;for(const p of L.arms)if(on(p.x,p.y))arm(S,p.x,p.y+.15,s.t,hash(n++*3.1)*TAU,1.25,{turn:(hash(n)-.5)*.5})}
  S.render(g,{shadow:.17});S.checkHeights();
  // the words, lying in the clearing along the rows
  flat(g,cam,L.tx-L.hw+100/L.k,L.ty-L.hh+34/(L.k*cam.SE),0,g=>{
-  if(close){
-   text(g,[['এখানেই সবচেয়ে',104,200]],0,170,{in:s.since('p07s01')+.3});
-   text(g,[['গভীর ',170,600],['প্রশ্নটা',170,600,CORAL]],0,356,{in:s.since('p07s01',.3)});
-   return;
-  }
   const at=robots?s.since('p07s05'):s.since('p07s02');
   text(g,[['কাল্পনিক উদাহরণ',34,500,SUB]],6,38);
   text(g,[[robots?'অটোমেশনের পর':'একটা কারখানায়',80,200]],2,136,{in:at+.2});
@@ -93,84 +87,13 @@ shot({id:'7a',from:['p07s01'],to:['p07s05',1],draw(g,s){
  credit(g);
 }});
 
-/* ---------- 7b: the money on the floor shrinks, the boxes triple (same tile, same carton: true to scale) ---------- */
+/* cartons: the pile in 7c */
 const CARTON={top:'#a4cdca',front:'#1d918d',side:'#0d7574'};
 function carton(g,c,x,y,z,s=.9,h=.62){
  drawPrism(g,c,rect(x,y,s,s),z,z+h,CARTON,{edge:'rgba(255,255,255,.75)'});
  groundPoly(g,c,rect(x,y,s*.2,s),{fill:'#e3efed',z:z+h});
  polyPath(g,[c.p(x-s*.1,y+s/2,z+h),c.p(x+s*.1,y+s/2,z+h),c.p(x+s*.1,y+s/2,z+h*.55),c.p(x-s*.1,y+s/2,z+h*.55)]);g.fillStyle='#bbd9d7';g.fill();
 }
-const MONEY={cols:20,rows:10,cell:.56,keep:9};
-MONEY.w=MONEY.cols*MONEY.cell;MONEY.d=MONEY.rows*MONEY.cell;
-const SIDE=[-7.0,7.0],LAYERS_B=3;
-function moneyCoin(g,c,x,y){                             // one coin = one lakh taka
- const r=MONEY.cell*.43;
- drawPrism(g,c,circlePts(x,y,r,18),0,.15,{top:'#0c6a6a',front:'#063b3f',side:'#022428'},{edge:'rgba(255,255,255,.6)'});
- groundPoly(g,c,circlePts(x,y,r*.62,16),{stroke:'#bbd9d7',width:1.8,z:.15});
- groundPoly(g,c,circlePts(x,y,r*.2,10),{fill:'#bbd9d7',z:.15});
-}
-shot({id:'7b',from:['p07s06'],to:['p07s08',1],draw(g,s){
- const base=camera({k:66,yaw:-3*DEG,el:50*DEG,sx:960,sy:680});
- const cam=base.zoom(.99+.01*inout(s.u),960,700);
- const S=scene(cam).clearText({strict:true,legend:'১ মুদ্রা = ১ লাখ টাকা    ১ জন = ১০০ কর্মী'});
- const gone=s.since('p07s07',.35);                        // wages fall on the word
- let left=0,right=0,stacks=[0,0];
- SIDE.forEach((ox,side)=>{
-  S.decal((g,c)=>{
-   drawPrism(g,c,rect(ox,0,MONEY.w+.5,MONEY.d+.5),-.001,.001,'white');
-   for(let r=0;r<MONEY.rows;r++)for(let i=0;i<MONEY.cols;i++){
-    const x=ox+(i-(MONEY.cols-1)/2)*MONEY.cell,y=(r-(MONEY.rows-1)/2)*MONEY.cell;
-    const lost=side==1&&i>=MONEY.keep;
-    // the lost ones go column by column from the far right
-    const u=lost?clamp((gone-(MONEY.cols-1-i)*.085-r*.008)/.3):0;
-    if(u<1){if(u>0){g.save();g.globalAlpha=1-u;g.translate(0,-u*46);moneyCoin(g,c,x,y);g.restore()}else moneyCoin(g,c,x,y)}
-    if(u>0)groundPoly(g,c,circlePts(x,y,MONEY.cell*.4,18),{stroke:CORAL,width:2.6,dash:[6,5],alpha:u});
-   }
-  });
-  side==0?left=MONEY.cols*MONEY.rows:right=MONEY.keep*MONEY.rows;
-  // cartons behind the money
-  const xs=side==0?[0]:[-3.2,0,3.2];
-  stacks[side]=xs.length;
-  xs.forEach((dx,j)=>{
-   const t0=side==0?-9:s.since('p07s06',j*.3+.0)+(j==0?.45:.1);
-   const x=ox+dx,y=-MONEY.d/2-1.9;
-   for(let l=0;l<LAYERS_B;l++){
-    const u=clamp((t0-l*.09)/.32);if(u<=0)continue;
-    const z=l*.8+(1-out(u))*1.1;
-    S.item({x,y,key:S.cam.depth(x,y)+l*.001,draw:(g,c)=>{g.save();g.globalAlpha=clamp(u*3);carton(g,c,x,y,z,2.6,.8);g.restore()},
-     shadow:(g,c)=>shadowPrism(g,c,rect(x,y,2.6,2.6),z,z+.8)});
-   }
-  });
- });
- assertCount(left,200,'7b wage tiles before (lakh)');assertCount(right,90,'7b wage tiles after (lakh)');
- assertCount(stacks[1],3*stacks[0],'7b output stacks');
- // the workers: one figure is a hundred people
- const crowd=[10,3];
- SIDE.forEach((ox,side)=>{for(let i=0;i<crowd[side];i++){
-  const x=ox+(i-(crowd[side]-1)/2)*1.0,y=MONEY.d/2+.7+(i%2)*.18;
-  S.person({x,y,...look(i+side*20,8),dir:PI+(hash(i+side)-.5)*.9+sway(s.t,i),bag:'none'});
- }});
- assertCount(crowd[0]*100,1000,'7b workers before');assertCount(crowd[1]*100,300,'7b workers after');
- S.render(g);S.checkHeights();
- // the two sums lie on the ground in front of their own money
- const lab=(side,a,b,col,at,at2)=>flat(g,cam,SIDE[side],MONEY.d/2+.7,0,g=>{
-  const w=textWidth([[a,62,200],[b,128,600]],20),x=-w/2;
-  const wa=textWidth([[a,62,200]]);
-  text(g,[[a,62,200]],x,146,{in:at});
-  text(g,[[b,128,600,col]],x+wa+20,146,{in:at2});
- });
- lab(0,'আগে','২ কোটি',INK,s.since('p07s06')+.3,s.since('p07s06')+.3);
- lab(1,'পরে','৯০ লাখ',CORAL,s.since('p07s07'),s.since('p07s07',.45));
- NOTE(g,66);
- const t8=s.since('p07s08'),t7=s.since('p07s07');
- const head=(a,b,at,at2)=>{const wa=textWidth([[a,80,200]]),wb=textWidth([[b,126,600]]),x=960-(wa+26+wb)/2;
-  text(g,[[a,80,200]],x,212,{in:at});text(g,[[b,126,600]],x+wa+26,212,{in:at2})};
- if(t8>=0)head('পণ্য বাড়ল,','হাতে টাকা কমল',t8,s.since('p07s08',.4));
- else if(t7>=0)head('তবু মোট বেতন','নেমে এলো',t7,s.since('p07s07',.3));
- else head('উৎপাদন','তিনগুণ',s.since('p07s06')+.25,s.since('p07s06',.35));
- text(g,[['১ মুদ্রা = ১ লাখ টাকা    ১ জন = ১০০ কর্মী',28,500,SUB]],1824,66,{align:'right'});
- credit(g);
-}});
 
 /* ---------- 7c: the pile, and six people ---------- */
 shot({id:'7c',from:['p07s09'],to:['p07s09',1],draw(g,s){
@@ -211,7 +134,7 @@ function arcShape(mid,dir){                               // dir +1 clockwise, -
  return pts;
 }
 /* tone per arc: 0 white, 1 coral */
-function wheel(g,c,{dir=1,turn=0,coral=[0,0,0,0],spokes=true,hub=true}={}){
+function wheel(g,c,{dir=1,turn=0,coral=[0,0,0,0],spokes=false,hub=false}={}){
  g.save();g.globalAlpha=.14;g.fillStyle=SHADOW;
  for(const m of ARC_MID){polyPath(g,arcShape(m,dir).map(p=>c.sh(p[0],p[1],WH.h*2.2)));g.fill()}
  g.restore();
@@ -233,10 +156,10 @@ function distance(keys,t){
 function onArc(g,cam,i,a,b,atA,atB,z=66){
  const side=i==1||i==3,[x,y]=polar(z<60?(i==2?6.35:side?7.15:6.9):i==2?6.45:7.0,ARC_MID[i]),q=z/66;
  flat(g,cam,x,y,-cam.yaw,g=>{
-  if(!b){text(g,[[a,z,600]],0,22*q,{align:'center',in:atA});return}
-  if(side){text(g,[[a,z,600]],0,-6*q,{align:'center',in:atA});text(g,[[b,58*q,200]],0,60*q,{align:'center',in:atB})}
+  if(!b){text(g,[[a,z,600,DARK]],0,22*q,{align:'center',in:atA});return}
+  if(side){text(g,[[a,z,600,DARK]],0,-6*q,{align:'center',in:atA});text(g,[[b,58*q,300,DARK]],0,60*q,{align:'center',in:atB})}
   else{const w=textWidth([[a,z,600],[b,58*q,200]],14),wa=textWidth([[a,z,600]]);
-   text(g,[[a,z,600]],-w/2,22*q,{in:atA});text(g,[[b,58*q,200]],-w/2+wa+14,22*q,{in:atB})}
+   text(g,[[a,z,600,DARK]],-w/2,22*q,{in:atA});text(g,[[b,58*q,300,DARK]],-w/2+wa+14,22*q,{in:atB})}
  },WH.h);
 }
 /* the headline sits in the clearing in the middle of the wheel */
@@ -328,17 +251,16 @@ skeleton=function(P){
  return J;
 };
 /* 7f: nobody on the rim and nothing in the middle; four crowds hold it by thick ropes */
-const ROPES=[ // group corner, word
- {G:[-17.6,9.2],w:'মজুরি'},{G:[-17.6,-7.4],w:'কর'},{G:[17.6,-7.4],w:'প্রশিক্ষণ'},{G:[17.6,9.2],w:'নীতি'}];
+const ROPES=[{G:[-17.6,9.2]},{G:[-17.6,-7.4]},{G:[17.6,-7.4]},{G:[17.6,9.2]}];   // group corners
 const PAIRS=6;
-shot({id:'7f',from:['p07s15'],to:['p07s17',1],draw(g,s){
+shot({id:'7f',from:['p07s15'],to:['p07s15',1],draw(g,s){
  const base=camera({k:47,el:56*DEG,sx:960,sy:556});
  const cam=base.zoom(.975+.025*inout(s.u),960,556);
- const taut=ease(s.since('p07s16',.05)/.5);
- const turn=inout(s.since('p07s17')/(s.cue('p07s17',1)-s.cue('p07s17')+.4))*11*DEG;
+ const taut=ease(s.since('p07s15',.5)/.6);
+ const turn=Math.sin(s.since('p07s15',.5)*2.4)*2.5*DEG*taut;          // pulled both ways, not decided yet
  const S=scene(cam);
  S.decal((g,c)=>wheel(g,c,{dir:1,turn,coral:[0,0,0,0],spokes:false}));
- let held=0;const labels=[];
+ let held=0;
  ROPES.forEach((o,i)=>{
   const[gx,gy]=o.G,D=Math.hypot(gx,gy),ga=Math.atan2(gy,gx),a0=ga-Math.acos(WH.R/D);
   const A0=polar(WH.R,a0),len=Math.hypot(gx-A0[0],gy-A0[1]),ux=(gx-A0[0])/len,uy=(gy-A0[1])/len;
@@ -356,27 +278,13 @@ shot({id:'7f',from:['p07s15'],to:['p07s17',1],draw(g,s){
     draw:(g,c)=>{limb(g,[c.p(...a),c.p(...b)],c.k*.22,INK)},
     shadow:(g,c)=>limb(g,[c.sh(...a),c.sh(...b)],c.k*.18,'#000')})}
   S.decal((g,c)=>{g.fillStyle=INK;const q=c.p(A[0],A[1],WH.h);g.beginPath();g.ellipse(q[0],q[1],c.k*.5,c.k*.4,0,0,TAU);g.fill()});
-  labels.push({a:A0,ux,uy,len:first,w:o.w,i});
  });
  assertCount(held,4*PAIRS*2,'7f people on the ropes');
  S.render(g);S.checkHeights();
- labels.forEach(r=>{                                      // each word lies along its own rope, on the outer side
-  const p=cam.p(r.a[0]+r.ux*r.len*.5,r.a[1]+r.uy*r.len*.5,.7),q=cam.p(r.a[0]+r.ux*(r.len*.5+1),r.a[1]+r.uy*(r.len*.5+1),.7);
-  let ang=Math.atan2(q[1]-p[1],q[0]-p[0]);if(ang>PI/2)ang-=PI;if(ang<-PI/2)ang+=PI;ang=clamp(ang,-52*DEG,52*DEG);
-  const nx=-Math.sin(ang),ny=Math.cos(ang),c=cam.p(0,0),out=(p[0]-c[0])*nx+(p[1]-c[1])*ny>0?1:-1;
-  g.save();g.translate(p[0],p[1]);g.rotate(ang);
-  text(g,[[r.w,100,600]],0,out>0?104:-34,{align:'center',in:s.since('p07s17',r.i*.25)});
-  g.restore();
- });
- const b=s.since('p07s16'),[hx,hy]=cam.p(0,0);
- if(b<0){
-  text(g,[['কোন দিকে ঘুরবে,',50,200]],hx,hy-62,{align:'center',in:s.since('p07s15')+.3});
-  text(g,[['যন্ত্র',82,600]],hx,hy+28,{align:'center',in:s.since('p07s15',.55)});
-  text(g,[['ঠিক করে না',58,600]],hx,hy+104,{align:'center',in:s.since('p07s15',.62)});
- }else{
-  text(g,[['ঠিক করে',68,200]],hx,hy-48,{align:'center',in:b+.05});
-  text(g,[['মানুষ',128,600,CORAL]],hx,hy+88,{align:'center',in:s.since('p07s16',.4)});
- }
+ const[hx,hy]=cam.p(0,0);
+ text(g,[['কোন দিকে ঘুরবে,',62,200]],hx,hy-70,{align:'center',in:s.since('p07s15')+.3});
+ text(g,[['যন্ত্র',120,600,CORAL]],hx,hy+50,{align:'center',in:s.since('p07s15',.55)});
+ text(g,[['ঠিক করে না',68,600]],hx,hy+138,{align:'center',in:s.since('p07s15',.65)});
  credit(g);
 }});
 })();
