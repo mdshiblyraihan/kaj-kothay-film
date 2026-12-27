@@ -68,7 +68,7 @@ shot({id:'6a',from:['p06s01'],to:['p06s02',1],draw(g,s){
  const sts=city.streets.filter(y=>y<bankN-1).sort((a,b)=>b-a),st2=city.streets.filter(y=>y>bankS+1).sort((a,b)=>a-b);
  const rk=(x0,y,dir,i)=>{const d=s.t*2.1;rickshaw(S,{x:x0+dir*d,y,turn:face(dir,0),s:d,scale:1.35,driver:{v:i*3+7,col:1},passenger:i%2?{v:i+2,col:0}:null})};
  if(sts.length>1){const a=sts[1];[-34,-22,-9,3,16,27].forEach((x,i)=>rk(x,a+(i%2?.7:-.7),i%2?1:-1,i));bus(S,-28+s.t*3,sts[2]??a,1)}
- if(st2.length){const a=st2[0];[-20,-4,9,23].forEach((x,i)=>rk(x,a+(i%2?.7:-.7),i%2?1:-1,i+6));bus(S,30-s.t*3,a+.2,-1)}
+ if(st2.length){const a=st2[0];[-20,-4,9,23].forEach((x,i)=>rk(x,a+(i%2?.7:-.7),i%2?1:-1,i+6))}
  S.render(g);
  const[tx,ty]=base.toWorld(300,0);
  const[wx,wy]=[base.toWorld(0,0)[0],ry];
@@ -121,10 +121,10 @@ shot({id:'6b',from:['p06s03'],to:['p06s05',1],draw(g,s){
  S.render(g);
  /* three columns on one baseline grid along the ground, equal gaps */
  const col=(X,year,num,at,color=INK,yearAt=at)=>flat(g,cam,base.toWorld(X,FY+(960-X)*SL)[0],front,0,g=>{
-  text(g,[[year,58,200]],4,88,{in:yearAt});text(g,[[num,116,600,color]],0,224,{in:at-.08})});
+  text(g,[[year,58,200]],4,88,{in:yearAt});text(g,[[num,110,600,color]],0,222,{in:at-.08})});
  col(100,'বৃহত্তর ঢাকার মানুষ, ২০০০','১.৭৪ কোটি',s.since('p06s03',.55),INK,s.since('p06s03',.12));
- col(765,'এখন','৩.৬৬ কোটি',s.since('p06s04',.1));
- col(1430,'২০৫০ সালে ছাড়াবে','৫ কোটি',s.since('p06s05',.25),CORAL);
+ col(720,'এখন','৩.৬৬ কোটি',s.since('p06s04',.1));
+ col(1390,'২০৫০ সালে ছাড়াবে','৫ কোটি',s.since('p06s05',.25),CORAL);
  source(g,'জাতিসংঘ, UN DESA ২০২৫');credit(g);
 }});
 
@@ -359,7 +359,7 @@ function yard(S,x,y){
  S.item({x:mx,y:my,shadow:(g,c)=>{cast(g,c,drum);cast(g,c,fr)},draw:(g,c)=>{paint(g,c,fr,false);for(const q of wh)paint(g,c,q,false);paint(g,c,drum,false);paint(g,c,lip,false)}});
 }
 shot({id:'6e',from:['p06s12'],to:['p06s13',1],draw(g,s){
- const base=camera({k:29,yaw:-24*DEG,el:30*DEG,sx:1420,sy:770,sun:[1.0,.6]});
+ const base=camera({k:26,yaw:-24*DEG,el:30*DEG,sx:1445,sy:715,sun:[1.0,.6]});
  const cam=base.zoom(.985+.04*inout(s.u),1420,700);
  const S=scene(cam);
  S.decal((g,c)=>groundPoly(g,c,rect(1,1,30,19),{fill:'#dde6e9'}));
@@ -367,8 +367,8 @@ shot({id:'6e',from:['p06s12'],to:['p06s13',1],draw(g,s){
  crane(S,9.8,-1.5,{h:21,L:16,back:5.5});
  yard(S,-6.5,8);
  for(let i=0;i<7;i++)barrier(S,{x:-9.6+i*3.2,y:12.6,len:3});
- const crowd=s.once('crowd',()=>{const R=rng(91),pts=loose(44,[-12,14.1,8.2,19.2],.92,{seed:14});return pts.map(([x,y],i)=>({x,y,...look(i,91),size:i%7==3?.68:1,dir:Math.PI+R.range(-.45,.45),pose:i%5==1?'wait':'stand'}))});
- crowd.forEach((p,i)=>{const[px,py]=base.p(p.x,p.y);if(py>1045||px>1360&&py>930)return;S.person({...p,dir:p.dir+sway(s.t,i)})});   // none behind the credit
+ const crowd=s.once('crowd',()=>{const R=rng(91),pts=loose(44,[-12,14.1,8.2,18.6],.9,{seed:14});return pts.map(([x,y],i)=>({x,y,...look(i,91),size:i%7==3?.68:1,dir:Math.PI+R.range(-.45,.45),pose:i%5==1?'wait':'stand'}))});
+ crowd.forEach((p,i)=>{const[px,py]=base.p(p.x,p.y);if(py>1045||px>1540&&py>975)return;S.person({...p,dir:p.dir+sway(s.t,i)})});   // none behind the credit
  S.render(g);S.checkHeights();
  wall(g,cam,base,150,715,g=>{
   text(g,[['তবে সাবধান',62,500,SUB]],10,-505,{in:s.since('p06s12',.05)});
