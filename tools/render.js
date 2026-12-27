@@ -1,7 +1,7 @@
 // Runs on GitHub Actions only (never on the owner's laptop).
 //   node tools/render.js stills <outDir> "<spec,spec,...>"     spec: 12.5 | p04s13@0.6 | 4d | 4d@0.6 | figures
 //   node tools/render.js film <out.mp4> <fromFrame> <toFrame>  (end exclusive)
-// env: SCALE=0.5 draft, ALLOW_MISSING=1 lets frames without a shot through, CHROME=path
+// env: SCALE=0.5 draft, ALLOW_MISSING=1 lets frames without a shot through, LENIENT=1 only logs text-area overlaps, CHROME=path
 const puppeteer=require('puppeteer-core'),fs=require('fs'),path=require('path'),url=require('url'),cp=require('child_process');
 const ROOT=path.join(__dirname,'..'),FPS=30,SCALE=+(process.env.SCALE||1);
 const timing=JSON.parse(fs.readFileSync(path.join(ROOT,'timing.json'),'utf8'));
@@ -10,7 +10,7 @@ async function open(br,file,query=''){
  const g=await br.newPage();await g.setViewport({width:1920,height:1080});
  g.on('pageerror',e=>{console.error('PAGE ERROR:',e.stack||e.message);process.exit(1)});
  g.on('console',m=>{if(!/ERR_FILE_NOT_FOUND/.test(m.text()))console.log('page:',m.text())});
- await g.evaluateOnNewDocument(t=>{window.TIMING_DATA=t},timing);
+ await g.evaluateOnNewDocument((t,l)=>{window.TIMING_DATA=t;window.LENIENT=l},timing,!!process.env.LENIENT);
  await g.goto(url.pathToFileURL(path.join(ROOT,file)).href+query);
  await g.waitForFunction('window.__done',{timeout:120000});
  return g;

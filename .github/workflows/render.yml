@@ -25,6 +25,10 @@ on:
         description: 'build effects + music from sfx/ (no voice) and mux them'
         type: boolean
         default: false
+      lenient:
+        description: 'test drafts only: log text-area overlaps (LAYOUT lines) instead of stopping'
+        type: boolean
+        default: false
       allow_missing:
         description: 'let times without a shot through'
         type: boolean
@@ -68,6 +72,7 @@ jobs:
         env:
           SCALE: ${{ inputs.draft && '0.5' || '1' }}
           ALLOW_MISSING: ${{ inputs.allow_missing && '1' || '' }}
+          LENIENT: ${{ inputs.lenient && inputs.draft && '1' || '' }}
       - uses: actions/upload-artifact@v4
         with:
           name: seg_${{ matrix.seg.id }}
