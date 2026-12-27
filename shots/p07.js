@@ -325,8 +325,8 @@ shot({id:'7f',from:['p07s15'],to:['p07s17',1],draw(g,s){
   lead(g,'কোন দিকে ঘুরবে,',960,136,80,s.since('p07s15')+.25,{align:'center'});
   key(g,'যন্ত্র ঠিক করে না',960,268,120,s.since('p07s15',.6),{align:'center'});
  }else{
-  lead(g,'ঠিক করে',960,128,86,b+.05,{align:'center'});
-  key(g,'মানুষ',960,296,180,s.since('p07s16',.45),{align:'center'});
+  lead(g,'ঠিক করে',960,112,82,b+.05,{align:'center'});
+  key(g,'মানুষ',960,262,156,s.since('p07s16',.45),{align:'center'});
  }
  credit(g);
 }});
