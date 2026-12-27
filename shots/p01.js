@@ -1,5 +1,5 @@
 'use strict';
-/* Part 1. Built: 1a births, 1e question, 1g title. To add: 1b, 1c, 1d, 1f. */
+/* Part 1: the opening question. */
 
 /* ---------- 1a: the crowd and the number ---------- */
 // each glyph placed by hand so commas are big and digits keep a lane of crowd between them
@@ -55,7 +55,7 @@ shot({id:'1a',from:['p01s01'],to:['p01s01',1],draw(g,s){
  text(g,L.lead,L.LX,L.LY,{in:s.since('p01s01')+.3});
  text(g,L.kid,L.KX,L.KY,{align:'right',in:s.since('p01s01',.74)});
  g.restore();
- source(g,'জাতিসংঘ, World Population Prospects 2024',{pill:true});credit(g,{pill:true});
+ source(g,'জাতিসংঘ, World Population Prospects 2024');credit(g);
 }});
 
 /* ---------- 1e: the question inside a ring of people ---------- */
@@ -76,6 +76,7 @@ shot({id:'1e',from:['p01s06'],to:['p01s06',1],draw(g,s){
  const z=1+.07*inout(s.u);
  g.save();g.translate(960,545);g.scale(z,z);g.translate(-960,-545);
  const S=scene(cam);
+ S.clearText();
  const paths=s.once('paths',()=>rings.map(r=>r.path.map(p=>cam.toWorld(p[0],p[1]))));
  rings.forEach((r,j)=>{const path=paths[j],len=pathLength(path);
   r.people.forEach((p,i)=>{
@@ -89,7 +90,7 @@ shot({id:'1e',from:['p01s06'],to:['p01s06',1],draw(g,s){
  text(g,lead,x+4,478,{in:s.since('p01s06',0)+.3});
  text(g,a,x,690,{in:s.since('p01s06',.36)});
  text(g,b,x+wa,690,{in:s.since('p01s06',.68)});
- credit(g,{pill:true});
+ credit(g);
 }});
 
 /* ---------- 1g: the empty chair (the owner's 29 s frame) ---------- */
@@ -132,4 +133,122 @@ shot({id:'1g',from:['p01s08'],to:['p01s11',1],tail:false,draw(g,s){
  text(g,[['© মোঃ শিবলী রায়হান',30,500]],cx2+36,864,{in:c});
  text(g,[['সহকারী প্রশিক্ষক, ইন্ডাস্ট্রিয়াল অটোমেশন',27,400,SUB]],cx2+36,904,{in:c});
  text(g,[['তথ্য কী বলছে',44,500]],L+4,880,{in:s.since('p01s11',.3)});
+}});
+
+/* ---------- 1b: the same crowd, three days: today, tomorrow, the day after. One figure = 1,000 babies ---------- */
+const P1B={side:9,at:[-11,0,11],cols:20,rows:18};
+shot({id:'1b',from:['p01s02'],to:['p01s03',1],draw(g,s){
+ const base=camera({k:56,yaw:-24*DEG,sx:960,sy:478,sun:[1.15,.6]});
+ const c1=base.p(P1B.at[0],0),close=base.zoom(1.75,c1[0]+80,c1[1]-40);
+ const cam=camMix(close,base,inout(prog(s.t,-.05,.85))).zoom(1+.025*s.u,960,540);
+ const days=s.once('days',()=>P1B.at.map((cx,d)=>{const R=rng(61+d);
+  return grid(360,P1B.cols,cx-P1B.side/2+.24,-P1B.side/2+.27,(P1B.side-.48)/(P1B.cols-1),(P1B.side-.54)/(P1B.rows-1),{jitter:.11,seed:70+d})
+   .map((q,i)=>({x:q[0],y:q[1],...look(i+d*400,2),size:.68,dir:R.range(-.6,.6),fill:(q[0]-cx+P1B.side/2)/P1B.side*.75+R()*.25}))}));
+ days.forEach((d,n)=>assertCount(d.length,360,'1b day '+n));
+ const S=scene(cam).clearText({source:'জাতিসংঘ, World Population Prospects 2024',legend:'১ জন = ১,০০০ শিশু'}),at=[-9,s.since('p01s02',0),s.since('p01s03',0)];
+ S.decal((g,cam)=>{for(const cx of P1B.at)groundPoly(g,cam,rect(cx,0,P1B.side,P1B.side),{fill:PAPER,stroke:'#b3c2c9',width:3})});
+ days.forEach((d,n)=>d.forEach((p,i)=>{if(at[n]>p.fill*.36)S.person({...p,dir:p.dir+sway(s.t,i,.2)})}));
+ S.render(g,{shadow:.17});
+ const words=['আজ','কাল','পরশু'];
+ words.forEach((w,n)=>flat(g,cam,P1B.at[n]-P1B.side/2,P1B.side/2,0,g=>text(g,[[w,n?150:150,n==2?600:n?400:200]],6,146,{in:n?at[n]:9})));
+ legend(g,'১ জন = ১,০০০ শিশু');
+ source(g,'জাতিসংঘ, World Population Prospects 2024');credit(g);
+}});
+
+/* ---------- 1c: nine stations on a line; then six of them are robot arms ---------- */
+const P1C={xs:[...Array(9)].map((_,i)=>(i-4)*2.5),people:[1,4,7]};
+shot({id:'1c',from:['p01s04'],to:['p01s04',1],draw(g,s){
+ const robots=s.since('p01s04',.6)>=0;
+ const cam=robots?camera({k:80,yaw:-23*DEG,sx:1010,sy:690}).zoom(1+.04*prog(s.t,s.cue('p01s04',.6),s.dur),1000,700)
+                 :camera({k:74,yaw:25*DEG,sx:1010,sy:500}).zoom(1+.035*s.u,960,540);
+ const S=scene(cam);
+ const belt=S.box({x:0,y:0,w:25,d:.95,h:.8,mat:'pale',top:(g,c,z)=>{groundPoly(g,c,rect(0,0,25,.6),{fill:'#3f5864',z});
+   for(let i=0;i<34;i++){const x=-12.5+((i*.75+s.t*.7)%25.5);groundPoly(g,c,[[x,-.29],[x,.29]],{stroke:'#637983',width:2,z,close:false})}}});
+ for(let i=0;i<11;i++){const x=-12.5+((i*2.5+1.25+s.t*.7)%27.5);if(x<12.2)S.box({x,y:0,w:.55,d:.42,z0:.8,h:.34,mat:'white',on:belt,edge:INK})}
+ let people=0,arms=0;
+ P1C.xs.forEach((x,i)=>{
+  if(!robots||P1C.people.includes(i)){people++;S.person({x,y:-.82,...look(i,21),dir:(hash(i)-.5)*.35,pose:'bench',ph:(s.t*.9+hash(i+3))%1,size:1})}
+  else{arms++;const a=Math.sin(s.t*3.1+i*1.7);
+   const arm=robotArm(S,{x,y:-1.32,turn:.12*a,a1:.3+.09*a,a2:2.2+.13*Math.cos(s.t*3.1+i*1.7),grip:.5+.4*a,scale:1.08});arm.d=cam.depth(x,.1)}});
+ assertCount(people,robots?3:9,'1c people');assertCount(arms,robots?6:0,'1c arms');
+ S.render(g);S.checkHeights();
+ if(!robots)flat(g,cam,-9.6,4.1,0,g=>text(g,[['কারখানায়',190,200]],0,0,{in:s.since('p01s04',.18)+.1}));
+ else flat(g,cam,-7.4,3.6,0,g=>{text(g,[['কারখানায় ',120,200],['রোবট',230,600]],0,0,{in:s.since('p01s04',.6)+.12})});
+ credit(g);
+}});
+
+/* ---------- 1d: an office floor wired to one huge chip ---------- */
+function p1d_desks(){
+ const d=[];
+ for(let r=0;r<5;r++)for(let c=0;c<8;c++){const x=(c-3.5)*3.7+(r%2)*.5,y=(r-2)*3.3+.6;
+  if(Math.abs(x)<4.4&&Math.abs(y)<4.2)continue;if(x<-3.5&&y<-2.4)continue;d.push({x,y,i:r*8+c})}
+ return d;
+}
+shot({id:'1d',from:['p01s05'],to:['p01s05',1],draw(g,s){
+ const cam=camera({k:72,el:60*DEG,sx:960,sy:560}).zoom(1+.07*inout(s.u),960,560);
+ const desks=s.once('desks',p1d_desks),lit=s.since('p01s05',.45);
+ const S=scene(cam);
+ S.decal((g,cam)=>desks.forEach((d,n)=>{
+  const hx=clamp(d.x,-2,2),hy=clamp(d.y,-2,2),side=Math.abs(d.x)/1.2>Math.abs(d.y);
+  const a=side?[Math.sign(d.x)*2.7,hy*.8]:[hx*.8,Math.sign(d.y)*2.7];
+  const path=side?[a,[(a[0]+d.x)/2,a[1]],[(a[0]+d.x)/2,d.y+.15],[d.x,d.y+.15]]:[a,[a[0],(a[1]+d.y)/2],[d.x,(a[1]+d.y)/2],[d.x,d.y]];
+  groundPoly(g,cam,path,{stroke:'#b3c2c9',width:4,close:false});
+  const u=prog(lit,hash(n)*.25,hash(n)*.25+.55);
+  if(u>0){const L=pathLength(path),q=[path[0]];let left=L*u;for(let i=1;i<path.length;i++){const l=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);
+     if(left>=l){q.push(path[i]);left-=l}else{q.push(pathAt([path[i-1],path[i]],left).slice(0,2));break}}
+   groundPoly(g,cam,q,{stroke:INK,width:5,close:false});const[px,py]=cam.p(...q[q.length-1]);g.fillStyle=INK;g.beginPath();g.arc(px,py,7,0,TAU);g.fill()}
+ }));
+ chip(S,{x:0,y:0,size:5.2,h:.5});
+ desks.forEach((d,n)=>{
+  const[x,y]=desk(S,{x:d.x,y:d.y+.1,w:1.5,d:.72,screen:true}).seat;
+  chair(S,{x,y,scale:.66,turn:0,sitter:true});
+  S.person({x,y,...look(d.i,33),pose:'sitchair',dir:sway(s.t,n,.08)});
+ });
+ S.render(g);S.checkHeights();
+ flat(g,cam,0,0,0,g=>text(g,[['এআই',196,600,PAPER]],0,62,{align:'center',in:s.since('p01s05',.4)}),.58);
+ text(g,[['অফিসে',176,200]],100,218,{in:s.since('p01s05',0)+.25});
+ credit(g);
+}});
+
+/* ---------- 1f: full shelves, one empty trolley ---------- */
+function p1f_goods(y,seed){
+ const R=rng(seed),o=[];let x=-17;
+ while(x<19){const w=R.range(.34,.62),n=R.int(3),m=['mid','pale','ink','white','mid','pale'][R.int(6)],h=R.range(.24,.55),round=R()<.3;
+  for(let k=0;k<2+n;k++){o.push({x:x+w/2,y:y-.3,w:w*.86,h,m,round});o.push({x:x+w/2,y:y+.3,w:w*.86,h:h*.8,m,round});x+=w}
+  x+=.14}
+ return o;
+}
+function p1f_trolley(S,x,y,dir){
+ const c=Math.cos(dir),sn=Math.sin(dir),P=(a,b,z)=>[x+a*c-b*sn,y+a*sn+b*c,z];
+ S.item({x,y,draw:(g,cam)=>{
+   const L=(pts,w=.035,col=INK)=>{g.strokeStyle=col;g.lineWidth=w*cam.k;g.lineCap='round';g.lineJoin='round';polyPath(g,pts.map(p=>cam.p(...p)),false);g.stroke()};
+   const fill=(pts,col)=>{polyPath(g,pts.map(p=>cam.p(...p)));g.fillStyle=col;g.fill()};
+   for(const a of[-.34,.34])for(const b of[-.45,.45]){L([P(a,b,.14),P(a*.8,b*.75,.5)],.04);const[px,py]=cam.p(...P(a,b,.1));g.fillStyle=INK;g.beginPath();g.arc(px,py,.09*cam.k,0,TAU);g.fill()}
+   const top=[[-.4,-.55],[.4,-.55],[.4,.55],[-.4,.55]],bot=[[-.28,-.42],[.28,-.42],[.28,.42],[-.28,.42]];
+   fill(bot.map(q=>P(...q,.52)),'rgba(61,86,99,.22)');
+   for(let i=0;i<4;i++){const j=(i+1)%4;for(let k=0;k<=5;k++){const u=k/5;L([P(lerp(bot[i][0],bot[j][0],u),lerp(bot[i][1],bot[j][1],u),.52),P(lerp(top[i][0],top[j][0],u),lerp(top[i][1],top[j][1],u),.98)],.018,'#3f5864')}}
+   L([...bot,bot[0]].map(q=>P(...q,.52)),.03);L([...top,top[0]].map(q=>P(...q,.98)),.055);
+   L([P(-.36,-.55,.98),P(-.32,-.7,1.02),P(.32,-.7,1.02),P(.36,-.55,.98)],.06);
+  },
+  shadow:(g,cam)=>shadowPrism(g,cam,[[-.4,-.55],[.4,-.55],[.4,.55],[-.4,.55]].map(q=>P(...q,0)),.5,.98)});
+}
+shot({id:'1f',from:['p01s07'],to:['p01s07',1],draw(g,s){
+ const cam=camera({k:92,yaw:-14*DEG,sx:960,sy:560}).zoom(1+.05*inout(s.u),760,620);
+ const goods=s.once('goods',()=>[-6.3,-2.9,6.4].map((y,i)=>({y,list:p1f_goods(y,80+i)})));
+ const S=scene(cam);
+ S.decal((g,cam)=>{for(const y of[-4.6,-1.2])groundPoly(g,cam,[[-20,y],[22,y]],{stroke:'#c9d5da',width:3,close:false,dash:[30,22]})});
+ for(const sh of goods){
+  const b=S.box({x:1,y:sh.y,w:37,d:1.35,h:.72,mat:'white'});
+  for(const q of sh.list){const o={x:q.x,y:q.y,z0:.72,h:q.h,mat:q.m,on:b};
+   if(q.round)S.cylinder({...o,r:Math.min(.26,q.w/2),n:14});else S.box({...o,w:q.w,d:.52})}
+ }
+ const dir=face(1,0),x=lerp(-2.6,.1,prog(s.t,-.2,s.dur));
+ S.person({x,y:.25,dir,pose:'push',s:x+9,red:true,v:3,var:1});
+ p1f_trolley(S,x+1.12,.25,dir);
+ S.render(g);S.checkHeights();
+ flat(g,cam,-6.4,3.35,0,g=>{
+  text(g,[['জিনিসপত্র',130,200]],0,-42,{in:s.since('p01s07',.12)+.1});
+  text(g,[['কিনবে ',200,600],['কে?',200,600,CORAL]],620,40,{in:s.since('p01s07',.62)});
+ });
+ credit(g);
 }});
