@@ -1,5 +1,5 @@
 // The finished soundtrack: the private narration plus the CI-built music and effects.
-//   node sfx/final.js "path/to/voice.wav" [--no-build] [--video silent.mp4]
+//   node sfx/final.js "path/to/voice.wav" [--no-build] [--video silent.mp4] [--music -5]   (--music: dB added to the music stem; the owner chose -5)
 // Runs on the owner's machine only. Nothing here uploads the voice; everything it writes is in
 // sfx/out/, which git ignores.
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
@@ -9,7 +9,8 @@ const { RATE, db2a, a2db, lufs } = A;
 
 const args = process.argv.slice(2);
 const video = args.includes('--video') ? args[args.indexOf('--video') + 1] : null;
-const voicePath = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--video');
+const musicDb = args.includes('--music') ? +args[args.indexOf('--music') + 1] : -5;
+const voicePath = args.find((a, i) => !a.startsWith('--') && !['--video', '--music'].includes(args[i - 1]));
 if (!voicePath || !fs.existsSync(voicePath)) { console.error('usage: node sfx/final.js "voice.wav" [--no-build] [--video silent.mp4]'); process.exit(1); }
 const ROOT = path.join(__dirname, '..'), OUT = path.join(__dirname, 'out'), STEMS = path.join(OUT, 'stems');
 const run = (cmd, a) => execFileSync(cmd, a, { cwd: ROOT, encoding: 'utf8' }).trim();
@@ -40,6 +41,7 @@ const sha = crypto.createHash('sha256').update(timingText).digest('hex').slice(0
 if (fs.readFileSync(path.join(STEMS, 'timing.sha'), 'utf8').trim() !== sha) throw new Error('the stems belong to an older timing.json: run without --no-build');
 const music = A.decode(path.join(STEMS, 'music.flac')), fx = A.decode(path.join(STEMS, 'effects.flac'));
 const N = music[0].length;
+for (const c of music) for (let i = 0; i < N; i++) c[i] *= db2a(musicDb);
 
 // ---------- 2. the voice: soft, warm, even ----------
 const raw = execFileSync('ffmpeg', ['-v', 'error', '-i', voicePath, '-af', `aresample=${RATE}:resampler=soxr:precision=28`, '-ac', '1', '-f', 'f32le', '-'], { maxBuffer: 1 << 30 });
@@ -152,6 +154,6 @@ say(`voice out: ${A.gated(kv).toFixed(1)} LUFS, loudest 400 ms ${momentary(voice
 say(`automation: ${(ridden / 100).toFixed(1)} s ridden down, sentences ${Math.min(...lift).toFixed(1)}..${Math.max(...lift).toFixed(1)} dB; compression at most ${most.toFixed(1)} dB; de-ess ${(essed / RATE).toFixed(1)} s; voice limiter ${(100 * voiceLimited).toFixed(2)}%`);
 say(`music under speech: ${under.toFixed(1)} dB below the voice; effects peak ${peak(fx).toFixed(1)} dBFS`);
 say(`final: ${m.I} LUFS, true peak ${m.TP} dBTP, LRA ${m.LRA}, mix limiter ${(100 * limited).toFixed(2)}%, ${(N / RATE).toFixed(2)} s`);
-if (under < 15 || under > 17.5) say('WARNING: music is outside 15-17 dB under the voice (music-plan.json level.underSpeech)');
+if (under + musicDb < 15 || under + musicDb > 17.5) say('WARNING: the music stem is outside 15-17 dB under the voice (music-plan.json level.underSpeech)');
 if (m.TP > -1.5 || Math.abs(m.I + 16) > 0.5) say('WARNING: loudness or true peak off target');
 fs.writeFileSync(path.join(OUT, 'final-report.txt'), report.join('\n') + '\n');
