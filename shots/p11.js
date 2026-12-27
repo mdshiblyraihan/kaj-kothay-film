@@ -63,7 +63,7 @@ function tubeWell(g,s){
  S.person({x:-.92,y:.16,on:slab,pose:'bench',ph:(s.t*.85+.25)%1,dir:face(1,-.1),v:4,col:0,wear:'saree',hair:'bun',bag:'none'});
  // the one whose pot is filling, then the queue
  S.person({x:1.3,y:.85,on:slab,dir:face(-.7,-.7),v:2,col:1,bag:'none',pose:'wait',var:1});
- [[2.35,1.2,10,0,1],[3.25,1.75,13,2,1],[3.95,2.35,6,1,.68],[4.7,2.45,4,0,1],[5.7,2.75,9,2,1],[6.65,3.05,2,1,1]].forEach(([x,y,v,col,size],i)=>{
+ [[2.35,1.2,10,0,1],[3.25,1.75,13,2,1],[3.95,2.35,6,1,.68],[4.7,2.45,4,0,1]].forEach(([x,y,v,col,size],i)=>{
   S.person({x,y,v,col,size,bag:'none',var:i,dir:face(-1,-.55)+sway(s.t,i,.18),pose:i%2?'wait':'stand'});
   if(size>.8)pot(S,x-.12,y+.48)});
  tree(S,{x:-4.6,y:-1.4,scale:1.15,seed:4});tree(S,{x:5.6,y:-2.2,scale:.95,seed:9});
@@ -143,6 +143,7 @@ function oldHall(g,s){
 }
 shot({id:'11b',from:['p11s03'],to:['p11s06',1],draw(g,s){
  if(s.since('p11s06',-.08)>=0)oldHall(g,s);else if(s.since('p11s05',-.08)>=0)clinic(g,s);else tubeWell(g,s);
+ credit(g);
 }});
 
 /* ---------- 11c: the world, with room still in it ---------- */
