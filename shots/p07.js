@@ -11,7 +11,7 @@ const FA={cols:40,rows:25,dx:.90,dy:1.36};
 FA.w=FA.cols*FA.dx;FA.d=FA.rows*FA.dy;
 const FA_KEEP=12;                                        // columns that still have people
 const faX=c=>(c-(FA.cols-1)/2)*FA.dx, faY=r=>(r-(FA.rows-1)/2)*FA.dy;
-const faCam=()=>camera({k:29,yaw:-11*DEG,sx:1268,sy:568});
+const faCam=()=>camera({k:28,yaw:-11*DEG,sx:1268,sy:552});
 function faBench(S,x,y){
  const top=rect(x,y+.44,.72,.34);
  S.item({x,y:y+.44,draw:(g,c)=>{drawPrism(g,c,rect(x,y+.44,.62,.22),0,.62,'mid',{edge:false});drawPrism(g,c,top,.62,.76,'white',{edge:false})},
@@ -45,12 +45,12 @@ shot({id:'7a',from:['p07s01'],to:['p07s05',1],draw(g,s){
   o.push({x:faX(c),y:faY(r),c,r,...look(i,5),wear:h<.30?'salwar':h<.45?'saree':h<.8?'shirt':'tee',hair:h<.14?'hijab':h<.28?'orna':undefined,bag:'none'})}return o});
  const shown=robots?people.filter(p=>p.c<FA_KEEP):people;
  assertCount(shown.length,robots?300:1000,'7a workers');
- let cam=faCam().zoom(1+.035*inout(s.u),1268,568);
+ let cam=faCam().zoom(1+.03*inout(s.u),1268,552);
  if(close){ // the question: standing at the edge of the floor, close
   const u=inout(prog(s.t,0,s.cue('p07s02')+.01)),w=faCam(),q=w.p(faX(0)-1,faY(14),0);
   cam=w.zoom(3.3+.25*u,q[0],q[1]).pan(930-q[0],640-q[1]);
  }
- const S=scene(cam).clearText({strict:true});
+ const S=scene(cam).clearText({strict:!close});          // close up, the floor runs off the frame
  S.decal((g,c)=>faFloor(g,c,robots));
  const on=(x,y)=>{const[a,b]=cam.p(x,y);return a>-80&&a<W+80&&b>-60&&b<H+140};
  shown.forEach((p,i)=>{if(!on(p.x,p.y))return;

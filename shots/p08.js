@@ -76,14 +76,14 @@ function delta_layout(){
   plots.push({q:[P(c,r),P(c+1,r),P(c+1,r+1),P(c,r+1)].map(p=>base.toWorld(...p)),tone:(hash(c*3+r*11)*4)|0,seed:c+r*17});
  }
  const free=(x,y)=>!main.hit(x,y,34)&&!arm.hit(x,y,30)&&!clear(x,y-30)&&!(x<600&&y>960)&&!(x>1480&&y>955)&&!(x>1520&&y<150);
- const pts=loose(140,[60,170,1870,1040],60,{seed:5,squash:1.15,keep:free});
+ const pts=loose(140,[80,190,1840,950],58,{seed:5,squash:1.15,keep:free});
  const people=pts.map((q,i)=>{const[x,y]=base.toWorld(...q);return{x,y,...youth(i,3),dir:(R()-.5)*2.4}});
  const palms=[[1205,190],[1262,232],[1800,470],[1858,520],[1000,640],[110,560],[170,625],[1420,975],[1120,1000],[1530,170]].filter(p=>!pts.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<62)).map(p=>base.toWorld(...p));
  return{main,arm,plots,people,palms,base};
 }
 shot({id:'8a',from:['p08s01'],to:['p08s02',1],draw(g,s){
  const L=s.once('layout',delta_layout);
- const cam=L.base.zoom(1.09-.09*inout(s.u),760,300);
+ const cam=L.base.zoom(1.05-.05*inout(s.u),960,420);
  assertCount(L.people.length,140,'8a youth, one = one lakh');
  const S=scene(cam).clearText({strict:true,source:'বিশ্বব্যাংক, মার্চ ২০২৬',legend:'১ জন = ১ লাখ'});
  S.decal((g,c)=>{for(const p of L.plots)paddy(g,c,p.q,p.tone,p.seed);water(g,c,L.base,L.arm,s.t);water(g,c,L.base,L.main,s.t)});
