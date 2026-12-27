@@ -627,15 +627,15 @@ shot({id:'5d4',from:['p05s16'],to:['p05s16',1],draw(g,s){
  /* a portal hoist: two legs a side, a beam over the line, a chain block and two slings */
  const HX=.9,HZ=5.0;
  const leg=(side,key)=>S.item({x:HX,y:side*2.0,key,shadow:(g,c)=>{g.strokeStyle='#000';g.lineWidth=.16*c.k;for(const dx of[-.8,.8]){polyPath(g,[c.sh(HX+dx,side*2.0,0),c.sh(HX,side*2.0,HZ)],false);g.stroke()}},
-  draw:(g,c)=>{for(const dx of[-.8,.8]){line3(g,c,[[HX+dx,side*2.0,0],[HX,side*2.0,HZ]],'#0a5358',.15);paint(g,c,box(HX+dx-.22,HX+dx+.22,side*2.0-.16,side*2.0+.16,0,.14,'ink'),false)}
-   line3(g,c,[[HX-.46,side*2.0,2.1],[HX+.46,side*2.0,2.1]],'#0a5358',.09)}});
+  draw:(g,c)=>{for(const dx of[-.8,.8]){line3(g,c,[[HX+dx,side*2.0,0],[HX,side*2.0,HZ]],'#b9d8d5',.17);paint(g,c,box(HX+dx-.22,HX+dx+.22,side*2.0-.16,side*2.0+.16,0,.14,'steel'),true)}
+   line3(g,c,[[HX-.46,side*2.0,2.1],[HX+.46,side*2.0,2.1]],'#b9d8d5',.1)}});
  leg(-1,cam.depth(HX,-2.0));leg(1,1e4);
  S.item({x:HX,y:0,key:1e4+1,draw:(g,c)=>{const z=lerp(1.9,0,inout(drop))+G.H+.1,hz=z+1.25;
-  for(const x of[-.3,2.1])for(const y of[G.y0+.05,G.y1-.05])line3(g,c,[[x,y,z],[HX,0,hz]],'#0a5358',.045);
-  line3(g,c,[[HX,0,hz],[HX,0,HZ-.45]],'#022428',.05);
-  paint(g,c,box(HX-.2,HX+.2,-2.25,2.25,HZ,HZ+.3,'frame'),true);
-  paint(g,c,box(HX-.3,HX+.3,-.28,.28,HZ-.45,HZ,'ink'),false);
-  const[px,py]=c.p(HX,0,hz);dot(g,px,py,.11*c.k,'#022428')}});
+  for(const x of[-.3,2.1])for(const y of[G.y0+.05,G.y1-.05])line3(g,c,[[x,y,z],[HX,0,hz]],'#e2eeec',.05);
+  line3(g,c,[[HX,0,hz],[HX,0,HZ-.45]],'#e2eeec',.06);
+  paint(g,c,box(HX-.2,HX+.2,-2.25,2.25,HZ,HZ+.3,'steel'),true);
+  paint(g,c,box(HX-.3,HX+.3,-.28,.28,HZ-.45,HZ,'white'),true);
+  const[px,py]=c.p(HX,0,hz);dot(g,px,py,.11*c.k,'#eff5f4')}});
  [[-1.5,2.0,'raise',face(.8,-1),2],[3.3,1.9,'point',face(-.8,-1),5],[-4.6,1.8,'carry',face(1,-.3),9]].forEach(([x,y,pose,dir,i])=>S.person({x,y,pose,dir:dir+sway(s.t,i,.06),...look(i,53),hair:'helmet'}));
  S.render(g);S.checkHeights();
  const t=s.since('p05s16',0);
@@ -649,8 +649,8 @@ shot({id:'5d4',from:['p05s16'],to:['p05s16',1],draw(g,s){
 /* ============================ 5f: built once, run every day ============================ */
 shot({id:'5f',from:['p05s20'],to:['p05s20',1],draw(g,s){
  /* one turn of the sun = one day */
- const day=s.t/1.45,a=.55+day*TAU;
- const night=Math.pow(Math.max(0,-Math.sin(a+.35)),.8);
+ const a=.55+inout(s.u)*2.6;
+ const night=inout(prog(s.t,s.cue('p05s20',.3),s.cue('p05s20',.72)));
  const L=1.15+.55*(1-Math.abs(Math.sin(a+.35)));
  const base=camera({k:55,yaw:-18*DEG,el:50*DEG,sx:1370,sy:610});
  const cam=base.zoom(1+.035*inout(s.u),1370,610).with({sun:[Math.cos(a)*L,Math.sin(a)*L]});
@@ -663,16 +663,18 @@ shot({id:'5f',from:['p05s20'],to:['p05s20',1],draw(g,s){
  const fence=(x0,x1,y)=>S.item({x:(x0+x1)/2,y,draw:(g,c)=>{for(const z of[.55,.95])line3(g,c,[[x0,y,z],[x1,y,z]],'#0c6a6a',.06);for(let x=x0;x<=x1+.01;x+=.55)line3(g,c,[[x,y,0],[x,y,1.05]],'#0c6a6a',.06)},
   shadow:(g,c)=>{g.strokeStyle='#000';g.lineWidth=.06*c.k;for(let x=x0;x<=x1+.01;x+=.55){polyPath(g,[c.sh(x,y,0),c.sh(x,y,1.05)],false);g.stroke()}}});
  fence(-8.4,-2.4,5.0);fence(1.2,8.4,5.0);
- for(let i=0;i<7;i++){const x=.1+(i%2)*.6,d=(s.t*.6+i*.45)%2.6,y=5.3-d;if(y<2.95)continue;
-  S.person({x:x+(i%3)*.2,y,dir:Math.PI,s:s.t*.6+i*.45,...look(i,59),hair:i%3==0?'helmet':null,bag:i%2?'case':'none'})}
  S.render(g);S.checkHeights();
  smoke(g,cam,F.top[0],F.top[1],F.top[2],s.t,{n:6,r:.5,rise:3,drift:1.4,speed:.55});
  if(night>0){g.save();g.globalCompositeOperation='multiply';g.fillStyle=mix('#f3f7f6','#3aa19c',night*.85);g.fillRect(0,0,W,H);g.restore();
   /* the lights stay on through the night */
-  g.save();g.globalAlpha=clamp(night*1.6);
-  plane(g,cam,[-5.8,2.601,0],[1,0,0],[0,0,1],g=>{const n=Math.floor(11.6/1.25)-2,step=(11.6-2.3-.35)/n;for(let i=0;i<n;i++)fillR(g,2.3+i*step+.14,3*.42,step-.28,3*.34,'#eff5f4')});
-  for(let i=0;i<4;i++){const x=-5.8+i*2.9;line3(g,cam,[[x,-4.8,3.55],[x,2.4,3.55]],'#edf4f2',.32)}
+  g.save();g.globalAlpha=clamp(night*2.5);
+  plane(g,cam,[-5.8,2.601,0],[1,0,0],[0,0,1],g=>{const n=Math.floor(11.6/1.25)-2,step=(11.6-2.3-.35)/n;for(let i=0;i<n;i++)fillR(g,2.3+i*step+.14,3*.42,step-.28,3*.34,CORAL);fillR(g,.45,0,1.55,3*.72,CORAL)});
+  for(let i=0;i<4;i++){const x=-5.8+i*2.9;line3(g,cam,[[x,-4.8,3.55],[x,2.4,3.55]],CORAL,.32)}
   g.restore()}
+ /* the next shift walks to the door, one by one, lit by it: drawn over the evening */
+ const P2=scene(cam);
+ for(let i=0;i<5;i++)P2.person({x:-2.1+i*1.65-s.t*.55,y:3.35+(i%2)*.3,dir:face(-1,0),s:s.t*.55+i*.4,...look(i,59),hair:i%3==0?'helmet':null,bag:i%2?'case':'none'});
+ P2.render(g);
  wall(g,cam,base,170,560,g=>{
   text(g,[['বানানো একবার,',92,200]],4,-200,{in:s.since('p05s20',.06)});
   text(g,[['চালু রাখা',168,600]],0,0,{in:s.since('p05s20',.45)});

@@ -12,28 +12,28 @@ shot | sentence | fraction | what happens | soft sound
 5b5 | p05s07 | .36-.42 | "ডেটা সেন্টার" lands, server lights blink | faint data ticks
 5b6 (card) | p05s08 | 0 (+0.11 s each) | four panels slide up: phone, solar, car, server | four soft slides
 5b6 | p05s08 | .45 | "নতুন শিল্প" | bright chime
-5c (card) | p05s09 | 0 / .30 | ২০৩০ rises / "সালের মধ্যে" | soft rise, tick
-5c | p05s09 | .56 | 2030 slides away, gold block "১৭ কোটি" rises | block whump
-5c | p05s10 | .02 | gold narrows, white block "৯.২ কোটি" rises | lower whump
-5c | p05s10 | .55 | "হারাতে পারে" | soft tick
+5c (card) | p05s09 | 0 / .30 | ২০৩০ / সালের মধ্যে | soft rise, tick
+5c | p05s09 | .56 | ২০৩০ slides away, gold block ১৭ কোটি rises | block whump
+5c | p05s10 | .02 | gold narrows, white block ৯.২ কোটি rises with its text | lower whump
 5c2 | p05s11 | .12 / .55 | two lines land; one person steps to the dashed line and stops | footsteps, soft note
 5d | p05s12 | .20 | "কারখানা একবার" | tick
 5d | p05s13 | .12 | "বানালেই শেষ না" | warm hit
 5d2 | p05s14 | 0 | motor words with the cut, pale smoke puffs | soft electric fizz
 5d3 | p05s15 | 0 / .55 | "পুরোনো হয়" / one breaker drops | hit / small click
 5d4 | p05s16 | 0-.85 | conveyor section lowers into the line | hoist whirr, clunk at the end
-5e (card) | p05s17 | 0 | 10,000 tiles sweep in | fine shimmer
-5e | p05s17 | .30 / .55 | "১০,০০০" / "কারখানা" | tick, tick
-5e | p05s18 | .10 | "নতুন একটাও হলো না" | tick
-5e | p05s19 | .02 | "বছরে মাত্র ৫% আধুনিক" | tick
-5e | p05s19 | .50 | five rows turn gold, "৫০০" | rising sparkle, chime
-5e | p05s19 | .70 | "কারখানায় কাজ, প্রতি বছর" | tick
-5f | p05s20 | .06 / .45 / .68 | three lines; day turns to night, lights on | three taps, gentle pad at night
+5e (card) | p05s17 | 0 | 100 groups of 100 tiles sweep in | fine shimmer
+5e | p05s17 | .10 / .55 | ১০,০০০ / কারখানা | tick, tick
+5e | p05s18 | .10 | নতুন একটাও হলো না | tick
+5e | p05s19 | .02 | বছরে মাত্র ৫% আধুনিক | tick
+5e | p05s19 | .50 | five whole groups turn gold one by one (.11 s apart), ৫০০ | five quick ticks, chime
+5e | p05s19 | .70 | কারখানায় কাজ, প্রতি বছর | tick
+5f | p05s20 | .06 / .45 / .68 | three lines; next shift walks in | three taps
+5f | p05s20 | .30-.72 | day turns to evening, gold windows light and stay | gentle evening pad, soft switch
 6a | p06s01-02 | .05 | "বাড়িঘর কি" / "আর হবে না?" | tick / warm hit
-6b (card) | p06s03 | 0 | white card, title | soft open
-6b | p06s03 | .18 / .50 | first column rises with ২০০০ / "১.৭৪ কোটি" | block whump, tick
-6b | p06s04 | .05 | second column "৩.৬৬ কোটি" | higher whump
-6b | p06s05 | .30 | gold column "৫ কোটি+" | highest whump, chime
+6b (card) | p06s03 | 0 | teal card, title top left | soft open
+6b | p06s03 | .10 / .66 | ২০০০ / white column rises with ১.৭৪ কোটি | tick / block whump
+6b | p06s04 | 0 / .20 | এখন / mid column ৩.৬৬ কোটি rises | tick / higher whump
+6b | p06s05 | 0 / .62 | ২০৫০ line / gold column ৫ কোটি+ rises | tick / highest whump, chime
 6c | p06s06 | whole | workers set tiles (bright, then settles) | soft tile clicks
 6c | p06s06 | .14 / .50 / .68 | the three lines land | tick, hit, tick
 6d | p06s07-08 | 0 / .20 | "মজার একটা হিসাব" / "১০ লাখ মানুষ" | tick, chime

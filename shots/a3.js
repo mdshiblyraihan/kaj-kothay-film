@@ -55,7 +55,7 @@ shot({id:'5b6',from:['p05s08'],to:['p05s08',1],draw(g,s){FA.ensure();
   const e=rise(s.t-i*.11+.04,.45);if(e<=0)return;
   const x=i*480,y=1080-520*e;
   FA.fill(g,bg,x+(i?4:0),y,480-(i?4:0)-(i<3?4:0),520);
-  g.save();g.translate(x+240,y+255);g.scale(.92,.92);ICON[k](g,fg,bg);g.restore();
+  g.save();g.translate(x+240,y+220);g.scale(.92,.92);ICON[k](g,fg,bg);g.restore();
  });
  FA.line(g,s.t,.02,'প্রয়োজন বদলেছে, তাই',110,176,88,200,FA.WHITE);
  big(g,s.t,s.cue('p05s08',.45),'নতুন শিল্প',110,440,880,600,FA.GOLD,87);
@@ -63,76 +63,82 @@ shot({id:'5b6',from:['p05s08'],to:['p05s08',1],draw(g,s){FA.ensure();
 }});
 
 /* ---- 17 crore new, 9.2 crore may go: two blocks, heights exactly 170 : 92 ---- */
+/* a word set left, its ink starting at x, exactly w wide, its ink top at `top` */
+const under=(g,str,x,top,w,wt,col,st=100)=>{const q=FA.wide(g,str,w,wt,st),m=FA.ink(g,str,q.size,wt,st);FA.text(g,str,x+q.off,top+m.a,q.size,wt,col,st)};
 shot({id:'5c',from:['p05s09'],to:['p05s10',1],draw(g,s){FA.ensure();
  const H1=760,H2=H1*92/170;assert(Math.abs(H2/H1-9.2/17)<1e-9,'5c heights');
  const t1=s.since('p05s09',.56),t2=s.since('p05s10',.02),e1=rise(t1,.55),k=FA.io(clamp(t2/.3));
  const WEF='সূত্র: World Economic Forum, ২০২৫';
  FA.fill(g,FA.TEAL);
  if(t1<.55){g.save();g.translate(0,-1080*FA.io(clamp(t1/.45)));
-  FA.line(g,s.t,.02,'ওয়ার্ল্ড ইকোনমিক ফোরামের হিসাব',110,196,88,200,FA.WHITE);
-  centred(g,s.t+.05,0,'২০৩০',960,720,1500,600,FA.WHITE);
+  FA.line(g,s.t+.2,0,'ওয়ার্ল্ড ইকোনমিক ফোরামের হিসাব',110,196,88,200,FA.WHITE);
+  centred(g,s.t+.2,0,'২০৩০',960,720,1500,600,FA.WHITE);
   FA.line(g,s.t,s.cue('p05s09',.3),'সালের মধ্যে',110,930,120,300,FA.GOLD);
   g.restore()}
  if(t1>0){
-  const w=lerp(1920,956,k),cx=w/2,top=1080-H1*e1;
+  const w=lerp(1920,956,k),top=1080-H1*e1;
   FA.fill(g,FA.GOLD,0,top,w,H1+2);
-  centred(g,t1,.05,'১৭ কোটি',cx,top+330,740,600,FA.TEAL,87);
-  centred(g,t1,.15,'নতুন কাজ',cx,top+520,560,300,FA.TEAL);
-  FA.line(g,t1,.1,'২০৩০-এর মধ্যে',110,200,120,200,FA.WHITE);
+  under(g,'১৭ কোটি',110,top+120,730,600,FA.TEAL,87);
+  under(g,'নতুন কাজ',110,top+420,540,300,FA.TEAL);
+  FA.line(g,t1,.42,'২০৩০-এর মধ্যে',110,200,120,200,FA.WHITE);
  }
- if(t2>0){
-  const top=1080-H2*rise(t2-.14,.45);
+ if(t2>.1){
+  const top=1080-H2*rise(t2-.1,.45);
+  g.save();g.beginPath();g.rect(964,top,956,H2+2);g.clip();
   FA.fill(g,FA.WHITE,964,top,956,H2+2);
-  centred(g,t2,.08,'৯.২ কোটি',1442,top+190,700,600,FA.TEAL,87);
-  centred(g,t2,s.cue('p05s10',.55)-s.cue('p05s10',.02),'হারাতে পারে',1442,top+296,420,300,FA.TEAL);
-  FA.line(g,t2,.1,'আবার',1810,200,120,200,FA.WHITE,100,'right');
+  under(g,'৯.২ কোটি',1056,top+52,620,600,FA.TEAL,87);
+  under(g,'হারাতে পারে',1056,top+272,420,300,FA.TEAL);
+  g.restore();
  }
  if(H1*e1>70){FA.text(g,WEF,96,1040,28,500,FA.TEAL);acredit(g,FA.TEAL)}
  else{FA.text(g,WEF,96,1040,28,400,FA.DIM);acredit(g,FA.DIM)}
 }});
 
-/* ---- ten thousand factories: one tile each; five rows of a hundred turn gold ---- */
+/* ---- ten thousand factories: one tile each, in 100 blocks of 10 x 10; five whole blocks turn gold ---- */
 shot({id:'5e',from:['p05s17'],to:['p05s19',1],draw(g,s){FA.ensure();
- const N=100,P=9.2,T=7,X=900,Y=80;
+ const P=8.2,T=6.6,B=9*P+T,G=10,X=924,Y=72,OFF=mix(FA.MID,FA.WHITE,.38);
  const sweep=s.since('p05s19',.5);
  FA.fill(g,FA.TEAL);
  let n=0,lit=0;
- for(let r=0;r<N;r++)for(let c=0;c<N;c++){
-  n++;
-  const gold=r>=N-5;if(gold)lit++;
-  const on=gold&&sweep>c*.006+(N-1-r)*.02;
-  const e=rise(s.t+.12-(r+c)*.0022,.25);if(e<=0)continue;
-  const d=T*e,y=Y+r*P+(gold?12:0);
-  g.fillStyle=on?FA.GOLD:FA.MID;g.fillRect(X+c*P+(T-d)/2,y+(T-d)/2,d,d);
+ for(let br=0;br<10;br++)for(let bc=0;bc<10;bc++){
+  const gold=br==9&&bc<5,on=gold&&sweep>bc*.11;
+  const e=rise(s.t+.2-(br+bc)*.018,.25),x=X+bc*(B+G),y=Y+br*(B+G);
+  for(let r=0;r<10;r++)for(let c=0;c<10;c++){
+   n++;if(gold)lit++;
+   if(e<=0)continue;
+   g.fillStyle=on?FA.GOLD:OFF;g.fillRect(x+c*P+T*(1-e)/2,y+r*P+T*(1-e)/2,T*e,T*e);
+  }
  }
  assertCount(n,10000,'5e factories');assertCount(lit,500,'5e five per cent');
- big(g,s.t,s.cue('p05s17',.3),'১০,০০০',110,268,640,600,FA.WHITE,87);
- FA.line(g,s.t,s.cue('p05s17',.55),'কারখানা',110,396,112,300,FA.WHITE);
- FA.line(g,s.t,s.cue('p05s18',.1),'নতুন একটাও হলো না',110,494,70,200,FA.WHITE);
- FA.line(g,s.t,s.cue('p05s19',.02),'বছরে মাত্র ৫% আধুনিক',110,660,70,300,FA.WHITE);
- big(g,s.t,s.cue('p05s19',.5),'৫০০',110,878,440,600,FA.GOLD,87);
- FA.line(g,s.t,s.cue('p05s19',.7),'কারখানায় কাজ, প্রতি বছর',110,972,62,300,FA.WHITE);
+ big(g,s.t,s.cue('p05s17',.1),'১০,০০০',110,250,640,600,FA.WHITE,87);
+ FA.line(g,s.t,s.cue('p05s17',.55),'কারখানা',110,378,112,300,FA.WHITE);
+ FA.line(g,s.t,s.cue('p05s18',.1),'নতুন একটাও হলো না',110,474,70,200,FA.WHITE);
+ FA.line(g,s.t,s.cue('p05s19',.02),'বছরে মাত্র ৫% আধুনিক',110,608,70,300,FA.WHITE);
+ big(g,s.t,s.cue('p05s19',.5),'৫০০',110,866,420,600,FA.GOLD,87);
+ FA.line(g,s.t,s.cue('p05s19',.7),'কারখানায় কাজ, প্রতি বছর',110,966,62,300,FA.WHITE);
  FA.text(g,'কাল্পনিক উদাহরণ',110,1040,28,500,FA.DIM);
  acredit(g,FA.DIM);
 }});
 
 /* ---- Greater Dhaka: 1.74, 3.66, 5 crore. column heights are the data ---- */
 shot({id:'6b',from:['p06s03'],to:['p06s05',1],draw(g,s){FA.ensure();
- const U=720/5,COL=[[1.74,FA.TEAL,'২০০০','১.৭৪ কোটি',s.since('p06s03',.18)],[3.66,FA.MID,'এখন','৩.৬৬ কোটি',s.since('p06s04',.05)],[5,FA.GOLD,'২০৫০-এ হতে পারে','৫ কোটি+',s.since('p06s05',.3)]];
- FA.fill(g,FA.WHITE);
- /* the two later places wait as pale slots */
- for(const i of[1])FA.fill(g,mix(FA.WHITE,FA.TEAL,.07),i*640,0,640,1080);
- COL.forEach(([v,col,year,num,t],i)=>{
-  const h=U*v,x=i*640,top=1080-h,e=rise(t,.55);
+ const U=720/5;
+ /* value, block, type, year, number, year cue, number cue */
+ const COL=[[1.74,FA.WHITE,FA.WHITE,'২০০০','১.৭৪ কোটি',s.since('p06s03',.1),s.since('p06s03',.66)],
+  [3.66,FA.MID,FA.WHITE,'এখন','৩.৬৬ কোটি',s.since('p06s04',0),s.since('p06s04',.2)],
+  [5,FA.GOLD,FA.GOLD,'২০৫০-এ হতে পারে','৫ কোটি+',s.since('p06s05',0),s.since('p06s05',.62)]];
+ FA.fill(g,FA.TEAL);
+ COL.forEach(([v,col,ink,year,num,ty,tn],i)=>{
+  const h=U*v,x=i*640,top=1080-h,e=rise(tn,.5);
   if(e>0)FA.fill(g,col,x+(i?4:0),1080-h*e,640-(i?4:0)-(i<2?4:0),h*e+2);
-  centred(g,i?t:s.since('p06s03',.5),i?.12:0,num,x+320,top-44,i==2?450:480,600,FA.TEAL,87);
-  const yt=t;
-  FA.line(g,yt,0,year,x+320,i==2?top-222:top-200,i==2?56:88,i==2?300:200,FA.TEAL,100,'center');
+  FA.line(g,ty,0,year,x+320,top-(i==2?224:230),i==2?70:104,i==2?300:200,ink,100,'center');
+  centred(g,tn,0,num,x+320,top-48,i==2?500:550,600,ink,87);
  });
- FA.line(g,s.t,.04,'বৃহত্তর ঢাকার',96,200,94,200,FA.TEAL);
- FA.line(g,s.t,.14,'মানুষ',96,336,128,600,FA.TEAL);
- FA.text(g,'সূত্র: জাতিসংঘ, UN DESA ২০২৫',96,1040,28,500,s.since('p06s03',.18)>.3?FA.WHITE:FA.TEAL);
- acredit(g,FA.TEAL);
+ FA.line(g,s.t+.2,0,'বৃহত্তর ঢাকার',96,200,94,200,FA.WHITE);
+ FA.line(g,s.t+.1,0,'মানুষ',96,336,128,600,FA.WHITE);
+ const on=(i)=>COL[i][6]>.04;
+ FA.text(g,'সূত্র: জাতিসংঘ, UN DESA ২০২৫',96,1040,28,500,on(0)?FA.TEAL:FA.DIM);
+ acredit(g,on(2)?FA.TEAL:FA.DIM);
 }});
 
 /* ---- but careful ---- */

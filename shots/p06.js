@@ -195,10 +195,10 @@ shot({id:'6d',from:['p06s07'],to:['p06s08',1],draw(g,s){
  text(g,[['কাল্পনিক উদাহরণ',28,500,SUB]],104,1038);
  credit(g);
 }});
-const HOMECAM={k:92,yaw:-11*DEG,el:52*DEG,sx:1310,sy:560};
+const HOMECAM={k:86,yaw:-11*DEG,el:52*DEG,sx:1310,sy:560};
 function homeSpots(){
  const c=camera(HOMECAM);
- return[[1010,335],[1575,290],[1065,765],[1630,720]].map(([x,y])=>c.toWorld(x,y));
+ return[[1000,335],[1540,290],[1050,765],[1590,720]].map(([x,y])=>c.toWorld(x,y));
 }
 shot({id:'6d2',from:['p06s09'],to:['p06s09',1],draw(g,s){
  const cam=camera(HOMECAM).zoom(1.0+.045*inout(s.u),1310,560);
@@ -276,7 +276,7 @@ function tower(S,ox,oy,n=6){
 /* tower crane: mast at x,y, jib of length L toward -x, everything standing still */
 function crane(S,x,y,{h=25,L=17,back=6}={}){
  const c=S.cam,a=.55;
- const foot=box(x-1.4,x+1.4,y-1.4,y+1.4,0,.7,'frame');
+ const foot=box(x-1.4,x+1.4,y-1.4,y+1.4,0,.7,'steel');
  const lines=[];
  for(const dx of[-a,a])for(const dy of[-a,a])lines.push([[x+dx,y+dy,.7],[x+dx,y+dy,h],.13]);
  for(let z=.7,i=0;z<h-1;z+=1.25,i++){const z1=Math.min(h,z+1.25),s=i%2?1:-1;
@@ -286,19 +286,19 @@ function crane(S,x,y,{h=25,L=17,back=6}={}){
  lines.push([[x-L,y,jz+1],[x-.3,y,jz+1],.11],[[x-L,y,jz+1],[x-L,y+.4,jz],.09]);
  for(let u=0,i=0;u<L-.6;u+=1.2,i++){lines.push([[x-L+u,y+.4,jz],[x-L+u+.6,y,jz+1],.055],[[x-L+u+.6,y,jz+1],[x-L+u+1.2,y+.4,jz],.055])}
  lines.push([[x,y,jz],[x,y,h+4.6],.18],[[x,y,h+4.6],[x-L*.72,y,jz+1],.045],[[x,y,h+4.6],[x+back-.4,y,jz],.045]);
- const weights=[0,1,2].map(i=>box(x+back-2.3+i*.75,x+back-1.7+i*.75,y-.7,y+.7,jz-1.1,jz-.05,'mid'));
- const cab=box(x-1.7,x-.6,y+.2,y+1.3,h-1.1,h+.3,'ink');
+ const weights=[0,1,2].map(i=>box(x+back-2.3+i*.75,x+back-1.7+i*.75,y-.7,y+.7,jz-1.1,jz-.05,'steel'));
+ const cab=box(x-1.7,x-.6,y+.2,y+1.3,h-1.1,h+.3,'white');
  const hookX=x-L*.7,hookZ=h-7.5;
  const load=box(hookX-1.3,hookX+1.3,y-.45,y+.45,hookZ-2.1,hookZ-1.7,'mid');
  S.item({x,y,key:c.depth(x,y),
   shadow:(g,c)=>{cast(g,c,foot);g.strokeStyle='#000';for(const[p,q,w]of lines){g.lineWidth=Math.max(1,w*c.k*1.4);polyPath(g,[c.sh(...p),c.sh(...q)],false);g.stroke()}},
-  draw:(g,c)=>{paint(g,c,foot,true);for(const[p,q,w]of lines)line3(g,c,[p,q],'#0a5358',w);for(const q of weights)paint(g,c,q,false);paint(g,c,cab,true);
-   plane(g,c,[x-1.7,y+1.302,h-1.1],[1,0,0],[0,0,1],g=>fillR(g,.12,.6,.86,.65,'#c6dfdd',.05));
-   paint(g,c,box(hookX-.3,hookX+.3,y-.35,y+.35,jz-.3,jz-.02,'ink'),false);
-   line3(g,c,[[hookX,y,jz-.3],[hookX,y,hookZ]],'#022428',.05);
-   line3(g,c,[[hookX-1.1,y,hookZ-1.7],[hookX,y,hookZ],[hookX+1.1,y,hookZ-1.7]],'#022428',.05);
+  draw:(g,c)=>{paint(g,c,foot,true);for(const[p,q,w]of lines)line3(g,c,[p,q],'#b9d8d5',w*1.15);for(const q of weights)paint(g,c,q,false);paint(g,c,cab,true);
+   plane(g,c,[x-1.7,y+1.302,h-1.1],[1,0,0],[0,0,1],g=>fillR(g,.12,.6,.86,.65,'#0b6364',.05));
+   paint(g,c,box(hookX-.3,hookX+.3,y-.35,y+.35,jz-.3,jz-.02,'white'),false);
+   line3(g,c,[[hookX,y,jz-.3],[hookX,y,hookZ]],'#e2eeec',.07);
+   line3(g,c,[[hookX-1.1,y,hookZ-1.7],[hookX,y,hookZ],[hookX+1.1,y,hookZ-1.7]],'#e2eeec',.07);
    paint(g,c,load,true);
-   const[px,py]=c.p(hookX,y,hookZ);dot(g,px,py,.22*c.k,'#022428');}});
+   const[px,py]=c.p(hookX,y,hookZ);dot(g,px,py,.22*c.k,'#eff5f4');}});
 }
 /* sand, gravel, a silent mixer and stacked bricks */
 function yard(S,x,y){
