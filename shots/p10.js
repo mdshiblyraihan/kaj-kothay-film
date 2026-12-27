@@ -146,7 +146,7 @@ function tile(g,cam,x,y,bad,red){
  else{L(-.45,0,.45,0,.055);L(-.45,.24,.16,.24,.055)}
 }
 shot({id:'10d',from:['p10s07'],to:['p10s10',1],draw(g,s){
- const cam=camera({k:101,yaw:17*DEG,sx:1062,sy:336}).zoom(.985+.025*inout(s.u),1000,520);
+ const cam=camera({k:101,yaw:17*DEG,sx:1110,sy:396}).zoom(.985+.025*inout(s.u),1000,520);
  const chipAt=[-5.6,0],S=scene(cam);
  const lay=[s.cue('p10s07',.1),s.cue('p10s09',0),s.cue('p10s09',.35)];
  const rowY=r=>(r-1)*TY,colX=c=>(c-2)*TX;
@@ -241,7 +241,7 @@ shot({id:'10e',from:['p10s11'],to:['p10s16',1],draw(g,s){
  S.person({x:-1.75,y:1.15,v:6,col:0,dir:s.since('p10s14')>0?.3:Math.PI,pose:s.since('p10s16')>0?'point':'stand'});
  // people come to see it run
  const go=s.cue('p10s16',.05);
- [[[-4.6,2.6],[-2.75,1.55]],[[-3.8,3.9],[-2.35,2.75]],[[-5.3,1.3],[-3.45,.95]],[[4.6,3.4],[2.75,1.95]],[[3.2,4.3],[2.0,2.85]],[[5.6,2.4],[3.75,1.75]]].forEach(([a,b],i)=>{
+ [[[-4.6,2.6],[-2.75,1.55]],[[-3.8,3.9],[-2.35,2.75]],[[-5.3,1.3],[-3.45,.95]],[[4.6,3.4],[2.75,1.95]],[[3.2,4.3],[2.0,2.85]],[[-6.4,2.9],[-4.3,1.9]]].forEach(([a,b],i)=>{
   const w=walk([a,b],s.t,go+i*.09-1.0,go+i*.09+.8,{startFace:face(b[0]-a[0],b[1]-a[1]),face:face(.4-b[0],-b[1])});
   S.person({...w,...look(i,41)});
  });

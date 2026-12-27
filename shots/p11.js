@@ -123,7 +123,7 @@ function oldHall(g,s){
  Wl.add();
  // stock and drums on the floor
  [[5.3,1.6],[5.95,1.25],[5.75,2.15]].forEach(([x,y])=>{S.cylinder({x,y,r:.34,h:.8,mat:'mid'});S.cylinder({x,y,r:.36,h:.08,z0:.8,mat:'ink'})});
- pallet(S,{x:-5.6,y:1.5,count:8,box:[.55,.55,.42]});pallet(S,{x:-5.9,y:-.6,count:6,box:[.55,.55,.42]});
+ pallet(S,{x:-5.6,y:1.5,count:8,box:[.55,.55,.42]});
  const xs=[-3.9,0,3.9];
  xs.forEach((x,i)=>{
   lathe(S,x,0,s.t,i);
