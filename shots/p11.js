@@ -63,7 +63,7 @@ function tubeWell(g,s){
  S.person({x:-.92,y:.16,on:slab,pose:'bench',ph:(s.t*.85+.25)%1,dir:face(1,-.1),v:4,col:0,wear:'saree',hair:'bun',bag:'none'});
  // the one whose pot is filling, then the queue
  S.person({x:1.3,y:.85,on:slab,dir:face(-.7,-.7),v:2,col:1,bag:'none',pose:'wait',var:1});
- [[2.35,1.2,10,0,1],[3.25,1.75,13,2,1],[3.95,2.35,6,1,.68],[4.7,2.45,4,0,1]].forEach(([x,y,v,col,size],i)=>{
+ [[2.35,1.2,10,0,1],[3.25,1.75,13,2,1],[3.95,2.35,6,1,.68]].forEach(([x,y,v,col,size],i)=>{
   S.person({x,y,v,col,size,bag:'none',var:i,dir:face(-1,-.55)+sway(s.t,i,.18),pose:i%2?'wait':'stand'});
   if(size>.8)pot(S,x-.12,y+.48)});
  tree(S,{x:-4.6,y:-1.4,scale:1.15,seed:4});tree(S,{x:5.6,y:-2.2,scale:.95,seed:9});
@@ -122,7 +122,7 @@ function oldHall(g,s){
   for(const[a,b,c,d]of[[x,.9,x,2.55],[x-.55,1.72,x+.55,1.72]])Wl.bar([a,.19,b],[c,.19,d],.05,'#d5dfe3',3,false)}
  Wl.add();
  // stock and drums on the floor
- [[5.3,1.6],[5.95,1.25],[5.75,2.15]].forEach(([x,y])=>{S.cylinder({x,y,r:.34,h:.8,mat:'mid'});S.cylinder({x,y,r:.36,h:.08,z0:.8,mat:'ink'})});
+ [[5.9,-.95],[6.55,-1.3],[6.35,-.45]].forEach(([x,y])=>{S.cylinder({x,y,r:.34,h:.8,mat:'mid'});S.cylinder({x,y,r:.36,h:.08,z0:.8,mat:'ink'})});
  pallet(S,{x:-5.6,y:1.5,count:8,box:[.55,.55,.42]});
  const xs=[-3.9,0,3.9];
  xs.forEach((x,i)=>{
