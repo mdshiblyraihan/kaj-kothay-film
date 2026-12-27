@@ -145,7 +145,7 @@ shot({id:'5a',from:['p05s01'],to:['p05s02',1],draw(g,s){
   }
   const men=[];
   for(let i=0;i<260&&men.length<46;i++){const x=R.range(-55,55),y=R.range(-40,40),p=base.p(x,y);
-   if(p[0]<0||p[0]>1920||p[1]<0||p[1]>1080||inPoly(p[0],p[1],quad))continue;
+   if(p[0]<0||p[0]>1920||p[1]<0||p[1]>1080||inPoly(p[0],p[1],quad)||(p[0]>1540&&p[1]>985))continue;
    if(list.some(f=>Math.abs(x-f.x)<f.w/2+1.3&&y>f.y-f.d/2-1&&y<f.y+f.d/2+1.8))continue;men.push([x,y,i])}
   return{list,men,quad};
  });
@@ -185,9 +185,9 @@ shot({id:'5b',from:['p05s03'],to:['p05s04',1],draw(g,s){
  S.decal((g,c)=>{for(const f of list)groundPoly(g,c,rect(f.x,f.y,f.w,f.d),{fill:'#dfe7ea',stroke:'#c3d0d6',width:2})});
  S.render(g);
  for(const[t,i]of tops)smoke(g,cam,t[0],t[1],t[2],s.t+i*.29,{r:.4});
- const[wx,wy]=camera({k:30,el:56*DEG,yaw:-17*DEG,sy:560}).toWorld(960,735);
- flat(g,cam,wx,wy,17*DEG,g=>text(g,[['২০০০',590,600,CORAL]],0,0,{align:'center',in:s.since('p05s03',.08)}));
- flat(g,cam,wx,wy,17*DEG,g=>text(g,[['ভাবুন সেই সাল',92,200]],0,128,{align:'center',in:s.since('p05s03',.45)}));
+ const[wx,wy]=camera({k:30,el:56*DEG,yaw:-17*DEG,sy:560}).toWorld(960,690);
+ flat(g,cam,wx,wy,0,g=>text(g,[['২০০০',500,600,CORAL]],0,0,{align:'center',in:s.since('p05s03',.08)}));
+ flat(g,cam,wx,wy,0,g=>text(g,[['ভাবুন সেই সাল',92,200]],0,128,{align:'center',in:s.since('p05s03',.45)}));
  credit(g);
 }});
 
@@ -213,7 +213,7 @@ function phoneAt(S,ox,oy,s,{people=true}={}){
     fillR(g,w/2-.7,.33,1.4,.11,'#10222b',.05);
    })}});
  if(people){
-  const P=[[-3.7,1.9,'phone',face(1,-.4),1],[-2.7,3.0,'stand',face(.6,-1),2],[3.5,1.8,'phone',face(-1,-.3),5],[4.4,3.1,'phone',face(-.4,-1),8],[2.6,3.6,'point',face(-.7,-1),3],[-4.8,3.4,'phone',0,12]];
+  const P=[[-3.7,1.9,'phone',face(1,-.4),1],[-2.7,3.0,'stand',face(.6,-1),2],[3.5,.7,'phone',face(-1,-.2),5],[1.4,3.2,'point',face(-.5,-1),3],[-4.8,3.4,'phone',0,12]];
   P.forEach(([x,y,pose,dir,i])=>S.person({x:ox+x,y:oy+y,pose,dir:dir+sway(s.t,i),...look(i,11)}));
   const w1=walk([[ox-9,oy+4.6],[ox-2.6,oy+4.6]],s.t,0,4,{face:Math.PI});S.person({...w1,pose:'stand',...look(21,11)});
  }
@@ -375,9 +375,10 @@ shot({id:'5b5',from:['p05s07',.34],to:['p05s07',1],draw(g,s){
  S.decal((g,c)=>{groundPoly(g,c,rect(0,-2,15,14.5),{fill:'#dde6e9'});groundPoly(g,c,rect(0,0,11.5,2.6),{fill:'#cfdbe0'})});
  dataAt(S,0,0,s);
  S.render(g);S.checkHeights();
- lie(g,cam,base,150,640,g=>{
+ wall(g,cam,base,96,330,g=>{
   text(g,[['এত বড় বড়',96,200]],6,0,{in:s.since('p05s07',.36)});
-  text(g,[['ডেটা সেন্টার',176,600,CORAL]],0,200,{in:s.since('p05s07',.4)});
+  text(g,[['ডেটা',196,600,CORAL]],0,205,{in:s.since('p05s07',.4)});
+  text(g,[['সেন্টার',196,600,CORAL]],0,420,{in:s.since('p05s07',.42)});
  });
  credit(g);
 }});
@@ -394,7 +395,7 @@ shot({id:'5b6',from:['p05s08'],to:['p05s08',1],draw(g,s){
  const R=rng(8);
  for(let i=0;i<20;i++){const w=[p,q,r,d][i%4],x=w[0]+R.range(-4,4),y=w[1]+[3.0,4.6,3.6,4.6][i%4]+R.range(-.2,.7);S.person({x,y,dir:face(w[0]-x,w[1]-y)+sway(s.t,i),...look(i,29)})}
  S.render(g);
- lie(g,cam,base,940,545,g=>{
+ lie(g,cam,base,880,545,g=>{
   text(g,[['প্রয়োজন বদলেছে,',76,200]],0,-150,{align:'center',in:s.since('p05s08',.02)});
   text(g,[['নতুন শিল্প',170,600,CORAL]],0,26,{align:'center',in:s.since('p05s08',.45)});
  });
@@ -411,7 +412,7 @@ shot({id:'5c',from:['p05s09'],to:['p05s10',1],draw(g,s){
   const mk=(n,px,py,seed)=>{const[x0,y0]=base.toWorld(px,py),cols=Math.ceil(n/C5.ROWS),o=[];
    for(let i=0;i<n;i++){const c=Math.floor(i/C5.ROWS),r=i%C5.ROWS;o.push({c,r,x:x0+c*dx+(hash(i+seed)-.5)*.16,y:y0+r*dy+(hash(i*3+seed)-.5)*.16,...look(i,seed)})}
    return{o,x0,y0,cols}};
-  return{a:mk(C5.NEW,150,345,3),b:mk(C5.GONE,1262,238,7)};
+  return{a:mk(C5.NEW,150,345,3),b:mk(C5.GONE,1180,238,7)};
  });
  assertCount(lay.a.o.length,170,'5c new jobs');assertCount(lay.b.o.length,92,'5c jobs lost');
  assert(C5.NEW*10==1700&&C5.GONE*10==920,'5c legend: one person = 10 lakh');
@@ -429,7 +430,7 @@ shot({id:'5c',from:['p05s09'],to:['p05s10',1],draw(g,s){
  flat(g,cam,lay.a.x0-.3,ay,0,g=>{
   text(g,[['১৭ কোটি ',160,600],['নতুন কাজ',86,200]],0,206,{in:s.since('p05s09',.6)});});
  flat(g,cam,lay.b.x0-.3,by,0,g=>{
-  text(g,[['৯.২ কোটি',150,600,CORAL]],0,180,{in:s.since('p05s10',.12)});
+  text(g,[['৯.২ কোটি',136,600,CORAL]],0,180,{in:s.since('p05s10',.12)});
   text(g,[['হারাতে পারে',76,200]],6,270,{in:s.since('p05s10',.55)});});
  legend(g,'১ জন = ১০ লাখ');source(g,'World Economic Forum, ২০২৫');credit(g);
 }});
@@ -667,7 +668,7 @@ shot({id:'5d2',from:['p05s13',1],to:['p05s14',1],draw(g,s){
  S.render(g);S.checkHeights();
  smoke(g,cam,.4,0,4.4,s.t+.5,{n:7,r:.34,rise:1.9,drift:-.9,col:'#3f5864',speed:.62,a:.62});
  const t=s.t;                                          // short line: the words come with the cut
- lie(g,cam,base,95,690,g=>{
+ lie(g,cam,base,205,660,g=>{
   text(g,[['মোটর',132,200]],4,0,{in:t+.12});
   text(g,[['পুড়ে ',196,600,CORAL],['যায়',196,600]],0,235,{in:t});
  });

@@ -114,12 +114,11 @@ shot({id:'6b',from:['p06s03'],to:['p06s05',1],draw(g,s){
   apartment(S,{x:b.x,y:b.y,w:b.w,d:b.d,floors:Math.max(.15,fl),floorH:.62,bays:3,mat:b.mat});
  }
  S.render(g);
- const col=(i,year,num,at,color=INK)=>flat(g,cam,EDGE[i]+.6,front,0,g=>{
-  text(g,[[year,58,200]],4,84,{in:at});text(g,[[num,118,600,color]],0,222,{in:at-.08})});
- col(0,'২০০০ সালে','১.৭৪ কোটি',s.since('p06s03',.55));
+ const col=(i,year,num,at,color=INK,yearAt=at)=>flat(g,cam,EDGE[i]+(i==2?-4:.6),front,0,g=>{
+  text(g,[[year,58,200]],4,84,{in:yearAt});text(g,[[num,106,600,color]],0,214,{in:at-.08})});
+ col(0,'বৃহত্তর ঢাকার মানুষ, ২০০০','১.৭৪ কোটি',s.since('p06s03',.55),INK,s.since('p06s03',.12));
  col(1,'এখন','৩.৬৬ কোটি',s.since('p06s04',.1));
  col(2,'২০৫০ সালে','৫ কোটির বেশি',s.since('p06s05',.25),CORAL);
- wall(g,cam,base,96,118,g=>text(g,[['বৃহত্তর ঢাকার মানুষ',64,600]],0,0,{in:s.since('p06s03',.12)}));
  source(g,'জাতিসংঘ, UN DESA ২০২৫');credit(g);
 }});
 
@@ -223,15 +222,15 @@ const colText=(g,s,lead,key,at,o={})=>{
  text(g,[[key,o.ks||148,600,o.col||INK]],100,(o.y||420)+(o.gap||170),{in:at-.12});
 };
 shot({id:'6d',from:['p06s07'],to:['p06s08',1],draw(g,s){
- const base=camera({k:150,yaw:9*DEG,el:46*DEG,sx:960,sy:420});
- const cam=base.zoom(.97+.05*inout(s.u),960,420);
+ const base=camera({k:150,yaw:9*DEG,el:46*DEG,sx:960,sy:390});
+ const cam=base.zoom(.97+.05*inout(s.u),960,390);
  const S=scene(cam);
  S.decal((g,c)=>groundPoly(g,c,circlePts(0,-.2,5.6,80).map(([x,y])=>[x,-.2+(y+.2)*.5]),{fill:'#dde6e9'}));
  folk(S,s,[[-4.6,-.7],[-3.3,.5],[-2.6,-1.3],[-1.4,.1],[-.6,-1.1],[.4,.55],[1.1,-1.35],[1.9,.05],[2.8,-.9],[3.6,.6],[4.5,-.45],[-.2,-.15]].map(([x,y],i)=>[x,y,(hash(i*9)-.5)*1.2]));
  S.render(g);S.checkHeights();
- lie(g,cam,base,240,820,g=>{
-  text(g,[['মজার একটা হিসাব: একটা শহরে',80,200]],6,0,{in:s.t+.3});
-  text(g,[['১০ লাখ ',220,600,CORAL],['মানুষ',220,600]],0,215,{in:s.since('p06s08',.2)});
+ lie(g,cam,base,215,718,g=>{
+  text(g,[['মজার একটা ',106,200],['হিসাব',106,600]],6,0,{in:s.t+.4});
+  text(g,[['১০ লাখ ',196,600,CORAL],['মানুষ',196,600]],0,196,{in:s.since('p06s08',.2)});
  },0);
  text(g,[['কাল্পনিক উদাহরণ',28,500,SUB]],104,1038);
  credit(g);
@@ -362,7 +361,7 @@ shot({id:'6e',from:['p06s12'],to:['p06s13',1],draw(g,s){
  crane(S,9.8,-1.5,{h:21,L:16,back:5.5});
  yard(S,-6.5,8);
  for(let i=0;i<7;i++)barrier(S,{x:-9.6+i*3.2,y:12.6,len:3});
- const crowd=s.once('crowd',()=>{const R=rng(91),pts=loose(44,[-12,14.1,12,19.6],.95,{seed:14});return pts.map(([x,y],i)=>({x,y,...look(i,91),size:i%7==3?.68:1,dir:Math.PI+R.range(-.45,.45),pose:i%5==1?'wait':'stand'}))});
+ const crowd=s.once('crowd',()=>{const R=rng(91),pts=loose(44,[-12,14.1,8.2,19.2],.92,{seed:14});return pts.map(([x,y],i)=>({x,y,...look(i,91),size:i%7==3?.68:1,dir:Math.PI+R.range(-.45,.45),pose:i%5==1?'wait':'stand'}))});
  crowd.forEach((p,i)=>S.person({...p,dir:p.dir+sway(s.t,i)}));
  S.render(g);S.checkHeights();
  wall(g,cam,base,84,715,g=>{
