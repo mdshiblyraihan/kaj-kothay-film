@@ -58,10 +58,10 @@ module.exports = function check(o) {
   let worst = 0;
   for (const p of placed) {
     const want = Math.round(o.when(p) * RATE), src = p.src[0], len = Math.min(src.length, 14400);
-    const lag = d => { let s = 0, e = 1e-12; for (let i = 0; i < len; i += 3) { const v = fx[0][p.at + d + i] || 0; s += v * src[i]; e += v * v; } return s / Math.sqrt(e); };
+    const lag = d => { let s = 0, e = 1e-12; for (let i = 0; i < len; i += 3) { const v = fx[0][p.pos + d + i] || 0; s += v * src[i]; e += v * v; } return s / Math.sqrt(e); };
     let best = -Infinity, at = 0;
     for (let d = -2400; d <= 2400; d += 6) { const v = lag(d); if (v > best) { best = v; at = d; } }
-    const err = (p.at + at - want) / RATE * 1000;
+    const err = (p.pos + at - want) / RATE * 1000;
     worst = Math.max(worst, Math.abs(err));
     if (Math.abs(err) > 1000 / FPS + 0.5) fail(`${p.shot} ${p.snd} at ${p.s}: ${err.toFixed(0)} ms off its cue`);
     for (const q of o.cueFile.quiet) {
@@ -71,7 +71,7 @@ module.exports = function check(o) {
   }
   say(`${placed.length} effects, worst error ${worst.toFixed(1)} ms (one frame = 33.3 ms). This checks against cues.json; match with the drawn picture needs eyes and ears.`);
 
-  say('\n== clicks: biggest sample step within 100 ms of each music edit, against the film-wide 99.99th percentile step');
+  say('\n== clicks: biggest sample step within 100 ms of each music edit, against the film-wide 99.99th percentile step (fails only on a lone spike)');
   const steps = new Float32Array(N - 1);
   for (let i = 1; i < N; i++) steps[i - 1] = Math.abs(music[0][i] - music[0][i - 1]);
   const usual = Float32Array.from(steps).sort()[Math.floor(N * 0.9999)];
@@ -79,7 +79,11 @@ module.exports = function check(o) {
   for (const e of o.edits) {
     const i = Math.round(e.t * RATE), v = peakOf(steps, i - 4800, i + 4800);
     worstStep = Math.max(worstStep, v / usual);
-    if (v > usual * 1.5) fail(`click at ${e.t.toFixed(2)} s (${e.what}): step ${(v / usual).toFixed(1)}x`);
+    // a click is a lone spike: loud, and far above everything a few ms around it (a drum hit is not)
+    let j = Math.max(0, i - 4800);
+    for (let k = j; k < Math.min(steps.length, i + 4800); k++) if (steps[k] > steps[j]) j = k;
+    const around = Math.max(peakOf(steps, j - 480, j - 24), peakOf(steps, j + 24, j + 480));
+    if (v > usual && v > around * 3) fail(`click at ${e.t.toFixed(2)} s (${e.what}): step ${(v / usual).toFixed(1)}x`);
   }
   say(`${o.edits.length} edits (${o.starts.length - 1} section changes, rest loops), worst ${worstStep.toFixed(2)}x`);
   o.plan.sections.forEach((s, i) => say(`  ${o.starts[i].toFixed(1).padStart(6)} s  ${s.track.padEnd(10)} ${s.name}  (asked ${Math.max(0, o.when(s)).toFixed(1)})`));
@@ -112,7 +116,7 @@ module.exports = function check(o) {
 
   const fxPeak = a2db(Math.max(peakOf(fx[0]), peakOf(fx[1])));
   // loudest 400 ms of each effect against a -16 LUFS voice
-  const loud = placed.map(p => { let m = 0; for (let k = Math.floor(p.at / 4800) - 1; k <= p.at / 4800 + 4; k++) if (k >= 0 && k + 4 <= kf.length) m = Math.max(m, (kf[k] + kf[k + 1] + kf[k + 2] + kf[k + 3]) / 4); return lufs(m); }).sort((a, b) => a - b);
+  const loud = placed.map(p => { let m = 0; for (let k = Math.floor(p.pos / 4800) - 1; k <= p.pos / 4800 + 4; k++) if (k >= 0 && k + 4 <= kf.length) m = Math.max(m, (kf[k] + kf[k + 1] + kf[k + 2] + kf[k + 3]) / 4); return lufs(m); }).sort((a, b) => a - b);
   say(`\n== effects against voice: peak ${fxPeak.toFixed(1)} dBFS; momentary loudness median ${loud[loud.length >> 1].toFixed(1)}, loudest ${loud[loud.length - 1].toFixed(1)} LUFS (voice -16)`);
   if (loud[loud.length - 1] > -22) fail('an effect is within 6 dB of the voice');
   if (voice) {

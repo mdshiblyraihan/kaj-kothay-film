@@ -67,7 +67,7 @@ for (const [a, b] of speech) {
 }
 
 // ---------- effects ----------
-const EFFECT_PEAK = -20; // dBFS of a db:0 cue; the voice peaks far above this
+const EFFECT_PEAK = -17; // dBFS of a db:0 cue; the voice peaks far above this
 const lib = make();
 for (const [name, vs] of Object.entries(lib)) vs.forEach(([L, R], v) => A.writeWav(path.join(__dirname, 'library', `${name}_${v + 1}.wav`), L, R));
 const fx = stereo(), placed = [], used = {};
@@ -80,7 +80,7 @@ for (const shot of cueFile.shots) for (const c of shot.cues) {
   const pan = (c.pan || 0) * 0.7;
   const gl = g * Math.min(1, 1 - pan), gr = g * Math.min(1, 1 + pan), at = Math.round(t * RATE);
   for (let i = 0; i < src[0].length && at + i < N; i++) { fx[0][at + i] += src[0][i] * gl; fx[1][at + i] += src[1][i] * gr; }
-  placed.push({ ...c, shot: shot.shot, t, at, src, gl, gr });
+  placed.push({ ...c, shot: shot.shot, t, pos: at, src, gl, gr });
 }
 
 // ---------- music ----------
