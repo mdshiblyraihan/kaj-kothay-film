@@ -8,9 +8,10 @@ const CR='© মোঃ শিবলী রায়হান';
 /* ---------- 7k: the deepest question ---------- */
 shot({id:'7k',from:['p07s01'],to:['p07s01',1],draw(g,s){
  FA.fill(g,WH);
- FA.line(g,s.t,-.2,'এখানেই সবচেয়ে',110,205,130,200,T);
- big(g,s.t,s.cue('p07s01',.4)-.15,'গভীর',110,655,840,600,T,87);
- FA.line(g,s.t,s.cue('p07s01',.62)-.15,'প্রশ্নটা',110,925,250,600,T,87);
+ FA.fill(g,GO,1190,0,730,1080*slide(s.t-.1,.5));       // one deep gold drop beside the words
+ FA.line(g,s.t,-.3,'এখানেই সবচেয়ে',110,200,130,200,T);
+ big(g,s.t,.05,'গভীর',110,655,940,600,T,87);
+ FA.line(g,s.t,.25,'প্রশ্নটা',110,925,250,600,T,87);
  acredit(g,T);
 }});
 
@@ -28,7 +29,7 @@ shot({id:'7m',from:['p07s06'],to:['p07s08',1],draw(g,s){
  FA.fill(g,GO,1104,BASE-ph,720,ph+2);
  if(fall>0){g.save();g.strokeStyle=GO;g.lineWidth=6;g.setLineDash([26,18]);g.strokeRect(1107,BASE-PAY+3,714,PAY-ph-3);g.restore()}
  const k=s.since('p07s06',.15);
- if(k>0)big(g,k,0,'৩ গুণ',150,BASE-42,430,600,T,87);
+ if(k>0)big(g,k,0,'৩ গুণ',150,BASE-42,380,600,T,87);
  const before=s.since('p07s07',.55)<.3;
  g.save();g.beginPath();g.rect(1104,BASE-ph,720,ph);g.clip();
  const w=FA.wide(g,before?'২ কোটি':'৯০ লাখ',600,600,87);
@@ -48,8 +49,8 @@ shot({id:'7m',from:['p07s06'],to:['p07s08',1],draw(g,s){
 /* ---------- 7n: people decide ---------- */
 shot({id:'7n',from:['p07s16'],to:['p07s16',1],draw(g,s){
  FA.fill(g,GO);
- FA.line(g,s.t,-.15,'ঠিক করে',110,270,180,200,T);
- big(g,s.t,s.cue('p07s16',.45)-.15,'মানুষ',110,800,1300,600,T,87);
+ FA.line(g,s.t,-.15,'ঠিক করে',110,230,170,200,T);
+ big(g,s.t,s.cue('p07s16',.45)-.15,'মানুষ',110,725,1700,600,T,125);
  acredit(g,T);
 }});
 
@@ -75,20 +76,20 @@ function icon(g,k,x,y,col,bg){
  }
  g.restore();
 }
-const LEVERS=[['মজুরি',0,MD,WH],['কর',.18,WH,T],['প্রশিক্ষণ',.33,GO,T],['নীতি',.74,'#0c5a5f',WH]];
+const LEVERS=[['মজুরি',0,MD,WH],['কর',.18,WH,T],['প্রশিক্ষণ',.33,GO,T],['নীতি',.72,'#0c5a5f',WH]];
 shot({id:'7p',from:['p07s17'],to:['p07s17',1],draw(g,s){
- FA.fill(g,T);
+ const part=LEVERS.map(([,f],k)=>k?FA.io(clamp((s.since('p07s17',f)+.1)/.45)):1),sum=part.reduce((a,b)=>a+b,0);
+ let x=0;
  LEVERS.forEach(([word,f,bg,fg],k)=>{
-  const t=k?s.since('p07s17',f)+.1:s.t+.15;if(t<=0)return;
-  const x=k*480,h=1080*slide(t,.45);
-  g.save();g.beginPath();g.rect(x,1080-h,480,h);g.clip();
-  g.translate(0,1080-h);FA.fill(g,bg,x,0,480,1080);
-  icon(g,k,x+240,420,fg,bg);
+  const w=1920*part[k]/sum;if(w<=0)return;
+  const cx=x+Math.max(w,480)/2;
+  g.save();g.beginPath();g.rect(x,0,w+1,1080);g.clip();
+  FA.fill(g,bg,x,0,w+1,1080);
+  icon(g,k,cx,420,fg,bg);
   const q=FA.wide(g,word,100,600,87),size=Math.min(150,q.size*3.5);
-  FA.text(g,word,x+240,855,size,600,fg,87,'center');
-  if(k===3){const u=s.since('p07s17',.6);FA.line(g,u,0,'সরকারের',x+128,668,62,200,fg,100);}
-  if(k===3)acredit(g,WH);
-  g.restore();
+  FA.text(g,word,cx,890,size,600,fg,87,'center');
+  if(k===3){FA.text(g,'সরকারের',cx,710,64,200,fg,100,'center');acredit(g,WH)}
+  g.restore();x+=w;
  });
 }});
 
@@ -96,7 +97,7 @@ shot({id:'7p',from:['p07s17'],to:['p07s17',1],draw(g,s){
 const GX=746,GY=165,TS=66,TP=76;
 shot({id:'8k',from:['p08s02'],to:['p08s04',1],draw(g,s){
  FA.fill(g,T);
- const gap=s.since('p08s04'),jobs=s.since('p08s03',.55);
+ const gap=s.since('p08s04'),jobs=s.since('p08s03',.4),turn=FA.io(clamp(gap/.35));
  let gold=0,n=0;
  for(let i=0;i<140;i++){
   const col=i%14,row=i/14|0;n++;
@@ -104,7 +105,7 @@ shot({id:'8k',from:['p08s02'],to:['p08s04',1],draw(g,s){
   const job=i<87,fl=job?slide(jobs-(col*.03+row*.09),.3):0;
   if(job)gold++;
   const late=job?0:slide(gap-(col*.02+(row-6)*.06),.4),pop=(fl>0&&fl<1?Math.sin(fl*Math.PI)*8:0)+Math.sin(late*Math.PI)*9,z=TS*u+pop;
-  const c=job&&fl>.4?GO:WH;
+  const c=job?mix(mix(WH,GO,fl>.4?1:0),MD,turn):mix(WH,GO,turn);      // on the gap the missing 53 light up
   FA.fill(g,c,GX+col*TP+(TS-z)/2,GY+row*TP+(TS-z)/2,z,z);
  }
  assertCount(n,140,'8k tiles');
@@ -116,23 +117,31 @@ shot({id:'8k',from:['p08s02'],to:['p08s04',1],draw(g,s){
   FA.line(g,t,.15,'৪০ লাখ',96,572,190,600,WH,75);
   FA.line(g,s.since('p08s02',.8),0,'তরুণ কাজের বাজারে',96,660,60,300,WH,87);
   if(s.since('p08s03')>0){
-   FA.line(g,s.since('p08s03'),0,'নতুন কাজ',96,766,84,200,WH);
-   line(s.since('p08s03',.55),'৮৭ লাখ',966,520,600,GO,75);
+   FA.line(g,s.since('p08s03'),.05,'নতুন কাজ',96,766,84,200,WH);
+   line(s.since('p08s03',.4),'৮৭ লাখ',966,520,600,GO,75);
   }
  }else{
   FA.line(g,gap,0,'ফারাক',96,420,210,200,WH);
-  line(s.since('p08s04',.35),'৫৩ লাখ',690,590,600,WH,75);
+  line(s.since('p08s04',.2),'৫৩ লাখ',690,590,600,GO,75);
  }
  FA.text(g,'১ টাইল = ১ লাখ',1800,100,28,500,FA.DIM,100,'right');
  FA.text(g,'সূত্র: বিশ্বব্যাংক, মার্চ ২০২৬',96,1038,28,400,FA.DIM);
  acredit(g,FA.DIM);
 }});
 
+/* ---------- 8c: one more number ---------- */
+shot({id:'8c',from:['p08s05'],to:['p08s05',1],draw(g,s){
+ FA.fill(g,GO);
+ FA.line(g,s.t,-.2,'আরও কষ্টের',110,330,180,200,T);
+ big(g,s.t,s.cue('p08s05',.3)-.2,'একটা সংখ্যা',110,760,1700,600,T,75);
+ acredit(g,T);
+}});
+
 /* ---------- 8m: under 4% of all, 13.5% of graduates ---------- */
 const PCT=52,FLOOR=962;
 shot({id:'8m',from:['p08s06'],to:['p08s07',1],draw(g,s){
  FA.fill(g,WH);
- const a=slide(s.t-.05,.5),b=slide(s.since('p08s07',.3),.6),h4=4*PCT,h13=13.5*PCT,t7=s.since('p08s07');
+ const a=slide(s.t-.05,.5),b=slide(s.since('p08s07',.1),.6),h4=4*PCT,h13=13.5*PCT,t7=s.since('p08s07');
  FA.fill(g,T,96,FLOOR-h4*a,768,h4*a);
  FA.fill(g,GO,1056,FLOOR-h13*b,768,h13*b);
  FA.fill(g,T,96,FLOOR,1728,6);

@@ -1,5 +1,5 @@
 'use strict';
-/* Part 8: our Bangladesh. 8a delta, 8c two paddy fields, 8d the certificate. Cards are in a4.js. */
+/* Part 8: our Bangladesh. 8a delta, 8d the certificate. Cards are in a4.js. */
 (()=>{
 const PI=Math.PI;
 const WATER='#0c5a5f',FOAM='#48a8a3',PLOT=['#08434a','#06393f','#094a50','#073e45'];
@@ -66,7 +66,7 @@ function palm(S,x,y,h=3.2,seed=1){
 const DELTA_CAM=()=>camera({k:44,el:52*DEG,sx:960,sy:540});
 function delta_layout(){
  const main=river([[2010,120,62],[1640,250,70],[1330,430,66],[1240,640,80],[900,800,92],[640,1020,110],[560,1200,120]]);
- const arm=river([[1262,560,40],[1500,690,34],[1620,900,42],[1900,980,52],[2050,1000,56]]);
+ const arm=river([[1262,560,40],[1500,660,34],[1660,780,40],[1900,830,50],[2050,850,54]]);
  const clear=(x,y)=>x<1140&&y<500;                        // the words
  const base=DELTA_CAM(),R=rng(12);
  // patchwork of plots on a sheared grid
@@ -75,10 +75,10 @@ function delta_layout(){
   const P=(i,j)=>[i*290+j*55+(hash(i*9+j*31)-.5)*60-80,j*205-i*16+(hash(i*17+j*5)-.5)*40-20];
   plots.push({q:[P(c,r),P(c+1,r),P(c+1,r+1),P(c,r+1)].map(p=>base.toWorld(...p)),tone:(hash(c*3+r*11)*4)|0,seed:c+r*17});
  }
- const free=(x,y)=>!main.hit(x,y,34)&&!arm.hit(x,y,30)&&!clear(x,y-30)&&!(x<600&&y>960)&&!(x>1480&&y>955)&&!(x>1520&&y<150);
+ const free=(x,y)=>!main.hit(x,y,34)&&!arm.hit(x,y,30)&&!clear(x,y-30)&&!(x<600&&y>960)&&!(x>1360&&y>895)&&!(x>1520&&y<150);
  const pts=loose(140,[80,190,1840,950],58,{seed:5,squash:1.15,keep:free});
  const people=pts.map((q,i)=>{const[x,y]=base.toWorld(...q);return{x,y,...youth(i,3),dir:(R()-.5)*2.4}});
- const palms=[[1205,190],[1262,232],[1800,470],[1858,520],[1000,640],[110,560],[170,625],[1420,975],[1120,1000],[1530,170]].filter(p=>!pts.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<62)).map(p=>base.toWorld(...p));
+ const palms=[[1205,190],[1262,232],[1800,470],[1858,520],[1000,640],[110,560],[170,625],[1120,1000],[1530,170]].filter(p=>!pts.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<62)).map(p=>base.toWorld(...p));
  return{main,arm,plots,people,palms,base};
 }
 shot({id:'8a',from:['p08s01'],to:['p08s01',1],draw(g,s){
@@ -86,7 +86,7 @@ shot({id:'8a',from:['p08s01'],to:['p08s01',1],draw(g,s){
  const cam=L.base.zoom(1.05-.05*inout(s.u),960,420);
  assertCount(L.people.length,140,'8a youth, one = one lakh');
  const S=scene(cam).clearText({strict:true});
- S.decal((g,c)=>{for(const p of L.plots)paddy(g,c,p.q,p.tone,p.seed,true,(x,y)=>x<1130&&y<490||x<600&&y>985||x>1560&&y<130);water(g,c,L.base,L.arm,s.t);water(g,c,L.base,L.main,s.t)});
+ S.decal((g,c)=>{for(const p of L.plots)paddy(g,c,p.q,p.tone,p.seed,true,(x,y)=>x<1130&&y<490||x<600&&y>985||x>1480&&y>975||x>1560&&y<130);water(g,c,L.base,L.arm,s.t);water(g,c,L.base,L.main,s.t)});
  // boats ride the current
  [[.30,1.4,true],[.55,1.2,true],[.74,1.3,true]].forEach(([u0,scale,shelter],i)=>{
   const m=L.main.mid,u=clamp(u0+(i%2?-1:1)*s.t*.006,0,.999),f=u*(m.length-1),j=f|0,q=m[j],n=m[j+1];
@@ -98,29 +98,6 @@ shot({id:'8a',from:['p08s01'],to:['p08s01',1],draw(g,s){
  S.render(g);S.checkHeights();
  text(g,[['এবার',118,200]],106,238,{in:s.since('p08s01')+.3});
  text(g,[['নিজের দেশে',176,600]],98,424,{in:s.since('p08s01',.4)});
- credit(g);
-}});
-
-/* ---------- 8c: two fields of two hundred ---------- */
-const FIELD={cols:20,rows:10,dx:.66,dy:1.06};
-FIELD.w=FIELD.cols*FIELD.dx+.7;FIELD.d=FIELD.rows*FIELD.dy+.5;
-const FX=[-7.55,7.55];
-shot({id:'8c',from:['p08s05'],to:['p08s05',1],draw(g,s){
- const base=camera({k:55,el:61*DEG,sx:960,sy:668});
- const cam=base.zoom(.985+.03*inout(s.u),960,668);
- const S=scene(cam).clearText({strict:true});
- S.decal((g,c)=>{
-  for(let r=-3;r<4;r++)for(let k=-5;k<5;k++)paddy(g,c,rect(k*6.4+1.4,r*5.2+.8,6.4,5.2),(r*3+k)&3,r*11+k,Math.abs(k*6.4+1.4)>15.5||r*5.2+.8>6.5);
-  for(const x of FX){drawPrism(g,c,rect(x,0,FIELD.w+.5,FIELD.d+.5),0,.16,'white');groundPoly(g,c,rect(x,0,FIELD.w,FIELD.d),{fill:'#0c5a5f',z:.16})}
- });
- let n=0;
- FX.forEach((ox,f)=>{
-  for(let i=0;i<200;i++){const c=i%20,r=i/20|0;
-   S.person({x:ox+(c-9.5)*FIELD.dx+(hash(i+f*7)-.5)*.14,y:(r-4.5)*FIELD.dy+(hash(i*3+f)-.5)*.12,z:.16,...youth(i+f*200,13),bag:'none',dir:sway(s.t,i+f*31,.14)+(hash(i*2+f)-.5)*.7});n++}});
- assertCount(n,400,'8c two fields of 200');
- S.render(g,{shadow:.16});S.checkHeights();
- text(g,[['আরও কষ্টের',86,200]],960,142,{align:'center',in:s.since('p08s05')+.3});
- text(g,[['একটা সংখ্যা আছে',124,600]],960,284,{align:'center',in:s.since('p08s05')+.2});
  credit(g);
 }});
 
@@ -157,7 +134,7 @@ shot({id:'8d',from:['p08s08'],to:['p08s09',1],draw(g,s){
  const road=[[CERT.w/2,.6],[10.6,.4],[13.0,-1.4],[14.6,-4.6],[17.5,-7.5],[22,-9]];
  S.decal((g,c)=>{
   const sm=smooth(road,16);
-  groundPoly(g,c,sm,{stroke:'#47a8a3',width:2.3*c.k,close:false});groundPoly(g,c,sm,{stroke:'#c3dddb',width:2.0*c.k,close:false});
+  groundPoly(g,c,sm,{stroke:'#5fb0ac',width:2.3*c.k,close:false});groundPoly(g,c,sm,{stroke:'#0f8a86',width:2.0*c.k,close:false});
   groundPoly(g,c,sm,{stroke:PAPER,width:.12*c.k,dash:[.55*c.k,.5*c.k],close:false});
   certificate(g,c);
  });
@@ -171,18 +148,18 @@ shot({id:'8d',from:['p08s08'],to:['p08s09',1],draw(g,s){
  // one of them steps off the paper and takes the road
  const go=[[5.9,1.0],[CERT.w/2,.7],[10.6,.45],[12.9,-1.3]];
  const w=walk(go,s.t,t0,t0+6.6,{startFace:face(1,-.1)});
- mortarPerson(S,{...youth(99,29),hair:'short',bag:'pack',...w,z:w.x<CERT.w/2?.18:0},s);
+ mortarPerson(S,{...youth(99,29),col:0,hair:'short',bag:'pack',...w,z:w.x<CERT.w/2?.18:0},s);
  S.render(g);S.checkHeights();
  // the word printed on the certificate
- flat(g,cam,-1.1,-2.35,0,g=>text(g,[['সার্টিফিকেট',106,600,DARK]],0,0,{align:'center'}),.18);
+ flat(g,cam,-1.1,-2.1,0,g=>text(g,[['সার্টিফিকেট',100,600,DARK]],0,0,{align:'center'}),.18);
  const b=s.since('p08s09');
  flat(g,cam,-CERT.w/2,CERT.d/2,0,g=>{                    // along the front edge of the paper
   if(b<0){
-   text(g,[['পড়াশোনা',100,200]],40,128,{in:s.since('p08s08')+.25});
-   text(g,[['বৃথা না',172,600]],34,290,{in:s.since('p08s08',.22)});
+   text(g,[['পড়াশোনা',100,200]],40,116,{in:s.since('p08s08')+.25});
+   text(g,[['বৃথা না',172,600]],34,322,{in:s.since('p08s08',.22)});
   }else{
-   text(g,[['শুধু সার্টিফিকেট',100,200]],40,128,{in:b+.05});
-   text(g,[['যথেষ্ট না',172,600,CORAL]],34,290,{in:s.since('p08s09',.3)});
+   text(g,[['শুধু সার্টিফিকেট',100,200]],40,116,{in:b+.05});
+   text(g,[['যথেষ্ট না',172,600,CORAL]],34,322,{in:s.since('p08s09',.3)});
   }
  });
  credit(g);
