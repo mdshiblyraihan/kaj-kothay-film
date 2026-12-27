@@ -1,7 +1,7 @@
 'use strict';
 /* Part 6 "no more buildings?": 6a .. 6e. Uses the object kit and the solid kit of p05.js (P5K). */
 (()=>{
-const{box,prismX,prismY,prismZ,cylX,cylY,cylZ,paint,cast,far,plane,fillR,dot,line3,obj,flatQuad,hits}=P5K;
+const{box,prismX,prismY,prismZ,cylX,cylY,cylZ,paint,cast,far,plane,fillR,dot,line3,obj,flatQuad,hits,lie,wall}=P5K;
 const WATER='#bccdd6';
 
 /* a block of flats: the kit apartment with a rooftop stair room */
@@ -55,7 +55,10 @@ shot({id:'6a',from:['p06s01'],to:['p06s02',1],draw(g,s){
   for(const y of city.streets)if(y<bankN-1||y>bankS+1)groundPoly(g,c,[[-80,y],[80,y]],{stroke:'#d3dee2',width:3.4*c.k*.77,close:false});
   const R=rng(9);for(let i=0;i<110;i++){const x=R.range(-60,60),y=R.range(bankN+1,bankS-1),p=c.p(x+((s.t*.55)%3),y);g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=2.2;g.lineCap='round';g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[0]+R.range(14,40),p[1]-R.range(2,9));g.stroke()}
  });
- for(const b of city.B){if(b.mosque)mosque(S,b.x,b.y);else flats(S,b)}
+ const corner=[[1500,975],[1960,975],[1960,1100],[1500,1100]];
+ for(const b of city.B){if(b.mosque){mosque(S,b.x,b.y);continue}
+  const pts=[];for(const i of[-1,1])for(const j of[-1,1])for(const z of[0,b.floors*1.55+.6])pts.push(cam.p(b.x+i*b.w/2,b.y+j*b.d/2,z));
+  if(!hits(corner,pts))flats(S,b)}
  for(const[x,y,k]of city.trees)tree(S,{x,y,scale:1.5,seed:k});
  /* boats stay on the water, well clear of the words */
  const bt=(px,py,dir,sp,sh)=>{const[x,y]=base.toWorld(px,py),bx=x+dir*s.t*sp;boat(S,{x:bx,y,turn:dir>0?-Math.PI/2:Math.PI/2,scale:1.45,shelter:sh});
@@ -72,51 +75,51 @@ shot({id:'6a',from:['p06s01'],to:['p06s02',1],draw(g,s){
  const anchor=(()=>{const c=Math.cos(base.yaw),sn=Math.sin(base.yaw);const[cx]=base.toWorld(690,760);return[cx,ry+4.6]})();
  flat(g,cam,anchor[0],anchor[1],0,g=>{
   text(g,[['বাড়িঘর কি',132,200]],6,-222,{in:s.since('p06s01',.05)});
-  text(g,[['আর হবে না?',232,600]],0,0,{in:s.since('p06s02',.05)});
+  text(g,[['আর হবে ',232,600],['না?',232,600,CORAL]],0,0,{in:s.since('p06s02',.05)});
  });
  credit(g);
 }});
 
 /* ============================ 6b: the city grows outward and up, three times ============================ */
 shot({id:'6b',from:['p06s03'],to:['p06s05',1],draw(g,s){
- const base=camera({k:25,yaw:28*DEG,el:56*DEG,sx:1285,sy:590});
- const R3=19.5,POP=[1.74,3.66,5.0];                       // built-up radius grows with the square root of people
- const RAD=POP.map(p=>R3*Math.sqrt(p/POP[2]));
- const zoom=lerp(1.34,1,inout(prog(s.t,s.cue('p06s04',0),s.cue('p06s05',.5))));
- const cam=base.zoom(zoom,1285,590);
+ const base=camera({k:25,yaw:-6*DEG,el:56*DEG,sx:960,sy:540});
+ const zoom=lerp(1.42,1,inout(prog(s.t,s.cue('p06s04',-.1),s.cue('p06s05',.45))));
+ const cam=base.zoom(zoom,60,900);
+ /* band edges in world x; the widths follow the people added: 1.74, then 1.92, then 1.34 crore (and more) */
+ const X0=-37,W3=74,EDGE=[X0,X0+W3*1.74/5,X0+W3*3.66/5,X0+W3];
+ const front=base.toWorld(960,715)[1];
  const data=s.once('city',()=>{
   const R=rng(71),B=[];
-  for(let j=-9;j<=9;j++)for(let i=-9;i<=9;i++){
-   const x=i*4.15+(Math.floor((i+90)/3))*.5-15*.5+R.range(-.2,.2),y=j*3.9+(Math.floor((j+90)/3))*.6-18+R.range(-.2,.2);
-   const r=Math.hypot(x,y)*(1+.13*Math.sin(Math.atan2(y,x)*3+1.3)+.07*Math.sin(Math.atan2(y,x)*5));
-   if(r>RAD[2])continue;
-   const ring=r<=RAD[0]?0:r<=RAD[1]?1:2;
-   B.push({x,y,ring,late:clamp(r/R3),w:R.range(2.9,3.3),d:R.range(2.5,2.9),f:[R.pick([2,3,3,4]),R.int(3)+1,R.int(3)+1],mat:R()<.16?'pale':'white'});
-  }
-  return B;
+  for(let band=0;band<3;band++){const a=EDGE[band]+.9,bw=EDGE[band+1]-EDGE[band]-1.8,cols=Math.max(3,Math.round(bw/4.3)),px=bw/cols;
+   for(let j=0;j<8;j++)for(let i=0;i<cols;i++){const x=a+(i+.5)*px+R.range(-.2,.2),y=front-2.2-j*4.2+R.range(-.25,.25);
+    B.push({x,y,band,late:(x-EDGE[band])/(bw+1.8),w:R.range(2.7,3.1),d:R.range(2.4,2.8),f:[R.pick([2,3,3,4]),R.int(3)+1,R.int(3)+1],mat:R()<.16?'pale':'white'})}}
+  return B.sort((p,q)=>p.y-q.y);
  });
- const t2=s.since('p06s04',.02),t3=s.since('p06s05',.1);
+ const t2=s.since('p06s04',-.05),t3=s.since('p06s05',.02);
  const S=scene(cam);
  S.decal((g,c)=>{
-  /* paddy land that the city will cover */
   const R=rng(5);
-  for(let j=-5;j<=5;j++)for(let i=-6;i<=6;i++){const x=i*6.4+R.range(-.3,.3),y=j*5.2+R.range(-.3,.3),p=rect(x,y,5.9,4.7);groundPoly(g,c,p,{fill:R()<.5?'#dbe5e7':'#e1e9ec'});
-   for(let k=-2;k<=2;k++)groundPoly(g,c,[[x-2.8,y+k*.9],[x+2.8,y+k*.9]],{stroke:'#cbd8dc',width:2,close:false})}
-  groundPoly(g,c,[[-52,26],[-20,21.5],[8,24.5],[30,20],[56,23]],{stroke:WATER,width:4.2*c.k,close:false});
+  /* paddy land the city will cover */
+  for(let j=0;j<9;j++)for(let i=0;i<14;i++){const x=X0+2.8+i*5.6,y=front-2.4-j*4.6;groundPoly(g,c,rect(x,y,5.2,4.2),{fill:R()<.5?'#dbe5e7':'#e1e9ec'});
+   for(let k=-1;k<=1;k++)groundPoly(g,c,[[x-2.4,y+k*1.1],[x+2.4,y+k*1.1]],{stroke:'#cbd8dc',width:2,close:false})}
+  [0,1,2].forEach(i=>{if(i==1&&t2<0||i==2&&t3<0)return;
+   groundPoly(g,c,[[EDGE[i]+.3,front],[EDGE[i+1]-.3,front]],{stroke:i==2?CORAL:INK,width:7,close:false,dash:i==2?[24,16]:null});
+   if(i)groundPoly(g,c,[[EDGE[i],front],[EDGE[i],front-36]],{stroke:'#8da2ac',width:3,dash:[12,10],close:false})});
  });
  for(const b of data){
-  const born=b.ring==0?1:b.ring==1?out((t2-(b.late-.55)*1.6)/.9):out((t3-(b.late-.8)*3)/.9);
+  const born=b.band==0?1:b.band==1?out((t2-b.late*.7)/.6):out((t3-b.late*.8)/.6);
   if(born<=0)continue;
-  let fl=b.ring==0?b.f[0]+b.f[1]*out((t2-b.late)/1.1)+b.f[2]*out((t3-b.late)/1.1):
-         b.ring==1?b.f[0]*born+b.f[2]*out((t3-b.late)/1.1):b.f[0]*born;
+  const up=out((t2-b.late*.5)/1.0),up3=out((t3-b.late*.5)/1.0);
+  const fl=b.band==0?b.f[0]+b.f[1]*up+b.f[2]*up3:b.band==1?(b.f[0]+b.f[2]*up3)*born:b.f[0]*born;
   apartment(S,{x:b.x,y:b.y,w:b.w,d:b.d,floors:Math.max(.15,fl),floorH:.62,bays:3,mat:b.mat});
  }
  S.render(g);
- const col=(year,num,y,at,big=126)=>{text(g,[[year,62,200]],104,y,{in:at});text(g,[[num,big,600]],100,y+132,{in:at-.1})};
- text(g,[['বৃহত্তর ঢাকার মানুষ',54,500,SUB]],104,132,{in:s.since('p06s03',.1)});
- col('২০০০ সালে','১.৭৪ কোটি',272,s.since('p06s03',.62));
- col('এখন','৩.৬৬ কোটি',526,s.since('p06s04',.12));
- col('২০৫০ সালে, হতে পারে','৫ কোটির বেশি',780,s.since('p06s05',.3));
+ const col=(i,year,num,at,color=INK)=>flat(g,cam,EDGE[i]+.6,front,0,g=>{
+  text(g,[[year,58,200]],4,84,{in:at});text(g,[[num,118,600,color]],0,222,{in:at-.08})});
+ col(0,'২০০০ সালে','১.৭৪ কোটি',s.since('p06s03',.55));
+ col(1,'এখন','৩.৬৬ কোটি',s.since('p06s04',.1));
+ col(2,'২০৫০ সালে','৫ কোটির বেশি',s.since('p06s05',.25),CORAL);
+ wall(g,cam,base,96,118,g=>text(g,[['বৃহত্তর ঢাকার মানুষ',64,600]],0,0,{in:s.since('p06s03',.12)}));
  source(g,'জাতিসংঘ, UN DESA ২০২৫');credit(g);
 }});
 
@@ -175,7 +178,7 @@ shot({id:'6c',from:['p06s06'],to:['p06s06',1],draw(g,s){
  const[tx,ty]=base.toWorld(235,830);
  flat(g,cam,tx,ty,0,g=>{
   text(g,[['প্রতিদিন নতুন মেঝে, প্রায়',92,200]],4,-326,{in:s.since('p06s06',.14)});
-  text(g,[['১.২৭ কোটি',236,600]],-4,-92,{in:s.since('p06s06',.5)});
+  text(g,[['১.২৭ কোটি',236,600,CORAL]],-4,-92,{in:s.since('p06s06',.5)});
   text(g,[['বর্গমিটার',132,200]],2,62,{in:s.since('p06s06',.68)});
  });
  source(g,'UNEP ও GlobalABC, ২০২৬');credit(g);
@@ -212,19 +215,24 @@ function folk(S,s,pos){
  assertCount(pos.length,12,'6d people');
  pos.forEach(([x,y,dir],i)=>S.person({...FOLK[i],x,y,dir:dir+sway(s.t,i,.09),pose:FOLK[i].size<1||i%4!=1?'stand':'wait'}));
 }
+const HOMETEXT=camera({k:92,yaw:-11*DEG,el:52*DEG,sx:1310,sy:560});
+/* lean the following words to the same slope as the walls of the homes */
+const lean=(g,cam)=>{g.translate(104,600);g.transform(1,Math.tan(cam.yaw)*cam.SE,0,1,0,0);g.translate(-104,-600)};
 const colText=(g,s,lead,key,at,o={})=>{
  text(g,[[lead,o.ls||70,200]],104,o.y||420,{in:at});
  text(g,[[key,o.ks||148,600,o.col||INK]],100,(o.y||420)+(o.gap||170),{in:at-.12});
 };
 shot({id:'6d',from:['p06s07'],to:['p06s08',1],draw(g,s){
- const cam=camera({k:118,yaw:14*DEG,el:46*DEG,sx:1300,sy:640}).zoom(.96+.07*inout(s.u),1300,620);
+ const base=camera({k:150,yaw:9*DEG,el:46*DEG,sx:960,sy:420});
+ const cam=base.zoom(.97+.05*inout(s.u),960,420);
  const S=scene(cam);
- S.decal((g,c)=>groundPoly(g,c,circlePts(0,0,4.6,70).map(([x,y])=>[x,y*.66]),{fill:'#dde6e9'}));
- folk(S,s,[[-2.9,-1.3],[-1.5,-1.75],[.1,-1.45],[1.6,-1.8],[3.0,-1.1],[-2.2,0],[-.6,.2],[1.0,-.05],[2.5,.35],[-1.5,1.45],[.25,1.65],[1.75,1.55]].map(([x,y],i)=>[x,y,(hash(i*9)-.5)*1.3]));
+ S.decal((g,c)=>groundPoly(g,c,circlePts(0,-.2,5.6,80).map(([x,y])=>[x,-.2+(y+.2)*.5]),{fill:'#dde6e9'}));
+ folk(S,s,[[-4.6,-.7],[-3.3,.5],[-2.6,-1.3],[-1.4,.1],[-.6,-1.1],[.4,.55],[1.1,-1.35],[1.9,.05],[2.8,-.9],[3.6,.6],[4.5,-.45],[-.2,-.15]].map(([x,y],i)=>[x,y,(hash(i*9)-.5)*1.2]));
  S.render(g);S.checkHeights();
- text(g,[['মজার একটা হিসাব',62,200]],104,236,{in:s.since('p06s07',.1)});
- colText(g,s,'একটা শহরে','১০ লাখ',s.since('p06s08',.2),{y:470,ks:190,gap:190});
- text(g,[['মানুষ',150,200]],108,840,{in:s.since('p06s08',.28)});
+ lie(g,cam,base,240,820,g=>{
+  text(g,[['মজার একটা হিসাব: একটা শহরে',80,200]],6,0,{in:s.t+.3});
+  text(g,[['১০ লাখ ',220,600,CORAL],['মানুষ',220,600]],0,215,{in:s.since('p06s08',.2)});
+ },0);
  text(g,[['কাল্পনিক উদাহরণ',28,500,SUB]],104,1038);
  credit(g);
 }});
@@ -241,8 +249,10 @@ shot({id:'6d2',from:['p06s09'],to:['p06s09',1],draw(g,s){
  const pos=[];for(let h=0;h<2;h++){const[x,y]=H[h];home(S,x,y,{beds:2});for(const[a,b,d]of spots)pos.push([x+a,y+b,d])}
  folk(S,s,pos);
  S.render(g);S.checkHeights();
+ g.save();lean(g,cam);
  text(g,[['১০ লাখ মানুষ, প্রতি ঘরে ৬ জন',42,500,SUB]],106,330,{in:s.since('p06s09',.02)});
- colText(g,s,'বাসা লাগে প্রায়','১,৬৭,০০০',s.since('p06s09',.55),{y:468,ks:142,gap:170});
+ colText(g,s,'বাসা লাগে প্রায়','১,৬৭,০০০',s.since('p06s09',.55),{y:500,ks:150,gap:180});
+ g.restore();
  text(g,[['কাল্পনিক উদাহরণ',28,500,SUB]],104,1038);
  credit(g);
 }});
@@ -256,13 +266,15 @@ shot({id:'6d3',from:['p06s10'],to:['p06s11',1],draw(g,s){
  folk(S,s,pos);
  S.render(g);S.checkHeights();
  const two=s.since('p06s11',0)>0;
+ g.save();lean(g,cam);
  if(!two){
   text(g,[['পরিবার ছোট, প্রতি ঘরে ৩ জন',42,500,SUB]],106,330,{in:s.since('p06s10',.05)});
-  colText(g,s,'বাসা লাগে প্রায়','৩,৩৩,০০০',s.since('p06s10',.6),{y:468,ks:142,gap:170});
+  colText(g,s,'বাসা লাগে প্রায়','৩,৩৩,০০০',s.since('p06s10',.6),{y:500,ks:150,gap:180,col:CORAL});
  }else{
   colText(g,s,'মানুষ একই,','বাসা',s.since('p06s11',.02),{y:420,ks:196,ls:104,gap:200});
   text(g,[['দ্বিগুণ',196,600,CORAL]],100,836,{in:s.since('p06s11',.55)});
  }
+ g.restore();
  text(g,[['কাল্পনিক উদাহরণ',28,500,SUB]],104,1038);
  credit(g);
 }});
@@ -295,8 +307,6 @@ function tower(S,ox,oy,n=6){
     if(f<=1)plane(g,c,[x0,y0+D+.002,f*fh],[1,0,0],[0,0,1],g=>{if(f==0){g.strokeStyle='#8a9da5';g.lineWidth=.03;for(let k=1;k<9;k++){g.beginPath();g.moveTo(0,k*.3);g.lineTo(8.5,k*.3);g.stroke()}for(const u of[1.0,4.9])fillR(g,u,.8,1.7,1.4,'#1c333e')}});
    });
    for(const b of bars)line3(g,c,b,'#24404d',.055);
-   /* stair inside, seen through the open floors */
-   for(let f=0;f<4;f++)line3(g,c,[[xs[2]+1,ys[0]+1,f*fh],[xs[2]+1,ys[1]+.5,(f+1)*fh-.3]],'#8da2ac',.5);
    /* bamboo scaffolding on the side the camera sees */
    const yy=[0,2.1,4.2,6.3,8.4].map(a=>y0+a+.2);
    for(const y of yy)line3(g,c,[[side,y,0],[side,y,11]],'#3f5864',.09);
@@ -334,46 +344,50 @@ function crane(S,x,y,{h=25,L=17,back=6}={}){
 /* sand, gravel, a silent mixer and stacked bricks */
 function yard(S,x,y){
  const pile=(px,py,r,h,col,col2)=>S.item({x:px,y:py,shadow:(g,c)=>{g.fillStyle='#000';polyPath(g,hull([...circlePts(px,py,r,20).map(p=>c.sh(p[0],p[1],0)),c.sh(px,py,h)]));g.fill()},
-  draw:(g,c)=>{const top=c.p(px,py,h),ring=circlePts(px,py,r,36).map(p=>c.p(p[0],p[1],0));g.fillStyle=col;polyPath(g,hull([...ring,top]));g.fill();
-   g.fillStyle=col2;const half=circlePts(px,py,r,36).filter(p=>c.rot(p[0],p[1])[0]>c.rot(px,py)[0]-.05).map(p=>c.p(p[0],p[1],0));polyPath(g,hull([...half,top]));g.fill()}});
- pile(x,y,1.9,1.5,'#d5dfe3','#b3c2c9');pile(x+3.4,y+.7,1.4,1.0,'#8a9da5','#637983');
+  draw:(g,c)=>{const n=28,ring=circlePts(px,py,r,n),seg=ring.map((a,i)=>[a,ring[(i+1)%n]]).sort((p,q)=>c.depth(...p[0])-c.depth(...q[0]));
+   for(const[a,b]of seg){const side=clamp((c.rot(...a)[0]-c.rot(px,py)[0])/r*.5+.5);const k=mix(col,col2,side);
+    polyPath(g,[c.p(a[0],a[1],0),c.p(b[0],b[1],0),c.p(px,py,h)]);g.fillStyle=k;g.fill();g.strokeStyle=k;g.lineWidth=1;g.stroke()}}});
+ pile(x,y,1.7,2.1,'#e3eaed','#9fb2bc');pile(x+3.4,y+.7,1.3,1.5,'#8a9da5','#637983');
  brick(S,x-4.6,y-.2,5,3,4);
  const mx=x+6.6,my=y+.2,drum=cylX(mx-.7,mx+.6,my,1.35,.8,'frame',24),lip=cylX(mx+.6,mx+.95,my,1.35,.5,'ink',20);
  const fr=box(mx-.9,mx+.7,my-.55,my+.55,.35,.55,'ink'),wh=[-.7,.5].map(a=>cylY(my+.55,my+.75,mx+a,.35,.35,'ink',16));
  S.item({x:mx,y:my,shadow:(g,c)=>{cast(g,c,drum);cast(g,c,fr)},draw:(g,c)=>{paint(g,c,fr,false);for(const q of wh)paint(g,c,q,false);paint(g,c,drum,false);paint(g,c,lip,false)}});
 }
 shot({id:'6e',from:['p06s12'],to:['p06s13',1],draw(g,s){
- const base=camera({k:30.5,yaw:-24*DEG,el:30*DEG,sx:1220,sy:760,sun:[1.0,.6]});
- const cam=base.zoom(.985+.045*inout(s.u),1200,700);
+ const base=camera({k:29,yaw:-24*DEG,el:30*DEG,sx:1420,sy:770,sun:[1.0,.6]});
+ const cam=base.zoom(.985+.04*inout(s.u),1420,700);
  const S=scene(cam);
  S.decal((g,c)=>groundPoly(g,c,rect(1,1,30,19),{fill:'#dde6e9'}));
  tower(S,0,0,6);
- crane(S,9.8,-1.5,{h:23,L:16,back:5.5});
+ crane(S,9.8,-1.5,{h:21,L:16,back:5.5});
  yard(S,-6.5,8);
  for(let i=0;i<7;i++)barrier(S,{x:-9.6+i*3.2,y:12.6,len:3});
  const crowd=s.once('crowd',()=>{const R=rng(91),pts=loose(44,[-12,14.1,12,19.6],.95,{seed:14});return pts.map(([x,y],i)=>({x,y,...look(i,91),size:i%7==3?.68:1,dir:Math.PI+R.range(-.45,.45),pose:i%5==1?'wait':'stand'}))});
  crowd.forEach((p,i)=>S.person({...p,dir:p.dir+sway(s.t,i)}));
  S.render(g);S.checkHeights();
- text(g,[['প্রয়োজন আছে,',128,200]],100,246,{in:s.since('p06s13',.02)});
- text(g,[['টাকা নেই',222,600,CORAL]],96,478,{in:s.since('p06s13',.45)});
- text(g,[['তবে সাবধান',56,200]],106,112,{in:s.since('p06s12',.05)});
+ wall(g,cam,base,84,715,g=>{
+  text(g,[['তবে সাবধান',62,500,SUB]],10,-505,{in:s.since('p06s12',.05)});
+  text(g,[['প্রয়োজন আছে,',132,200]],6,-345,{in:s.since('p06s13',.02)});
+  text(g,[['টাকা নেই',288,600,CORAL]],0,0,{in:s.since('p06s13',.45)});
+ });
  credit(g);
 }});
 shot({id:'6e2',from:['p06s14'],to:['p06s14',1],draw(g,s){
- const base=camera({k:66,yaw:20*DEG,el:38*DEG,sx:760,sy:700});
- const cam=base.zoom(1+.055*inout(s.u),760,700);
+ const base=camera({k:66,yaw:-20*DEG,el:38*DEG,sx:760,sy:560});
+ const cam=base.zoom(1+.045*inout(s.u),860,620);
  const S=scene(cam),at=(px,py)=>base.toWorld(px,py);
- S.decal((g,c)=>groundPoly(g,c,[at(-300,330),at(2300,330),at(2300,640),at(-300,640)],{fill:'#dde6e9'}));
- const[yx,yy]=at(640,470);yard(S,yx,yy);
+ const[yx,yy]=at(640,330);yard(S,yx,yy);
  /* the ground floor, silent */
- const[tx,ty]=at(330,200);tower(S,tx,ty,1);
- for(let i=0;i<8;i++){const[x,y]=at(960,700);barrier(S,{x:x-9.6+i*3.2,y,len:3})}
- const[bx,by]=at(960,700);
+ const[tx,ty]=at(260,90);tower(S,tx,ty,1);
+ for(let i=0;i<8;i++){const[x,y]=at(960,520);barrier(S,{x:x-9.6+i*3.2,y,len:3})}
+ const[bx,by]=at(960,520);
  [[-6.3,1.5],[-4.9,2.3],[-3.6,1.3],[-2.1,2.0],[-.8,1.2],[.6,2.4],[1.9,1.4],[3.3,2.2],[4.7,1.3],[6.1,2.1],[-5.6,3.5],[-1.4,3.6],[2.7,3.4],[5.4,3.6]].forEach(([a,b],i)=>
   S.person({x:bx+a,y:by+b,dir:Math.PI+(hash(i+2)-.5)*.8+sway(s.t,i),pose:i%3==1?'wait':'stand',...look(i,97),size:i%6==2?.68:1}));
  S.render(g);S.checkHeights();
- text(g,[['হাতে টাকা না থাকলে',88,200]],1812,176,{align:'right',in:s.since('p06s14',.06)});
- text(g,[['নির্মাণ থেমে যায়',152,600]],1812,342,{align:'right',in:s.since('p06s14',.62)});
+ wall(g,cam,base,790,985,g=>{
+  text(g,[['হাতে টাকা না থাকলে',84,200]],130,-172,{in:s.since('p06s14',.06)});
+  text(g,[['নির্মাণ ',148,600],['থেমে',148,600,CORAL],[' যায়',148,600]],0,0,{in:s.since('p06s14',.55)});
+ });
  credit(g);
 }});
 })();
