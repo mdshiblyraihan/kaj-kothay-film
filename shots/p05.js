@@ -406,13 +406,12 @@ shot({id:'5c',from:['p05s09'],to:['p05s10',1],draw(g,s){
  assert(C5.NEW*10==1700&&C5.GONE*10==920,'5c legend: one person = 10 lakh');
  const S=scene(cam);
  // the marked places wait on the ground, then the people walk onto them in a single block
- S.decal((g,c)=>{for(const p of lay.a.o)groundPoly(g,c,circlePts(p.x,p.y,.2,14),{fill:'#c9d5da'});for(const p of lay.b.o)groundPoly(g,c,circlePts(p.x,p.y,.2,14),{fill:'#f1c8c3'})});
- const t0=.05,t1=s.cue('p05s09',.62);
- lay.a.o.forEach((p,i)=>{const off=13,w=walk([[p.x-off,p.y],[p.x,p.y]],s.t,t0,t1,{face:(hash(i)-.5)*.9});
+ S.decal((g,c)=>{for(const p of lay.a.o)groundPoly(g,c,circlePts(p.x,p.y,.2,14),{fill:'#c9d5da'});});
+ const t0=.05,t1=s.cue('p05s09',.72);
+ lay.a.o.forEach((p,i)=>{const off=6,w=walk([[p.x-off,p.y],[p.x,p.y]],s.t,t0,t1,{face:(hash(i)-.5)*.9});
   S.person({...p,...w,dir:w.s!=null?w.dir:w.dir+sway(s.t,i)})});
- const u0=s.cue('p05s10',0),u1=s.cue('p05s10',.62);
- if(s.t>u0)lay.b.o.forEach((p,i)=>{const w=walk([[p.x+13,p.y],[p.x,p.y]],s.t,u0,u1,{face:(hash(i+4)-.5)*.9});
-  S.person({...p,red:true,...w,dir:w.s!=null?w.dir:w.dir+sway(s.t,i+9)})});
+ lay.b.o.forEach((p,i)=>{const red=s.since('p05s10',.04,p.c*.09+hash(i)*.12)>0;   // the loss sweeps across today's jobs
+  S.person({...p,red,col:4,dir:(hash(i+4)-.5)*.9+sway(s.t,i+9)})});
  S.render(g);S.checkHeights();
  const ay=lay.a.y0+(C5.ROWS-1)*dy,by=lay.b.y0+(C5.ROWS-1)*dy;
  text(g,[['২০৩০-এর মধ্যে',92,200]],112,168,{in:s.since('p05s09',.22)});
@@ -641,10 +640,10 @@ shot({id:'5d',from:['p05s12'],to:['p05s13',1],draw(g,s){
  const w2=walk([[11,6.6],[6,6.6]],s.t,.3,s.dur+.6,{});S.person({...w2,pose:'stand',...look(12,41)});
  S.render(g);S.checkHeights();
  text(g,[['কারখানা একবার',88,200]],108,170,{in:s.since('p05s12',.2)});
- text(g,[['বানালেই ',150,600],['শেষ না',150,600,CORAL]],104,326,{in:s.since('p05s13',.35)});
+ text(g,[['বানালেই ',150,600],['শেষ না',150,600,CORAL]],104,326,{in:s.since('p05s13',.12)});
  credit(g);
 }});
-shot({id:'5d2',from:['p05s14'],to:['p05s14',1],draw(g,s){
+shot({id:'5d2',from:['p05s13',1],to:['p05s14',1],draw(g,s){
  const base=camera({k:128,yaw:30*DEG,el:40*DEG,sx:1150,sy:760});
  const cam=base.zoom(1+.045*out(s.u),1150,600);
  const S=scene(cam);
@@ -656,9 +655,9 @@ shot({id:'5d2',from:['p05s14'],to:['p05s14',1],draw(g,s){
  S.person({x:4.7,y:2.4,dir:face(-1,-.6)+sway(s.t,5),pose:'stand',...look(1,43),bag:'case'});
  S.render(g);S.checkHeights();
  smoke(g,cam,.4,0,4.4,s.t+.5,{n:7,r:.34,rise:1.9,drift:-.9,col:'#3f5864',speed:.62,a:.62});
- const t=s.since('p05s14',0);
+ const t=s.t;                                          // short line: the words come with the cut
  text(g,[['মোটর',190,600]],108,250,{in:t+.12});
- text(g,[['পুড়ে যায়',110,200]],114,372,{in:t-.15});
+ text(g,[['পুড়ে যায়',110,200]],114,372,{in:t-.05});
  credit(g);
 }});
 shot({id:'5d3',from:['p05s15'],to:['p05s15',1],draw(g,s){
@@ -691,7 +690,7 @@ shot({id:'5d4',from:['p05s16'],to:['p05s16',1],draw(g,s){
  S.render(g);S.checkHeights();
  const t=s.since('p05s16',0);
  text(g,[['লাইন বদলাতে হয়',84,200]],1812,790,{align:'right',in:t+.12});
- text(g,[['কাজ থামে না',160,600]],1812,952,{align:'right',in:t-.35});
+ text(g,[['কাজ থামে না',160,600]],1812,952,{align:'right',in:t-.2});
  credit(g);
 }});
 
