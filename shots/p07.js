@@ -13,11 +13,11 @@ const FA_TEXT={cx:600,cy:590,w:1200,h:560};
 function faLayout(){
  for(let k=36;k>24;k-=.25){
   const cam=camera({k,yaw:FA.yaw,sx:960,sy:585});
-  const c=Math.cos(FA.yaw),n=Math.sin(FA.yaw),[tx,ty]=cam.toWorld(FA_TEXT.cx,FA_TEXT.cy),hw=FA_TEXT.w/2/k,hh=FA_TEXT.h/2/(k*cam.SE);
+  const wall=cam.toWorld(960,66)[1],[tx,ty]=cam.toWorld(FA_TEXT.cx,FA_TEXT.cy),hw=FA_TEXT.w/2/k,hh=FA_TEXT.h/2/(k*cam.SE);
   const cells=[];
   for(let r=-30;r<30;r++)for(let col=-45;col<45;col++){
    const x=col*FA.dx,y=r*FA.dy,[px,py]=cam.p(x,y);
-   if(px<34||px>1886||py<150||py>1062)continue;
+   if(px<34||px>1886||py<150||py>1062||y<wall+1.8)continue;          // nothing runs over the roof
    if(px>1500&&py>985)continue;                                   // the credit
    if(Math.abs(x-tx)<hw&&Math.abs(y-ty)<hh)continue;
    cells.push({x,y,cc:col,r,px});
@@ -28,7 +28,10 @@ function faLayout(){
   const all=cells.slice(0,1000).map((q,i)=>{const h=hash(i*5.3);return{...q,...look(i,5),wear:h<.30?'salwar':h<.45?'saree':h<.8?'shirt':'tee',hair:h<.14?'hijab':h<.28?'orna':undefined,bag:'none'}});
   // the three hundred who stay are one block at the right end
   const stay=new Set(all.slice().sort((a,b)=>b.px-a.px||a.r-b.r).slice(0,300));
-  return{k,all,stay,tx,ty,hw,hh};
+  // arms stand on every third empty seat, clear of the roof, the frame edge and the people who stayed
+  const arms=all.filter(p=>{if(stay.has(p)||(p.r%3+3)%3||(p.cc%3+3)%3)return false;const[px,py]=cam.p(p.x,p.y+.15);
+   return p.y>wall+2.4&&px>60&&px<1860&&py<1030&&!all.some(q=>stay.has(q)&&Math.abs(q.x-p.x)<2.0&&Math.abs(q.y-p.y)<1.7)});
+  return{k,all,stay,arms,wall,tx,ty,hw,hh};
  }
  throw new Error('7a: no scale fits a thousand');
 }
@@ -46,7 +49,7 @@ function faFloor(g,c,L){
  groundPoly(g,c,rect(0,0,140,120),{fill:'#f2f5f6'});
  for(let i=-6;i<7;i++)groundPoly(g,c,[[i*9.9+.45,-40],[i*9.9+.45,40]],{stroke:'#d3dee2',width:3,close:false,alpha:.7});
  // the north-light wall across the far end of the hall
- const by=c.toWorld(960,66)[1],bw=4.2;
+ const by=L.wall,bw=4.2;
  for(let i=-9;i<9;i++){const x=i*bw,P=(a,z)=>c.p(x+a,by-((x+a)*Math.tan(0)),z);
   polyPath(g,[P(0,0),P(0,.8),P(bw*.92,2.1),P(bw*.92,0)]);g.fillStyle='#9fb1b9';g.fill();
   polyPath(g,[P(bw*.92,0),P(bw*.92,2.1),P(bw,2.1),P(bw,0)]);g.fillStyle='#637983';g.fill();
@@ -69,7 +72,7 @@ shot({id:'7a',from:['p07s01'],to:['p07s05',1],draw(g,s){
  shown.forEach((p,i)=>{if(!on(p.x,p.y))return;
   S.person({...p,dir:(hash(i+2)-.5)*.5,pose:'bench',ph:(s.t*.75+hash(i))%1});
   const[bx,by]=cam.p(p.x,p.y+.44);if(!(bx>1500&&by>985))faBench(S,p.x,p.y)});     // nothing behind the credit
- if(robots){let n=0;for(const p of L.all)if(!L.stay.has(p)&&((p.r%3+3)%3==0)&&((p.cc%3+3)%3==0)&&on(p.x,p.y))arm(S,p.x,p.y+.15,s.t,hash(n++*3.1)*TAU,1.25,{turn:(hash(n)-.5)*.5})}
+ if(robots){let n=0;for(const p of L.arms)if(on(p.x,p.y))arm(S,p.x,p.y+.15,s.t,hash(n++*3.1)*TAU,1.25,{turn:(hash(n)-.5)*.5})}
  S.render(g,{shadow:.17});S.checkHeights();
  // the words, lying in the clearing along the rows
  flat(g,cam,L.tx-L.hw+100/L.k,L.ty-L.hh+34/(L.k*cam.SE),0,g=>{
