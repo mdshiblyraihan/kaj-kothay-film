@@ -79,7 +79,7 @@ for (let k = 0, j = 0; k < M; k++) {
 const gainDb = new Float32Array(M);
 for (let k = 0; k < M; k++) { let s = 0, n = 0; for (let d = -12; d <= 12; d++) if (auto[k + d] !== undefined) { s += auto[k + d]; n++; } gainDb[k] = s / n; }
 const jump = new Float32Array(M); // dB to take off where 300 ms is far above the middle
-for (let k = 0; k < M; k++) jump[k] = -Math.max(0, db(power((k - 15) * HOP, (k + 15) * HOP)) + gainDb[k] - (mid + 3.5)) * 0.8;
+for (let k = 0; k < M; k++) jump[k] = -Math.max(0, db(power((k - 15) * HOP, (k + 15) * HOP)) + gainDb[k] - (mid + 2.5));
 const hold = new Float32Array(M); // the deepest nearby value, so the cut is in place before the jump
 for (let k = 0; k < M; k++) { let low = 0; for (let d = -10; d <= 10; d++) low = Math.min(low, jump[k + d] || 0); hold[k] = low; }
 let ridden = 0;
@@ -87,7 +87,7 @@ for (let k = 0; k < M; k++) {
   let s = 0; for (let d = -10; d <= 10; d++) s += hold[k + d] || 0;
   const cut = Math.max(-6, s / 21);
   gainDb[k] += cut;
-  if (cut < -1.5) ridden++;
+  if (cut < -1) ridden++;
 }
 for (let i = 0; i < v.length; i++) { const x = i / HOP, k = Math.min(M - 2, x | 0); v[i] *= db2a(gainDb[k] + (gainDb[k + 1] - gainDb[k]) * (x - k)); }
 
