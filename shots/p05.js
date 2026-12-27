@@ -366,7 +366,7 @@ shot({id:'5b3',from:['p05s06'],to:['p05s06',1],draw(g,s){
  credit(g);
 }});
 shot({id:'5b4',from:['p05s07'],to:['p05s07',.34],draw(g,s){
- const base=camera({sx:1060,sy:745,k:82,yaw:-30*DEG,el:40*DEG});
+ const base=camera({sx:1060,sy:695,k:82,yaw:-30*DEG,el:40*DEG});
  const cam=base.zoom(.98+.04*out(s.u),1060,700);
  const S=scene(cam);
  S.decal((g,c)=>{groundPoly(g,c,rect(-.8,.6,17,7.4),{fill:'#dde6e9'});for(const x of[-6.9,6.9])groundPoly(g,c,[[x,-2.6],[x,3.8]],{stroke:PAPER,width:9,close:false})});
@@ -699,7 +699,7 @@ shot({id:'5d3',from:['p05s15'],to:['p05s15',1],draw(g,s){
  credit(g);
 }});
 shot({id:'5d4',from:['p05s16'],to:['p05s16',1],draw(g,s){
- const base=camera({k:100,yaw:-26*DEG,el:46*DEG,sx:790,sy:435});
+ const base=camera({k:100,yaw:-26*DEG,el:46*DEG,sx:790,sy:435,sun:[.42,.27]});
  const cam=base.zoom(1.0+.04*s.u,900,560);
  const S=scene(cam);
  const drop=prog(s.t,.05,s.cue('p05s16',.85));
