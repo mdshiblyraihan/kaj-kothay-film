@@ -125,7 +125,7 @@ shot({id:'8k',from:['p08s02'],to:['p08s04',1],draw(g,s){
   line(s.since('p08s04',.2),'৫৩ লাখ',690,590,600,GO,75);
  }
  FA.text(g,'১ টাইল = ১ লাখ',1800,100,28,500,FA.DIM,100,'right');
- FA.text(g,'সূত্র: বিশ্বব্যাংক, মার্চ ২০২৬',96,1038,28,400,FA.DIM);
+ if(jobs<0||jobs>.6)FA.text(g,'সূত্র: বিশ্বব্যাংক, মার্চ ২০২৬',96,1038,28,400,FA.DIM);   // not under the rising number
  acredit(g,FA.DIM);
 }});
 

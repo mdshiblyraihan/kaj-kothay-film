@@ -41,11 +41,10 @@ shot({id:'9h',from:['p09s12'],to:['p09s13',1],draw(g,s){FA.ensure();
  const M=FA.ink(g,'আশাও',330,600,87),size=330*Math.min(1,760/(M.r-M.l));   // both words: the same letter height
  FA.line(g,s.t,-.12,'ভয়',lx,620,size,600,FA.WHITE,87,'center');
  FA.line(g,s.t,.05,'আছে',lx,860,190,200,FA.WHITE,100,'center');
- src(g,'Deloitte ২০২৬, ৪৪ দেশ',FA.DIM);
+ src(g,'Deloitte ২০২৬, ৪৪ দেশ',FA.DIM);corner(g,FA.DIM);
  if(u>0){g.save();g.beginPath();g.rect(rx,0,960,1080);g.clip();FA.fill(g,FA.GOLD,rx,0,960,1080);
   FA.line(g,k,0,'আশাও',rx+480,620,size,600,FA.TEAL,87,'center');
-  FA.line(g,k,.12,'আছে',rx+480,860,190,200,FA.TEAL,100,'center');g.restore()}
- corner(g,u>.5?FA.TEAL:FA.DIM);
+  FA.line(g,k,.12,'আছে',rx+480,860,190,200,FA.TEAL,100,'center');corner(g,FA.TEAL);g.restore()}
 }});
 
 /* ---------- 10: three things ---------- */
@@ -84,9 +83,9 @@ shot({id:'10k',from:['p10s05'],to:['p10s05',1],draw(g,s){FA.ensure();
   g.save();g.beginPath();g.rect(x,0,w+1,1080);g.clip();FA.fill(g,BG[i],x,0,w+1,1080);
   g.save();g.translate(cx,450+(1-e)*240);g.scale(.74,.74);g.fillStyle=g.strokeStyle=FG[i];draw(g);g.restore();
   fitLine(g,t-.02,word,cx,830,96,600,FG[i],310,'center');
+  corner(g,FG[i]===FA.GOLD?FA.WHITE:FG[i]);   // each panel carries the credit in its own colour
   g.restore();x+=w;
  });
- corner(g,FG[last]===FA.GOLD?FA.WHITE:FG[last]);
 }});
 
 /* ---------- 10: 13 lakh new jobs, 13 blocks ---------- */
