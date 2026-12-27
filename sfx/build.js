@@ -148,6 +148,7 @@ const mix = stereo();
 for (let c = 0; c < 2; c++) for (let n = 0; n < N; n++) mix[c][n] = music[c][n] + fx[c][n] + (voice ? voice[c][n] : 0);
 const limited = A.limit(mix, -2);
 
+const MIX = standin ? 'level-test' : 'mix'; // a file holding the stand-in noise is never something to listen to
 const files = { effects: fx, music, [MIX]: mix };
 for (const [name, x] of Object.entries(files)) A.writeWav(path.join(OUT, name + '.wav'), x[0], x[1]);
 const measure = A.measure;
