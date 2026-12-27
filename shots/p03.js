@@ -6,7 +6,7 @@ shot({id:'3a',from:['p03s01'],to:['p03s02',1],draw(g,s){
  const cam=camera({k:66,el:55*DEG,sun:[1.25,.62]}).zoom(1+.035*inout(s.u),960,720);
  const people=s.once('people',()=>{
   const base=camera({k:66,el:55*DEG});
-  const pts=loose(P3_TOTAL,[90,505,1840,975],76,{seed:21,squash:1.25,keep:(x,y)=>!(x<660&&y>955)&&!(x>1500&&y>965)});
+  const pts=loose(P3_TOTAL,[90,560,1840,978],72,{seed:21,squash:1.25,keep:(x,y)=>!(x<660&&y>955)&&!(x>1500&&y>965)});
   return pts.map((q,i)=>{const[x,y]=base.toWorld(...q);return{x,y,sx:q[0],...look(i,3)}});
  });
  assertCount(people.length,P3_TOTAL,'3a');
@@ -27,14 +27,14 @@ shot({id:'3a',from:['p03s01'],to:['p03s02',1],draw(g,s){
 const PLAT={cols:7,rows:6,cell:1.32,h:.85};
 PLAT.w=PLAT.cols*PLAT.cell+.3;PLAT.d=PLAT.rows*PLAT.cell+.3;
 shot({id:'3b',from:['p03s03'],to:['p03s04',1],draw(g,s){
- const base=camera({k:62,yaw:-24*DEG,sx:640,sy:500,sun:[1.25,.62]});
+ const base=camera({k:62,yaw:-24*DEG,sx:640,sy:430,sun:[1.25,.62]});
  const cam=base.zoom(.985+.03*inout(s.u),960,540);
  const rise=PLAT.h*inout(s.since('p03s03',.28)/1.1),h=Math.max(.02,rise);
  const data=s.once('people',()=>{
   const R=rng(31),on=grid(P3_JOBS,PLAT.cols,-(PLAT.cols-1)*PLAT.cell/2,-(PLAT.rows-1)*PLAT.cell/2,PLAT.cell,PLAT.cell,{jitter:.14,seed:4})
    .map((q,i)=>({x:q[0],y:q[1],...look(i,9),dir:face(1,.25)+R.range(-.7,.7)}));
   const clear=(px,py)=>{const[x,y]=base.toWorld(px,py);return Math.abs(x)>PLAT.w/2+.9||Math.abs(y)>PLAT.d/2+.9};
-  const out=loose(P3_TOTAL-P3_JOBS,[[1110,175],[1850,130],[1850,965],[1010,965],[1010,800],[1180,620]],66,{seed:13,squash:1.2,keep:clear})
+  const out=loose(P3_TOTAL-P3_JOBS,[[1110,215],[1850,200],[1850,965],[1010,965],[1010,800],[1180,620]],66,{seed:13,squash:1.2,keep:clear})
    .map((q,i)=>{const[x,y]=base.toWorld(...q);return{x,y,sx:q[0],...look(i,17),dir:face(-x,-y)+R.range(-.6,.6)}});
   return{on,out};
  });
@@ -48,8 +48,10 @@ shot({id:'3b',from:['p03s03'],to:['p03s04',1],draw(g,s){
   S.person({...p,red,dir:p.dir+sway(s.t,i+50),pose:i%5==2?'wait':'stand'});
  });
  S.render(g);S.checkHeights();
- flat(g,cam,-PLAT.w/2,PLAT.d/2+2.25,0,g=>{
-  text(g,[['৪২ কোটি ',150,600],['নতুন কাজ',150,200]],0,0,{in:s.since('p03s03',.5)});
+ // the words lie along the front edge of the platform, inside its width
+ flat(g,cam,-PLAT.w/2,PLAT.d/2,0,g=>{
+  text(g,[['৪২ কোটি',168,600]],6,182,{in:s.since('p03s03',.5)});
+  text(g,[['নতুন কাজ',96,200]],10,296,{in:s.since('p03s03',.62)});
  });
  legend(g,'১ জন = ১ কোটি',{pill:true});
  source(g,'বিশ্বব্যাংক',{pill:true});credit(g,{pill:true});

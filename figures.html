@@ -18,7 +18,7 @@ function place(S,cam,px,py,P){
  const[x,y]=cam.toWorld(px,py);const p={x,y,...P};
  if(P.pose=='sitchair')chair(S,{x,y,scale:.66,turn:P.dir,sitter:true});
  if(P.pose=='bench')table(S,{x:x-Math.sin(P.dir)*.62,y:y+Math.cos(P.dir)*.62,rot:P.dir,h:.9,w:1,d:.5});
- if(P.pose=='push')cart(S,{x:x-Math.sin(P.dir)*.98,y:y+Math.cos(P.dir)*.98,dir:P.dir,load:5});
+ if(P.pose=='push')cart(S,{x:x-Math.sin(P.dir)*1.08,y:y+Math.cos(P.dir)*1.08,dir:P.dir,load:5});
  if(P.pose=='climb'){ladder(S,{x:x-Math.sin(P.dir)*.45,y:y+Math.cos(P.dir)*.45,h:2.1,run:.05,turn:P.dir});p.z=.25}
  S.person(p);
 }

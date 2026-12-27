@@ -116,7 +116,7 @@ shot({id:'1g',from:['p01s08'],to:['p01s11',1],tail:false,draw(g,s){
  people.forEach((p,i)=>{
   const dir=face(cx-p.x,cy-p.y)+p.turn+sway(s.t,i,.07);
   // the near edge on the chair's side steps closer
-  if(p.q<1.75&&(p.sx<560||p.sy<200)&&p.late<.55){
+  if(p.q<1.35&&(p.sx<560||p.sy<200)&&p.late<.55){
    const d=Math.hypot(cx-p.x,cy-p.y),to=[p.x+(cx-p.x)/d*.85,p.y+(cy-p.y)/d*.85];
    const w=walk([[p.x,p.y],to],s.t,step+p.late*1.6,step+p.late*1.6+1.4,{startFace:dir,face:dir,size:p.size});
    S.person({...p,...w})}
